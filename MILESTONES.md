@@ -50,5 +50,10 @@
 - Updated `scripts/run.sh` so the next job regenerates reduced-scope artifacts from code rather than only validating pre-existing outputs.
 - Submitting a CPU validation job to regenerate all core artifacts, OUE artifacts, train/test score slices, and `scores.json`.
 
+### [2026-06-01 13:00] - secondary_claims
+- Final verification checked folder structure, method-agnostic documentation, scoring weights/coefficients, download portability, and eval/method separation.
+- Made train/test evaluators self-contained lightweight artifact checks without requiring NumPy from `data/`.
+- Re-ran standard, train, and test scoring plus `python validate.py --compare`; all checks passed.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
