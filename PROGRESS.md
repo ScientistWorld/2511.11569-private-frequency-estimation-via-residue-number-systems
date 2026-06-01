@@ -11,12 +11,15 @@
 - Compute job `7e204ce2-1e5` completed successfully and `python validate.py --compare` passed.
 - `utility_zipf_k1024_eps2`: GRR MSE `6.32e-4`, SS MSE `4.14e-4`, MSS MSE `4.85e-4`. MSS used `300.67` communication bits versus SS `535.0`, and had DRA bound `0.00302` versus SS `0.00410` and GRR `0.00717`.
 - `utility_spike_k1024_eps2`: GRR MSE `8.91e-4`, SS MSE `5.86e-4`, MSS MSE `6.88e-4`. MSS again used `300.67` communication bits versus SS `535.0`, with DRA bound `0.00302`.
-- Current milestone: `core_claim`, because the actual MSS pipeline demonstrates the paper's utility/communication/privacy tradeoff on the minimum synthetic setting.
+- Compute job `88a60cef-927` completed successfully and `python validate.py --compare` passed on the expanded epsilon sweep.
+- `utility_zipf_k1024_eps3`: GRR MSE `5.31e-4`, SS MSE `2.96e-4`, MSS MSE `3.73e-4`. MSS used `157.33` communication bits versus SS `280.0`, and had DRA bound `0.00751` versus SS `0.01025` and GRR `0.01926`.
+- `utility_spike_k1024_eps3`: GRR MSE `7.55e-4`, SS MSE `4.20e-4`, MSS MSE `5.27e-4`. MSS used `157.33` communication bits versus SS `280.0`, with the same DRA reduction.
+- Current milestone: `core_claim_plus`, because the actual MSS pipeline demonstrates the paper's utility/communication/privacy tradeoff across two distributions and two privacy settings.
 
 ## Remaining
 
-- Expand to more privacy settings. The next job adds `epsilon=3.0` for both Zipf and Spike to test the claim beyond the minimum setting.
-- A larger `k=22000` reproduction remains possible but is lower priority than validating the epsilon sweep at the current domain size.
+- A larger `k=22000` reproduction remains possible for future agents.
+- Increasing the number of Monte Carlo trials toward the paper's 300-seed protocol would tighten error bars, but the current 5-trial runs are enough to validate the reusable environment and core trend.
 
 ## Issues
 
@@ -26,5 +29,5 @@
 
 ## Deviations from Paper
 
-- The completed core-claim run used 5 trials instead of the paper's 300 seeds to fit a quick validation job. The procedure and algorithm are unchanged; only the number of Monte Carlo repetitions is reduced.
-- The completed run evaluates `k=1024`, `n=10000`, `epsilon=2.0` rather than the full epsilon grid and `k=22000`. The next run adds `epsilon=3.0`.
+- The completed runs used 5 trials instead of the paper's 300 seeds to fit quick validation jobs. The procedure and algorithm are unchanged; only the number of Monte Carlo repetitions is reduced.
+- The completed runs evaluate `k=1024`, `n=10000`, `epsilon in {2.0, 3.0}` rather than the full epsilon grid and `k=22000`.
