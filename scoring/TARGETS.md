@@ -26,13 +26,13 @@ Tests whether a single observed report remains hard to invert under the Bayesian
 - **Comparisons:** report DRA for GRR and SS at minimum.
 - **Run:** compute the protocol-specific Bayesian reconstruction bound from the emitted method artifact parameters. Lower values indicate more posterior ambiguity for a one-message attacker with protocol knowledge.
 
-## Secondary: utility_zipf_k22000_eps2 decode_seconds
+## Secondary: utility_zipf_k22000_eps2 lsmr_iterations
 
-Tests whether decoding remains practical on the paper's large-domain benchmark.
+Tests whether decoding remains practical on the paper's large-domain benchmark without scoring hardware-dependent wall-clock time.
 
-- **Metric:** `decode_seconds` (lower is better)
+- **Metric:** `lsmr_iterations` (lower is better)
 - **Comparisons:** include this for methods with nontrivial decoders.
-- **Run:** time aggregation plus histogram reconstruction after report generation for `k = 22000`, `n = 10000`.
+- **Run:** record iterative solver effort after report generation for `k = 22000`, `n = 10000`. `decode_seconds` may be retained as an unscored diagnostic, but it is not an optimization target.
 
 ## Secondary: condition_number
 

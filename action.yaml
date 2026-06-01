@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: secondary_claims
-notes: "Packaging audit passed: synthetic data only, download.sh needs no external fetches, and no shared paths are referenced."
+notes: "CPU validation job: regenerate scoring files from existing MSS/SS/GRR artifacts after evaluator-target cleanup and rerun validate.py."

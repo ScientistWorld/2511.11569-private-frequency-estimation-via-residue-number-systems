@@ -1,8 +1,10 @@
 import argparse
 import glob
 import json
-import os
 from pathlib import Path
+from statistics import mean
+
+from data.distributions import make_distribution
 
 
 def load_artifacts(patterns: list[str]) -> list[dict]:
@@ -14,6 +16,36 @@ def load_artifacts(patterns: list[str]) -> list[dict]:
             artifact["_path"] = path
             artifacts.append(artifact)
     return artifacts
+
+
+def population_distribution(artifact: dict) -> list[float] | None:
+    config = artifact.get("config", {})
+    k = config.get("k")
+    distribution = config.get("distribution")
+    if k is None or distribution is None:
+        return None
+    return make_distribution(str(distribution), int(k)).tolist()
+
+
+def estimate_errors(artifact: dict) -> dict[str, float]:
+    truth = population_distribution(artifact)
+    if truth is None:
+        return {}
+    mse_vals = []
+    l1_vals = []
+    for row in artifact.get("trials") or []:
+        estimate = row.get("estimate")
+        if not isinstance(estimate, list) or len(estimate) != len(truth):
+            continue
+        diffs = [float(est) - ref for est, ref in zip(estimate, truth)]
+        mse_vals.append(mean(diff * diff for diff in diffs))
+        l1_vals.append(sum(abs(diff) for diff in diffs))
+    out = {}
+    if mse_vals:
+        out["population_mse"] = float(mean(mse_vals))
+    if l1_vals:
+        out["population_l1"] = float(mean(l1_vals))
+    return out
 
 
 def main() -> None:
@@ -35,6 +67,7 @@ def main() -> None:
             "communication_bits": metrics.get("communication_bits"),
             "dra_bound": metrics.get("dra_bound"),
         }
+        scores["experiments"][exp]["results"][method].update(estimate_errors(artifact))
         if "condition_number" in metrics:
             scores["experiments"][exp]["results"][method]["condition_number"] = metrics["condition_number"]
         if "decode_seconds" in metrics:

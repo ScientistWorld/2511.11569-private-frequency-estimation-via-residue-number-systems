@@ -6,6 +6,7 @@
 - Implemented GRR and SS baselines plus synthetic Zipf and Spike data generation.
 - Added reusable evaluation that reads output artifacts from `outputs/*.json` and writes `scoring/scores.json`.
 - Continuation audit fixed the main algorithmic gap: modulus search now computes the condition number on the variance-weighted design matrix used by the GLS/LSMR decoder, and it searches all configured block counts before selecting a valid tuple.
+- The standard evaluator now also recomputes `population_mse` and `population_l1` from emitted estimates, so the main score file covers the same additional error metrics as the train/test split evaluators.
 
 ## Results
 
@@ -31,6 +32,7 @@
 - For `k=22000`, GRR's reproduced MSE is far below the analytical worst-case reference because the implemented evaluator uses empirical Zipf samples plus nonnegative clipping/renormalization post-processing. The main MSS-vs-SS utility and constraint comparisons remain plausible and are computed from actual artifacts.
 - Local numerical smoke tests cannot run in the login Python because NumPy is not installed there; syntax validation and `validate.py --compare` pass locally, and numerical validation is submitted through the container.
 - Exact smallest-singular-value and ARPACK-based leading-singular-value condition checks are unreliable for `k=22000` in a one-hour CPU test. The large-domain selector now uses a closed-form weighted-coverage proxy for screening, while still constructing and decoding with the same weighted MSS system.
+- A final packaging audit found that `decode_seconds` was still described as a target. It is now retained only as an unscored diagnostic; `lsmr_iterations` is the machine-independent decode-effort target.
 
 ## Deviations from Paper
 

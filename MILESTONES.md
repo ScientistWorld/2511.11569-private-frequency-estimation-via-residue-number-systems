@@ -34,5 +34,11 @@
 - Regenerated a consistent artifact set for all four `k=1024` core experiments plus the `k=22000` Zipf large-domain experiment.
 - Restored `secondary_claims`: the implementation demonstrates MSS utility close to SS while reducing communication and DRA bound across additional epsilon/distribution settings and on the large-domain setting.
 
+### [2026-06-01 12:25] - secondary_claims
+- Audited the packaged environment with two sub-agents: one checked the paper claims and scoring docs, and one checked implementation/evaluation separation.
+- Tightened the standard evaluator so `scores.json` records population-level error metrics from emitted estimates, matching the train/test evaluators.
+- Removed wall-clock decode time as an optimization target in `TARGETS.md`; `lsmr_iterations` remains the machine-independent decode-effort target.
+- Submitting a CPU validation job to regenerate score files from the existing artifacts and rerun `validate.py`.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
