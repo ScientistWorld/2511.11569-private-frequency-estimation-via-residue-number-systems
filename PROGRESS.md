@@ -15,10 +15,11 @@
 - `utility_zipf_k1024_eps3`: GRR MSE `5.31e-4`, SS MSE `2.96e-4`, MSS MSE `3.73e-4`. MSS used `157.33` communication bits versus SS `280.0`, and had DRA bound `0.00751` versus SS `0.01025` and GRR `0.01926`.
 - `utility_spike_k1024_eps3`: GRR MSE `7.55e-4`, SS MSE `4.20e-4`, MSS MSE `5.27e-4`. MSS used `157.33` communication bits versus SS `280.0`, with the same DRA reduction.
 - Current milestone: `core_claim_plus`, because the actual MSS pipeline demonstrates the paper's utility/communication/privacy tradeoff across two distributions and two privacy settings.
+- Next submitted job targets `utility_zipf_k22000_eps2`, the paper's large-domain runtime setting, to strengthen the secondary decoding claim.
 
 ## Remaining
 
-- A larger `k=22000` reproduction remains possible for future agents.
+- The submitted large-domain job should add `k=22000` Zipf results and runtime evidence.
 - Increasing the number of Monte Carlo trials toward the paper's 300-seed protocol would tighten error bars, but the current 5-trial runs are enough to validate the reusable environment and core trend.
 
 ## Issues

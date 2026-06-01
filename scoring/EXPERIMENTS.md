@@ -17,3 +17,7 @@ Tests the skewed-population frequency-estimation task at a weaker privacy settin
 ## utility_spike_k1024_eps3
 
 Tests the concentrated-population frequency-estimation task at the same weaker privacy setting. This adds a second distribution shape for the epsilon sweep while preserving the same sample size and domain size.
+
+## utility_zipf_k22000_eps2
+
+Tests whether a locally private frequency-estimation system scales to the paper's large-domain setting. This experiment emphasizes the same utility, communication, and reconstruction-risk metrics as the smaller settings while making the decoding-cost measurement meaningful.

@@ -22,7 +22,7 @@ rm -rf outputs
 mkdir -p outputs
 
 for epsilon in ${EPSILONS:-2.0}; do
-  for dist in zipf spike; do
+  for dist in ${DISTRIBUTIONS:-zipf spike}; do
     bash scripts/baseline.sh grr "$dist" "$epsilon"
     bash scripts/baseline.sh ss "$dist" "$epsilon"
     bash scripts/method.sh "$dist" "$epsilon"

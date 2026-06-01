@@ -20,14 +20,16 @@ cd /home/user
 name="${1:-ss}"
 distribution="${2:-zipf}"
 epsilon="${3:-2.0}"
+k="${K:-1024}"
+n="${N:-10000}"
 eps_label="${epsilon%.0}"
 eps_label="${eps_label//./p}"
 
 python -m baseline.baselines \
   --baseline "$name" \
-  --output "outputs/${name}_${distribution}_k1024_eps${eps_label}.json" \
-  --k 1024 \
-  --n 10000 \
+  --output "outputs/${name}_${distribution}_k${k}_eps${eps_label}.json" \
+  --k "$k" \
+  --n "$n" \
   --epsilon "$epsilon" \
   --distribution "$distribution" \
   --trials "${TRIALS:-20}" \

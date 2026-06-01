@@ -1,8 +1,8 @@
 # Evaluation Targets
 
-The target set captures the paper's multi-constraint claim: utility must improve without hiding extra cost in communication, runtime, or attackability. The concrete experiments are `utility_zipf_k1024_eps2`, `utility_spike_k1024_eps2`, `utility_zipf_k1024_eps3`, and `utility_spike_k1024_eps3`.
+The target set captures the paper's multi-constraint claim: utility must improve without hiding extra cost in communication, runtime, or attackability. The concrete experiments are `utility_zipf_k1024_eps2`, `utility_spike_k1024_eps2`, `utility_zipf_k1024_eps3`, `utility_spike_k1024_eps3`, and `utility_zipf_k22000_eps2`.
 
-## Primary: utility_zipf_k1024_eps2, utility_spike_k1024_eps2, utility_zipf_k1024_eps3, and utility_spike_k1024_eps3
+## Primary: utility_zipf_k1024_eps2, utility_spike_k1024_eps2, utility_zipf_k1024_eps3, utility_spike_k1024_eps3, and utility_zipf_k22000_eps2
 
 Tests whether the candidate frequency oracle estimates histograms accurately under the paper's privacy, domain-size, and distribution settings.
 
@@ -26,13 +26,13 @@ Tests whether a single observed report remains hard to invert under the Bayesian
 - **Comparisons:** report DRA for GRR and SS at minimum.
 - **Run:** simulate reports from Zipf and Spike populations, let an attacker with protocol knowledge and the stated prior guess each user's input from one report, and average success probability.
 
-## Secondary: decode_seconds
+## Secondary: utility_zipf_k22000_eps2 decode_seconds
 
-Tests whether decoding remains practical on the large-domain benchmark.
+Tests whether decoding remains practical on the paper's large-domain benchmark.
 
 - **Metric:** `decode_seconds` (lower is better)
 - **Comparisons:** include this for methods with nontrivial decoders.
-- **Run:** time aggregation plus histogram reconstruction after report generation for the large-domain setting.
+- **Run:** time aggregation plus histogram reconstruction after report generation for `k = 22000`, `n = 10000`.
 
 ## Secondary: condition_number
 

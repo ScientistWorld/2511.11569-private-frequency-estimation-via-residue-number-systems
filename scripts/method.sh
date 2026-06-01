@@ -12,18 +12,21 @@ cd /home/user
 
 distribution="${1:-zipf}"
 epsilon="${2:-2.0}"
+k="${K:-1024}"
+n="${N:-10000}"
 eps_label="${epsilon%.0}"
 eps_label="${eps_label//./p}"
 
 python -m method.mss \
-  --output "outputs/mss_${distribution}_k1024_eps${eps_label}.json" \
-  --k 1024 \
-  --n 10000 \
+  --output "outputs/mss_${distribution}_k${k}_eps${eps_label}.json" \
+  --k "$k" \
+  --n "$n" \
   --epsilon "$epsilon" \
   --distribution "$distribution" \
   --trials "${TRIALS:-20}" \
-  --ell-max 12 \
+  --ell-max "${ELL_MAX:-12}" \
   --moduli-trials "${MODULI_TRIALS:-30}" \
+  --max-lsmr-iter "${MAX_LSMR_ITER:-200}" \
   --seed 13
 
 bash scripts/evaluate.sh outputs/*.json

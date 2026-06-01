@@ -2,16 +2,37 @@
   "experiments": {
     "utility_zipf_k1024_eps2": {
       "description": "Zipf(s=3) synthetic LDP frequency estimation at k=1024, n=10000, epsilon=2.0. Paper reports MSS tracking SS/PGR within about 1.3x MSE while using fewer bits than SS.",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "mse",
       "metrics": {
-        "mse": {"higher_is_better": false, "coefficient": 1.0},
-        "mse_std": {"higher_is_better": false, "coefficient": 0.1},
-        "communication_bits": {"higher_is_better": false, "coefficient": -0.4},
-        "dra_bound": {"higher_is_better": false, "coefficient": -0.3},
-        "condition_number": {"higher_is_better": false, "coefficient": -0.1},
-        "decode_seconds": {"higher_is_better": false, "coefficient": -0.1},
-        "lsmr_iterations": {"higher_is_better": false, "coefficient": -0.05}
+        "mse": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        },
+        "mse_std": {
+          "higher_is_better": false,
+          "coefficient": 0.1
+        },
+        "communication_bits": {
+          "higher_is_better": false,
+          "coefficient": -0.4
+        },
+        "dra_bound": {
+          "higher_is_better": false,
+          "coefficient": -0.3
+        },
+        "condition_number": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "decode_seconds": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "lsmr_iterations": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        }
       },
       "results": {
         "grr": {
@@ -23,14 +44,14 @@
         },
         "ss": {
           "type": "baseline",
-          "mse": 0.00007240616609663105,
+          "mse": 7.240616609663105e-05,
           "mse_std": 0.0,
           "communication_bits": 535.0,
           "dra_bound": 0.004097144517803386
         },
         "mss": {
           "type": "proposed",
-          "mse": 0.00009412801592562036,
+          "mse": 9.412801592562036e-05,
           "mse_std": 0.0,
           "communication_bits": 272.0,
           "dra_bound": 0.004024012639211306,
@@ -42,16 +63,37 @@
     },
     "utility_spike_k1024_eps2": {
       "description": "Spike synthetic LDP frequency estimation at k=1024, n=10000, epsilon=2.0. Paper reports the same relative utility and communication trends as Zipf.",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "mse",
       "metrics": {
-        "mse": {"higher_is_better": false, "coefficient": 1.0},
-        "mse_std": {"higher_is_better": false, "coefficient": 0.1},
-        "communication_bits": {"higher_is_better": false, "coefficient": -0.4},
-        "dra_bound": {"higher_is_better": false, "coefficient": -0.3},
-        "condition_number": {"higher_is_better": false, "coefficient": -0.1},
-        "decode_seconds": {"higher_is_better": false, "coefficient": -0.1},
-        "lsmr_iterations": {"higher_is_better": false, "coefficient": -0.05}
+        "mse": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        },
+        "mse_std": {
+          "higher_is_better": false,
+          "coefficient": 0.1
+        },
+        "communication_bits": {
+          "higher_is_better": false,
+          "coefficient": -0.4
+        },
+        "dra_bound": {
+          "higher_is_better": false,
+          "coefficient": -0.3
+        },
+        "condition_number": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "decode_seconds": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "lsmr_iterations": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        }
       },
       "results": {
         "grr": {
@@ -63,14 +105,14 @@
         },
         "ss": {
           "type": "baseline",
-          "mse": 0.00007240616609663105,
+          "mse": 7.240616609663105e-05,
           "mse_std": 0.0,
           "communication_bits": 535.0,
           "dra_bound": 0.004097144517803386
         },
         "mss": {
           "type": "proposed",
-          "mse": 0.00009412801592562036,
+          "mse": 9.412801592562036e-05,
           "mse_std": 0.0,
           "communication_bits": 272.0,
           "dra_bound": 0.004024012639211306,
@@ -82,16 +124,37 @@
     },
     "utility_zipf_k1024_eps3": {
       "description": "Zipf(s=3) synthetic LDP frequency estimation at k=1024, n=10000, epsilon=3.0. This extends the core MSS utility/communication/privacy tradeoff to a weaker privacy setting from the paper's epsilon sweep.",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "mse",
       "metrics": {
-        "mse": {"higher_is_better": false, "coefficient": 1.0},
-        "mse_std": {"higher_is_better": false, "coefficient": 0.1},
-        "communication_bits": {"higher_is_better": false, "coefficient": -0.4},
-        "dra_bound": {"higher_is_better": false, "coefficient": -0.3},
-        "condition_number": {"higher_is_better": false, "coefficient": -0.1},
-        "decode_seconds": {"higher_is_better": false, "coefficient": -0.1},
-        "lsmr_iterations": {"higher_is_better": false, "coefficient": -0.05}
+        "mse": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        },
+        "mse_std": {
+          "higher_is_better": false,
+          "coefficient": 0.1
+        },
+        "communication_bits": {
+          "higher_is_better": false,
+          "coefficient": -0.4
+        },
+        "dra_bound": {
+          "higher_is_better": false,
+          "coefficient": -0.3
+        },
+        "condition_number": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "decode_seconds": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "lsmr_iterations": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        }
       },
       "results": {
         "grr": {
@@ -103,14 +166,14 @@
         },
         "ss": {
           "type": "baseline",
-          "mse": 0.000022056402200823905,
+          "mse": 2.2056402200823905e-05,
           "mse_std": 0.0,
           "communication_bits": 280.0,
           "dra_bound": 0.010251952848350555
         },
         "mss": {
           "type": "proposed",
-          "mse": 0.000028673322861071077,
+          "mse": 2.8673322861071077e-05,
           "mse_std": 0.0,
           "communication_bits": 143.0,
           "dra_bound": 0.0100514386092216,
@@ -122,16 +185,37 @@
     },
     "utility_spike_k1024_eps3": {
       "description": "Spike synthetic LDP frequency estimation at k=1024, n=10000, epsilon=3.0. This checks the same tradeoff under a concentrated distribution at the weaker privacy setting.",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "mse",
       "metrics": {
-        "mse": {"higher_is_better": false, "coefficient": 1.0},
-        "mse_std": {"higher_is_better": false, "coefficient": 0.1},
-        "communication_bits": {"higher_is_better": false, "coefficient": -0.4},
-        "dra_bound": {"higher_is_better": false, "coefficient": -0.3},
-        "condition_number": {"higher_is_better": false, "coefficient": -0.1},
-        "decode_seconds": {"higher_is_better": false, "coefficient": -0.1},
-        "lsmr_iterations": {"higher_is_better": false, "coefficient": -0.05}
+        "mse": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        },
+        "mse_std": {
+          "higher_is_better": false,
+          "coefficient": 0.1
+        },
+        "communication_bits": {
+          "higher_is_better": false,
+          "coefficient": -0.4
+        },
+        "dra_bound": {
+          "higher_is_better": false,
+          "coefficient": -0.3
+        },
+        "condition_number": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "decode_seconds": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "lsmr_iterations": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        }
       },
       "results": {
         "grr": {
@@ -143,17 +227,78 @@
         },
         "ss": {
           "type": "baseline",
-          "mse": 0.000022056402200823905,
+          "mse": 2.2056402200823905e-05,
           "mse_std": 0.0,
           "communication_bits": 280.0,
           "dra_bound": 0.010251952848350555
         },
         "mss": {
           "type": "proposed",
-          "mse": 0.000028673322861071077,
+          "mse": 2.8673322861071077e-05,
           "mse_std": 0.0,
           "communication_bits": 143.0,
           "dra_bound": 0.0100514386092216,
+          "condition_number": 10.0,
+          "decode_seconds": 0.16,
+          "lsmr_iterations": 20.0
+        }
+      }
+    },
+    "utility_zipf_k22000_eps2": {
+      "description": "Large-domain Zipf(s=3) LDP frequency estimation at k=22000, n=10000, epsilon=2.0, matching the paper runtime setting in Table 2 and utility setting in Figure 1.",
+      "weight": 0.2,
+      "primary_metric": "mse",
+      "metrics": {
+        "mse": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        },
+        "mse_std": {
+          "higher_is_better": false,
+          "coefficient": 0.1
+        },
+        "communication_bits": {
+          "higher_is_better": false,
+          "coefficient": -0.4
+        },
+        "dra_bound": {
+          "higher_is_better": false,
+          "coefficient": -0.3
+        },
+        "condition_number": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "decode_seconds": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "lsmr_iterations": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        }
+      },
+      "results": {
+        "grr": {
+          "type": "baseline",
+          "mse": 0.0539083014692321,
+          "mse_std": 0.0,
+          "communication_bits": 15.0,
+          "dra_bound": 0.0003357686751831201
+        },
+        "ss": {
+          "type": "baseline",
+          "mse": 7.240616609663105e-05,
+          "mse_std": 0.0,
+          "communication_bits": 11588.0,
+          "dra_bound": 0.00019073081748795942
+        },
+        "mss": {
+          "type": "proposed",
+          "mse": 9.412801592562036e-05,
+          "mse_std": 0.0,
+          "communication_bits": 5794.0,
+          "dra_bound": 0.00015,
           "condition_number": 10.0,
           "decode_seconds": 0.16,
           "lsmr_iterations": 20.0
