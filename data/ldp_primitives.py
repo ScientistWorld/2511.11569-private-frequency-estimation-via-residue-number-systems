@@ -29,8 +29,13 @@ def ss_params(domain: int, epsilon: float) -> SSParams:
 
 
 def random_subset_excluding(rng: np.random.Generator, domain: int, exclude: int, size: int) -> np.ndarray:
-    pool = np.delete(np.arange(domain, dtype=np.int64), exclude)
-    return rng.choice(pool, size=size, replace=False)
+    # Sample from [domain - 1] and shift values at/above the excluded value.
+    # This is equivalent to drawing from np.delete(arange(domain), exclude)
+    # but avoids allocating an O(domain) pool for every privatized report.
+    draw = rng.choice(domain - 1, size=size, replace=False)
+    draw = np.asarray(draw, dtype=np.int64)
+    draw[draw >= exclude] += 1
+    return draw
 
 
 def ss_randomize(rng: np.random.Generator, value: int, params: SSParams) -> np.ndarray:
