@@ -24,5 +24,10 @@
 - Replaced the large-domain exact smallest-singular-value condition check with the scalable weighted leading-singular-value estimate used by the public code release.
 - Resubmitting the combined core-plus-large run; `secondary_claims` remains pending until the patched large MSS artifact and validation complete.
 
+### [2026-06-01 12:04] - core_claim_plus
+- Retry job `129471dc-a19` failed because ARPACK did not converge during large-domain MSS modulus screening.
+- Removed ARPACK from the large-domain screening path and replaced it with a deterministic weighted-coverage proxy.
+- Added job progress markers and resubmitting the combined run.
+
 ## Stop Justification
-- Not stopped; submitting a fixed combined validation/reproduction job to regenerate the core and large-domain artifacts from the current code.
+- Not stopped; submitting another fixed combined validation/reproduction job to regenerate the core and large-domain artifacts from the current code.

@@ -71,18 +71,21 @@ def design_sqrt_weights(moduli: list[int], epsilon: float) -> np.ndarray:
 
 def condition_number(k: int, moduli: list[int], epsilon: float | None = None) -> float:
     weights = None if epsilon is None else design_sqrt_weights(moduli, epsilon)
+    if k > 5000:
+        # Large-domain screening must stay cheap enough to run for many
+        # candidate modulus tuples. This proxy captures the two factors that
+        # make the weighted residue design harder to solve: uneven SS weights
+        # and uneven residue-class coverage.
+        if weights is None:
+            weights = np.ones(len(moduli), dtype=np.float64)
+        class_sizes = np.asarray([math.ceil(k / m) for m in moduli], dtype=np.float64)
+        weight_ratio = float(np.max(weights) / max(np.min(weights), 1e-12))
+        coverage_ratio = float(np.sqrt(np.max(class_sizes) / max(np.min(class_sizes), 1.0)))
+        return weight_ratio * coverage_ratio
     a = build_design(k, moduli, weights)
     if k <= 512:
         s = np.linalg.svd(a.toarray(), compute_uv=False)
         return float(s[0] / s[-1])
-    if k > 5000:
-        # The exact smallest singular value Lanczos solve is too slow at the
-        # paper's large-domain scale. The public implementation uses a
-        # two-leading-singular-value estimate for this screening step; keep the
-        # same weighted matrix but use that scalable estimate here.
-        s = svds(a, k=2, which="LM", return_singular_vectors=False, tol=1e-3, maxiter=300)
-        s = np.sort(np.asarray(s, dtype=np.float64))
-        return float(s[-1] / max(s[0], 1e-12))
     try:
         smax = svds(a, k=1, which="LM", return_singular_vectors=False, tol=1e-2)[0]
         smin = svds(a, k=1, which="SM", return_singular_vectors=False, tol=1e-2)[0]

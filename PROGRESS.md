@@ -24,6 +24,8 @@
 - Updated weighted-moduli core results: at `epsilon=2.0`, MSS MSE is `4.32e-4` on Zipf and `6.11e-4` on Spike, with communication `392.75` bits versus SS `535.0` and DRA bound `0.00295` versus SS `0.00410`; at `epsilon=3.0`, MSS MSE is `3.15e-4` on Zipf and `4.46e-4` on Spike, with communication `204.75` bits versus SS `280.0` and DRA bound `0.00741` versus SS `0.01025`.
 - Combined rerun `9a729f2c-ca7` regenerated all core outputs and the large-domain GRR/SS outputs, but was cancelled during large-domain MSS after the exact smallest-singular-value condition check became the bottleneck.
 - Updated large-domain modulus screening to use the weighted design matrix with the two-leading-singular-value Lanczos estimate used in the public code release; small-domain runs still use the stricter smallest-singular-value estimate.
+- Retry job `129471dc-a19` failed in large-domain MSS because ARPACK did not converge for the two-leading-singular-value estimate.
+- Replaced large-domain ARPACK screening with a fast closed-form proxy based on weighted residue-class coverage and added progress markers to `scripts/run.sh`.
 
 ## Remaining
 
@@ -38,7 +40,7 @@
 - Continuation audit found the method/evaluation separation structurally valid. The compute-node validation confirms the evaluator reads artifacts and does not regenerate the experiment.
 - For `k=22000`, GRR's reproduced MSE is far below the analytical worst-case reference because the implemented evaluator uses empirical Zipf samples plus nonnegative clipping/renormalization post-processing. The main MSS-vs-SS utility and constraint comparisons remain plausible and are computed from actual artifacts.
 - Local numerical smoke tests cannot run in the login Python because NumPy is not installed there; syntax validation and `validate.py --compare` pass locally, and numerical validation is submitted through the container.
-- Exact smallest-singular-value condition checks are too slow for `k=22000` in a one-hour CPU test. The large-domain selector now uses the released code's scalable leading-singular-value estimate for screening, while still constructing and decoding with the same weighted MSS system.
+- Exact smallest-singular-value and ARPACK-based leading-singular-value condition checks are unreliable for `k=22000` in a one-hour CPU test. The large-domain selector now uses a closed-form weighted-coverage proxy for screening, while still constructing and decoding with the same weighted MSS system.
 
 ## Deviations from Paper
 

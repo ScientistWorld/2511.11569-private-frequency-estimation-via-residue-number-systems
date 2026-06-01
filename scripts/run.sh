@@ -15,6 +15,7 @@ cd /home/user
 
 rm -rf outputs
 
+echo "[run] Starting core k=1024 experiments"
 export N="${N:-10000}"
 export TRIALS="${TRIALS_SMALL:-5}"
 export MODULI_TRIALS="${MODULI_TRIALS_SMALL:-5}"
@@ -26,6 +27,7 @@ export MAX_LSMR_ITER="${MAX_LSMR_ITER_SMALL:-200}"
 export CLEAR_OUTPUTS=0
 bash scripts/reproduce.sh
 
+echo "[run] Starting large-domain k=22000 Zipf experiment"
 export TRIALS="${TRIALS_LARGE:-3}"
 export MODULI_TRIALS="${MODULI_TRIALS_LARGE:-2}"
 export EPSILONS="${EPSILONS_LARGE:-2.0}"
@@ -36,5 +38,6 @@ export MAX_LSMR_ITER="${MAX_LSMR_ITER_LARGE:-250}"
 export CLEAR_OUTPUTS=0
 bash scripts/reproduce.sh
 
+echo "[run] Evaluating combined artifacts"
 bash scripts/evaluate.sh outputs/*.json
 python validate.py --compare

@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "CPU container test after fixing large-domain MSS modulus screening: rerun the four k=1024 core experiments plus the k=22000 Zipf secondary experiment, refresh outputs/scores, and run validate.py --compare."
+notes: "CPU container test after replacing large-domain ARPACK screening with a deterministic weighted-coverage proxy: rerun the four k=1024 core experiments plus k=22000 Zipf, refresh outputs/scores, and run validate.py --compare."
