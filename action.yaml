@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: core_claim_plus
-notes: "CPU container test after replacing large-domain ARPACK screening with a deterministic weighted-coverage proxy: rerun the four k=1024 core experiments plus k=22000 Zipf, refresh outputs/scores, and run validate.py --compare."
+milestone: secondary_claims
+notes: "Restored secondary_claims: validated four k=1024 core settings plus k=22000 Zipf large-domain setting with fresh MSS/SS/GRR artifacts and scores. Remaining gaps are PGR/OUE baselines, the full epsilon grid, and the paper's 300-seed protocol."

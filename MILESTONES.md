@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -29,5 +29,10 @@
 - Removed ARPACK from the large-domain screening path and replaced it with a deterministic weighted-coverage proxy.
 - Added job progress markers and resubmitting the combined run.
 
+### [2026-06-01 12:07] - secondary_claims
+- Job `7f0c57b7-4c3` completed successfully and `python validate.py --compare` passed.
+- Regenerated a consistent artifact set for all four `k=1024` core experiments plus the `k=22000` Zipf large-domain experiment.
+- Restored `secondary_claims`: the implementation demonstrates MSS utility close to SS while reducing communication and DRA bound across additional epsilon/distribution settings and on the large-domain setting.
+
 ## Stop Justification
-- Not stopped; submitting another fixed combined validation/reproduction job to regenerate the core and large-domain artifacts from the current code.
+- Stopping at `secondary_claims`. The core claim and one secondary large-domain claim are reproduced from fresh artifacts, while majority/full reproduction would require additional baselines such as PGR/OUE and the full 300-seed epsilon grid.
