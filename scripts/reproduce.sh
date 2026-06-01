@@ -18,7 +18,13 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+rm -rf outputs
+mkdir -p outputs
+
+for dist in zipf spike; do
+  bash scripts/baseline.sh grr "$dist"
+  bash scripts/baseline.sh ss "$dist"
+  bash scripts/method.sh "$dist"
+done
+
+bash scripts/evaluate.sh outputs/*.json

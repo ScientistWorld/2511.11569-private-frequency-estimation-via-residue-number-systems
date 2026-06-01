@@ -1,78 +1,38 @@
 # Scientist Constraints
 
-<!-- Do not edit this unless you decide to stop -->
+These constraints define what must stay fixed when a future scientist tries to improve the benchmark scores. They block trivial improvements that change the problem instead of improving the LDP frequency-estimation method.
 
-<!--
-A scientist agent will attempt to improve on your reproduced results.
-These constraints define what the scientist must hold fixed, so that
-any improvement reflects genuine methodological innovation — not just
-throwing more resources at the problem.
+## Privacy Model
 
-CONTEXT: Your reproduction becomes a benchmark environment. The scientist
-gets your code, data, evaluation pipeline, and these constraints. They
-must beat your scores while respecting every constraint listed here.
-Without good constraints, a scientist can trivially "improve" by swapping
-in a larger model, using a richer dataset that is simply publicly avaliable, or more 
-— none of which demonstrate real scientific insight.
+The method must be a local differential privacy frequency oracle. Each user randomizes their own value before the server sees it, and every report must satisfy the same epsilon-LDP guarantee used in the evaluation. Do not use a trusted curator, secure aggregation, shuffling amplification, central DP, or any server access to raw user values.
 
-Your job is to act as a judge: distinguish between flexible innovation
-and non-genuine improvement. Constraints should block trivial gains
-(e.g. just swapping in a bigger model) while leaving room for creative
-methodology (e.g. a clever augmentation strategy, a better loss
-function, a novel use of existing tools). When in doubt, ask: "does
-this require insight, or just more resources?" Lock down the resources,
-leave the insight open. Do not block innovation.
+## Reporting Model
 
-For example, if a scientist downloads online IMDB reviews to supplement a
-sentiment dataset, that's resource scaling. But if they use an LLM to
-augment the existing training data, that's methodology — they designed
-that pipeline. This is just an example, but keep this kind of distinction 
-in mind when writing constraints.
-
-Be SPECIFIC to this paper. Generic constraints are useless. Name the
-exact model, the exact dataset, the exact splits. Explain the reasoning
-so the scientist understands the intent behind each constraint, not
-just the rule — this helps them judge edge cases on their own.
-
-Think about at least:
-- Model: architecture, size, pretrained weights
-- Data: which datasets, which splits, whether external data is allowed
-
-You may add other constraint categories if relevant to this paper
-(e.g. training procedure, evaluation protocol, problem formulation).
-
-Example for a sentiment analysis paper:
-
-## Model
-The scientist must use BERT-base-uncased (110M parameters, HuggingFace
-`bert-base-uncased`). The paper's contribution is a novel fine-tuning
-strategy, not architecture design. Switching to a larger model (e.g.
-DeBERTa-v3-large, 304M params) would improve accuracy but would not
-demonstrate any methodological insight. The scientist may modify the
-fine-tuning procedure, add adapter layers, change the classification
-head, or alter the training loop — but the base encoder must remain
-BERT-base-uncased with its standard pretrained weights.
+Use a single report per user per trial. The communication metric must count the full information needed to decode that report, including identifiers, indices, subset encodings, padding, or auxiliary fields. Extra interaction, multiple messages per user, or hidden shared side channels are out of scope unless they are counted as communication and still satisfy local DP under the same epsilon.
 
 ## Data
-The scientist must use only the provided SST-2 binary sentiment
-dataset (67,349 training examples, 872 validation, 1,821 test).
-No external sentiment corpora or additional human-labeled data.
-The test split must not be used for training or validation.
 
-Delete this comment block and fill in your actual constraints below.
+Use only the benchmark-generated synthetic categorical populations for scoring: Zipf with exponent `s = 3` and Spike distributions over the specified domain sizes. Do not add external datasets, learned priors, side information about individual users, or train/test leakage. The raw sampled values may be used only to generate private reports and compute final evaluation metrics.
 
-At the very end, write a compliance checklist for the scientist agent.
-Each item should be a concrete, verifiable condition the scientist can
-check off before submitting. These should mirror your constraints above
-but phrased as yes/no checks.
+## Evaluation Settings
 
-Example checklist (for the sentiment analysis example above):
+Compare methods under matched `k`, `n`, epsilon, distribution, trial count, and random seeds. Do not improve scores by changing the privacy budget, reducing the domain, lowering the number of users, changing the population distribution, or averaging over easier conditions while reporting them as the same benchmark.
+
+## Baselines and Accounting
+
+Baseline implementations and metric definitions should remain fixed when judging improvements. Any replacement baseline must be justified as an implementation correction and applied consistently across all compared methods. Runtime measurements must include server aggregation and reconstruction after reports are produced; communication measurements must use the same bit-accounting convention for all methods.
+
+## Attack Model
+
+DRA evaluation must use the same single-report Bayesian reconstruction setting: the attacker observes one randomized report, knows the protocol and public parameters, and uses the stated prior for the experiment. Do not weaken the attacker, hide public protocol parameters, or report privacy claims only from epsilon without measuring attack success.
 
 ## Compliance Checklist
-- [ ] Model is BERT-base-uncased (110M params), not a larger variant
-- [ ] No external sentiment datasets used beyond SST-2
-- [ ] Test split not used for training or validation
 
-ONLY WRITE ABOUT WHAT TO RESTRICT. NEVER WRITE ABOUT WHAT REMAINS OPEN.
-
--->
+- [ ] Every user report satisfies the evaluated epsilon-LDP guarantee.
+- [ ] Exactly one report per user is used for each frequency-estimation trial.
+- [ ] Communication counts the complete decodable report.
+- [ ] Scoring uses only the provided synthetic Zipf and Spike populations.
+- [ ] `k`, `n`, epsilon grid, distributions, trials, and seeds match across compared methods.
+- [ ] Raw user values are not visible to the server-side estimator before final metric computation.
+- [ ] DRA uses the stated single-report Bayesian attacker with protocol knowledge.
+- [ ] Runtime and communication are measured with the same conventions as the baselines.

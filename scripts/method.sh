@@ -10,5 +10,17 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+distribution="${1:-zipf}"
+
+python -m method.mss \
+  --output "outputs/mss_${distribution}_k1024_eps2.json" \
+  --k 1024 \
+  --n 10000 \
+  --epsilon 2.0 \
+  --distribution "$distribution" \
+  --trials "${TRIALS:-20}" \
+  --ell-max 12 \
+  --moduli-trials 30 \
+  --seed 13
+
+bash scripts/evaluate.sh outputs/*.json

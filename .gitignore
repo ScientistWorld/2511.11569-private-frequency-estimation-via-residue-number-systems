@@ -80,6 +80,7 @@ shared/
 
 # Credentials — never commit
 .git-credentials
+.git-shims/
 .env
 .envrc
 .claude/
@@ -138,6 +139,8 @@ local-torch/
 # agent-authored. Flattens nvidia/cu12/, nvidia/cu13/, etc.
 nvidia/cu*/
 tmp_pip/
+tmp/*
+!tmp/.gitkeep
 tmp_pkgs/
 tmp_pylib*/
 site-packages/
@@ -196,6 +199,8 @@ htmlcov/
 
 # Python
 __pycache__/
+**/__pycache__/
+core.*
 *.pyc
 *.pyo
 

@@ -11,10 +11,23 @@
 # You can decide what this baseline script should do yourself.
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   bash scripts/baseline.sh [ss|grr] [distribution]
 
 set -e
 
 cd /home/user
 
-# TODO: run baseline
+name="${1:-ss}"
+distribution="${2:-zipf}"
+
+python -m baseline.baselines \
+  --baseline "$name" \
+  --output "outputs/${name}_${distribution}_k1024_eps2.json" \
+  --k 1024 \
+  --n 10000 \
+  --epsilon 2.0 \
+  --distribution "$distribution" \
+  --trials "${TRIALS:-20}" \
+  --seed 23
+
+bash scripts/evaluate.sh outputs/*.json

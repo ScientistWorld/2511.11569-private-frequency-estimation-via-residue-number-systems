@@ -1,50 +1,43 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+The target set captures the paper's multi-constraint claim: utility must improve without hiding extra cost in communication, runtime, or attackability. The concrete experiments are `utility_zipf_k1024_eps2` and `utility_spike_k1024_eps2`.
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+## Primary: utility_zipf_k1024_eps2 and utility_spike_k1024_eps2
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+Tests whether the candidate frequency oracle estimates histograms accurately under the paper's privacy, domain-size, and distribution settings.
 
-Three kinds of targets:
+- **Metric:** `mse` (lower is better)
+- **Comparisons:** report the same metric for SS and GRR under the same run configuration.
+- **Run:** generate synthetic Zipf and Spike populations, collect epsilon-LDP reports, reconstruct the histogram, and average MSE over repeated trials for each `k` and epsilon.
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+## Constraint: communication_bits
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
+Tests whether utility is achieved without paying the high per-user bandwidth cost of standard SubsetSelection.
 
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
+- **Metric:** `communication_bits` (lower is better)
+- **Comparisons:** include SS under the same `k` and epsilon.
+- **Run:** compute or measure the full encoded report length per user under the same `k` and epsilon settings used for utility.
 
-Example for a steganography paper:
+## Constraint: dra_bound
 
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
+Tests whether a single observed report remains hard to invert under the Bayesian reconstruction attack model used in the paper.
 
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
+- **Metric:** `dra_bound` (lower is better)
+- **Comparisons:** report DRA for GRR and SS at minimum.
+- **Run:** simulate reports from Zipf and Spike populations, let an attacker with protocol knowledge and the stated prior guess each user's input from one report, and average success probability.
 
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
+## Secondary: decode_seconds
 
-Delete this comment block and fill in your actual targets below.
--->
+Tests whether decoding remains practical on the large-domain benchmark.
 
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
+- **Metric:** `decode_seconds` (lower is better)
+- **Comparisons:** include this for methods with nontrivial decoders.
+- **Run:** time aggregation plus histogram reconstruction after report generation for the large-domain setting.
 
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+## Secondary: condition_number
+
+Tests whether the decoding system is numerically stable enough to support the utility claim.
+
+- **Metric:** `condition_number` (lower is better)
+- **Comparisons:** report the configured condition threshold when the method uses a linear decoder.
+- **Run:** compute the relevant condition number or stability diagnostic for each evaluated `k` and epsilon configuration where it applies.

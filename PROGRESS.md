@@ -2,36 +2,25 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Implemented the paper's core ModularSubsetSelection algorithm: RNS prime moduli selection, one randomly chosen residue block per user, SubsetSelection perturbation, variance-weighted sparse design matrix, and LSMR decoding.
+- Implemented GRR and SS baselines plus synthetic Zipf and Spike data generation.
+- Added reusable evaluation that reads output artifacts from `outputs/*.json` and writes `scoring/scores.json`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- Pending compute-node run. The first submitted job will run `k=1024`, `n=10000`, `epsilon=2.0`, Zipf and Spike distributions, with GRR, SS, and MSS.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first end-to-end job and compare MSS against SS/GRR on MSE, communication bits, and DRA bound.
+- If the core setting supports the claim, expand to more epsilons or the `k=22000` setting.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The URL printed in the paper returns 404. The apparent public code release is `https://github.com/hharcolezi/private-frequency-oracle-rns`, which was inspected under `tmp/`.
+- The login environment does not currently have NumPy installed, so local smoke tests are deferred to the container setup/job path.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The first reproduction run uses 20 trials instead of the paper's 300 seeds to fit a quick validation job. The procedure and algorithm are unchanged; only the number of Monte Carlo repetitions is reduced.
+- The first run evaluates `k=1024`, `n=10000`, `epsilon=2.0` rather than the full epsilon grid and `k=22000`. This is an initial core-claim setting before scaling up.
