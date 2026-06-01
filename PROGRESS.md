@@ -5,6 +5,7 @@
 - Implemented the paper's core ModularSubsetSelection algorithm: RNS prime moduli selection, one randomly chosen residue block per user, SubsetSelection perturbation, variance-weighted sparse design matrix, and LSMR decoding.
 - Implemented GRR and SS baselines plus synthetic Zipf and Spike data generation.
 - Added reusable evaluation that reads output artifacts from `outputs/*.json` and writes `scoring/scores.json`.
+- Continuation audit fixed the main algorithmic gap: modulus search now computes the condition number on the variance-weighted design matrix used by the GLS/LSMR decoder, and it searches all configured block counts before selecting a valid tuple.
 
 ## Results
 
@@ -17,10 +18,11 @@
 - Current milestone: `core_claim_plus`, because the actual MSS pipeline demonstrates the paper's utility/communication/privacy tradeoff across two distributions and two privacy settings.
 - Compute job `6c0490f5-f11` completed successfully for `utility_zipf_k22000_eps2`.
 - `utility_zipf_k22000_eps2`: GRR MSE `3.21e-5`, SS MSE `3.13e-5`, MSS MSE `3.16e-5`. MSS used `9565` communication bits versus SS `11588`, had DRA bound `1.16e-4` versus SS `1.91e-4`, condition number `9.51`, and average decode time `0.013s`.
-- Current milestone: `secondary_claims`, because the large-domain result adds evidence for the paper's sparse decoding, conditioning, communication, and attackability claims beyond the smaller core utility experiments.
+- Current conservative milestone: `method_runs` pending a fresh job with the weighted-moduli patch. Previous completed runs supported `secondary_claims`, but those artifacts should be regenerated because the moduli-selection code changed.
 
 ## Remaining
 
+- Regenerate all output artifacts and `scoring/scores.json` from the patched implementation so every score is backed by the current `outputs/*.json` files.
 - Implementing PGR and OUE baselines would allow direct reproduction of the full baseline set.
 - Increasing the number of Monte Carlo trials toward the paper's 300-seed protocol would tighten error bars, but the current 3- to 5-trial runs are enough to validate the reusable environment and main trends.
 
@@ -30,6 +32,7 @@
 - The login environment does not currently have NumPy installed, so local smoke tests are deferred to the container setup/job path.
 - Continuation audit found the method/evaluation separation structurally valid. The compute-node validation confirms the evaluator reads artifacts and does not regenerate the experiment.
 - For `k=22000`, GRR's reproduced MSE is far below the analytical worst-case reference because the implemented evaluator uses empirical Zipf samples plus nonnegative clipping/renormalization post-processing. The main MSS-vs-SS utility and constraint comparisons remain plausible and are computed from actual artifacts.
+- Local numerical smoke tests cannot run in the login Python because NumPy is not installed there; syntax validation and `validate.py --compare` pass locally, and numerical validation is submitted through the container.
 
 ## Deviations from Paper
 

@@ -20,11 +20,11 @@ Tests whether utility is achieved without paying the high per-user bandwidth cos
 
 ## Constraint: dra_bound
 
-Tests whether a single observed report remains hard to invert under the Bayesian reconstruction attack model used in the paper.
+Tests whether a single observed report remains hard to invert under the Bayesian reconstruction attack model used in the paper. The scorer records the paper's closed-form single-report reconstruction bound for each protocol, using the same public parameters as the utility run.
 
 - **Metric:** `dra_bound` (lower is better)
 - **Comparisons:** report DRA for GRR and SS at minimum.
-- **Run:** simulate reports from Zipf and Spike populations, let an attacker with protocol knowledge and the stated prior guess each user's input from one report, and average success probability.
+- **Run:** compute the protocol-specific Bayesian reconstruction bound from the emitted method artifact parameters. Lower values indicate more posterior ambiguity for a one-message attacker with protocol knowledge.
 
 ## Secondary: utility_zipf_k22000_eps2 decode_seconds
 

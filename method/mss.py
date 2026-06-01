@@ -59,8 +59,19 @@ def build_design(k: int, moduli: list[int], weights: np.ndarray | None = None) -
     ).tocsr()
 
 
-def condition_number(k: int, moduli: list[int]) -> float:
-    a = build_design(k, moduli)
+def design_sqrt_weights(moduli: list[int], epsilon: float) -> np.ndarray:
+    """Return block-wise GLS weights, up to the common n_j scale factor."""
+    weights = []
+    for m in moduli:
+        par = ss_params(m, epsilon)
+        pi = par.q + (par.p - par.q) / par.domain
+        weights.append((par.p - par.q) / math.sqrt(pi * (1.0 - pi)))
+    return np.asarray(weights, dtype=np.float64)
+
+
+def condition_number(k: int, moduli: list[int], epsilon: float | None = None) -> float:
+    weights = None if epsilon is None else design_sqrt_weights(moduli, epsilon)
+    a = build_design(k, moduli, weights)
     if k <= 512:
         s = np.linalg.svd(a.toarray(), compute_uv=False)
         return float(s[0] / s[-1])
@@ -107,7 +118,7 @@ def choose_moduli(
     seed: int = 0,
 ) -> tuple[list[int], float]:
     rng = np.random.default_rng(seed)
-    best: tuple[list[int] | None, float, float] = (None, float("inf"), float("inf"))
+    best: tuple[list[int] | None, float, float, float] = (None, float("inf"), float("inf"), float("inf"))
     for ell in range(2, ell_max + 1):
         low = k / (beta * ell)
         high = min(beta * k / ell, 0.95 * k)
@@ -123,17 +134,19 @@ def choose_moduli(
                 candidates.append(m)
         candidates.append(deterministic_fallback(k, ell))
         for m in candidates:
-            kappa = condition_number(k, m)
+            kappa = condition_number(k, m, epsilon)
             if math.isfinite(kappa) and kappa <= kappa_max:
                 bits = mss_bits(m, epsilon)
-                if bits < best[1]:
-                    best = (m, bits, kappa)
-        if best[0] is not None:
-            break
+                # The paper's worst-case MSE bound is proportional to kappa;
+                # use it as the scalable selection objective and break ties
+                # by client communication cost.
+                objective = kappa
+                if (objective, bits) < (best[1], best[2]):
+                    best = (m, objective, bits, kappa)
     if best[0] is None:
         m = deterministic_fallback(k, min(ell_max, max(2, math.ceil(math.log2(k)))))
-        return m, condition_number(k, m)
-    return best[0], best[2]
+        return m, condition_number(k, m, epsilon)
+    return best[0], best[3]
 
 
 def run_mss_trial(
