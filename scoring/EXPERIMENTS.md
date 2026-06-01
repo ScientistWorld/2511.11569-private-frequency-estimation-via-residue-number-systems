@@ -9,3 +9,11 @@ Tests whether a locally private frequency-estimation system can recover a large 
 ## utility_spike_k1024_eps2
 
 Tests the same locally private histogram-estimation task under a concentrated spike population. This distribution stresses high-variance regimes and checks whether the claimed multi-constraint profile is not specific to one synthetic population shape.
+
+## utility_zipf_k1024_eps3
+
+Tests the skewed-population frequency-estimation task at a weaker privacy setting. This checks whether the utility, communication, reconstruction-risk, and decoding-cost profile remains consistent when the privacy budget changes.
+
+## utility_spike_k1024_eps3
+
+Tests the concentrated-population frequency-estimation task at the same weaker privacy setting. This adds a second distribution shape for the epsilon sweep while preserving the same sample size and domain size.

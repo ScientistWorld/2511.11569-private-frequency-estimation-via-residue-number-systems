@@ -15,5 +15,6 @@ cd /home/user
 
 export TRIALS="${TRIALS:-5}"
 export MODULI_TRIALS="${MODULI_TRIALS:-5}"
+export EPSILONS="${EPSILONS:-2.0 3.0}"
 bash scripts/reproduce.sh
 python validate.py --compare

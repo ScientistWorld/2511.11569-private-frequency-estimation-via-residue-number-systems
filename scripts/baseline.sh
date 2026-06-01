@@ -11,7 +11,7 @@
 # You can decide what this baseline script should do yourself.
 #
 # Usage:
-#   bash scripts/baseline.sh [ss|grr] [distribution]
+#   bash scripts/baseline.sh [ss|grr] [distribution] [epsilon]
 
 set -e
 
@@ -19,13 +19,16 @@ cd /home/user
 
 name="${1:-ss}"
 distribution="${2:-zipf}"
+epsilon="${3:-2.0}"
+eps_label="${epsilon%.0}"
+eps_label="${eps_label//./p}"
 
 python -m baseline.baselines \
   --baseline "$name" \
-  --output "outputs/${name}_${distribution}_k1024_eps2.json" \
+  --output "outputs/${name}_${distribution}_k1024_eps${eps_label}.json" \
   --k 1024 \
   --n 10000 \
-  --epsilon 2.0 \
+  --epsilon "$epsilon" \
   --distribution "$distribution" \
   --trials "${TRIALS:-20}" \
   --seed 23

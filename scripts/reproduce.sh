@@ -21,10 +21,12 @@ cd /home/user
 rm -rf outputs
 mkdir -p outputs
 
-for dist in zipf spike; do
-  bash scripts/baseline.sh grr "$dist"
-  bash scripts/baseline.sh ss "$dist"
-  bash scripts/method.sh "$dist"
+for epsilon in ${EPSILONS:-2.0}; do
+  for dist in zipf spike; do
+    bash scripts/baseline.sh grr "$dist" "$epsilon"
+    bash scripts/baseline.sh ss "$dist" "$epsilon"
+    bash scripts/method.sh "$dist" "$epsilon"
+  done
 done
 
 bash scripts/evaluate.sh outputs/*.json

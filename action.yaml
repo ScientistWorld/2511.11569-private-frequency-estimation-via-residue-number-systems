@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "CPU smoke reproduction: install numpy/scipy in the container, run GRR/SS/MSS on Zipf and Spike k=1024 n=10000 eps=2 with 5 trials and 5 moduli-search trials, evaluate scores, and validate against reference.json."
+milestone: core_claim
+notes: "CPU expansion run: rerun GRR/SS/MSS on Zipf and Spike at k=1024 n=10000 for eps=2.0 and eps=3.0 with 5 trials and 5 moduli-search trials, evaluate all artifacts, and validate against the expanded reference."

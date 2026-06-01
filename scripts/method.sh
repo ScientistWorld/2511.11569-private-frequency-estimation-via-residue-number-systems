@@ -4,19 +4,22 @@
 # This script trains/runs the paper's method using code in method/.
 #
 # Usage:
-#   bash scripts/method.sh
+#   bash scripts/method.sh [distribution] [epsilon]
 
 set -e
 
 cd /home/user
 
 distribution="${1:-zipf}"
+epsilon="${2:-2.0}"
+eps_label="${epsilon%.0}"
+eps_label="${eps_label//./p}"
 
 python -m method.mss \
-  --output "outputs/mss_${distribution}_k1024_eps2.json" \
+  --output "outputs/mss_${distribution}_k1024_eps${eps_label}.json" \
   --k 1024 \
   --n 10000 \
-  --epsilon 2.0 \
+  --epsilon "$epsilon" \
   --distribution "$distribution" \
   --trials "${TRIALS:-20}" \
   --ell-max 12 \
