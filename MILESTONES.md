@@ -14,5 +14,10 @@
 - Confirmed implementation is a recognizable MSS reproduction and evaluation remains separate from `method/`.
 - Found stale artifact provenance: `scores.json` includes small-setting scores, but `outputs/` currently only has the large-domain artifacts, so a fresh core rerun is being submitted.
 
+### [2026-06-01 11:02] - core_claim_plus
+- Job `2ad5efc6-784` regenerated the four core `k=1024` experiments from the patched weighted-moduli implementation.
+- `python validate.py --compare` passed and the generated outputs now back the current core scores.
+- Submitting a combined core-plus-large rerun so the large-domain secondary claim is regenerated from the same patched implementation.
+
 ## Stop Justification
-- Not stopped; submitting a validation/reproduction job to regenerate core artifacts from the current code.
+- Not stopped; submitting a combined validation/reproduction job to regenerate the core and large-domain artifacts from the current code.

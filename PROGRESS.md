@@ -19,11 +19,13 @@
 - Compute job `6c0490f5-f11` completed successfully for `utility_zipf_k22000_eps2`.
 - `utility_zipf_k22000_eps2`: GRR MSE `3.21e-5`, SS MSE `3.13e-5`, MSS MSE `3.16e-5`. MSS used `9565` communication bits versus SS `11588`, had DRA bound `1.16e-4` versus SS `1.91e-4`, condition number `9.51`, and average decode time `0.013s`.
 - Continuation audit reset the active milestone to `core_claim_plus`, one level below the previous `secondary_claims` claim, as instructed. The method and evaluator remain structurally sound, but the current `outputs/` directory only contains the large-domain artifacts while `scoring/scores.json` also includes small-setting scores, so a fresh core rerun is being submitted to restore artifact provenance from the patched implementation.
+- Compute job `2ad5efc6-784` completed successfully and `python validate.py --compare` passed after the weighted-moduli fix.
+- Fresh core artifacts now exist for all GRR/SS/MSS combinations across Zipf and Spike at `k=1024`, `epsilon in {2.0, 3.0}`.
+- Updated weighted-moduli core results: at `epsilon=2.0`, MSS MSE is `4.32e-4` on Zipf and `6.11e-4` on Spike, with communication `392.75` bits versus SS `535.0` and DRA bound `0.00295` versus SS `0.00410`; at `epsilon=3.0`, MSS MSE is `3.15e-4` on Zipf and `4.46e-4` on Spike, with communication `204.75` bits versus SS `280.0` and DRA bound `0.00741` versus SS `0.01025`.
 
 ## Remaining
 
-- Regenerate all core output artifacts and `scoring/scores.json` from the patched implementation so every score is backed by the current `outputs/*.json` files.
-- If the core rerun succeeds, rerun the large-domain `k=22000` setting from the patched implementation before restoring `secondary_claims`.
+- Rerun the large-domain `k=22000` setting from the patched implementation, together with the core settings, so `outputs/` and `scoring/scores.json` cover all five reproduced experiments in one consistent artifact set before restoring `secondary_claims`.
 - Implementing PGR and OUE baselines would allow direct reproduction of the full baseline set.
 - Increasing the number of Monte Carlo trials toward the paper's 300-seed protocol would tighten error bars, but the current 3- to 5-trial runs are enough to validate the reusable environment and main trends.
 

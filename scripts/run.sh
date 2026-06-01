@@ -26,5 +26,15 @@ export MAX_LSMR_ITER="${MAX_LSMR_ITER_SMALL:-200}"
 export CLEAR_OUTPUTS=0
 bash scripts/reproduce.sh
 
+export TRIALS="${TRIALS_LARGE:-3}"
+export MODULI_TRIALS="${MODULI_TRIALS_LARGE:-2}"
+export EPSILONS="${EPSILONS_LARGE:-2.0}"
+export K="${K_LARGE:-22000}"
+export DISTRIBUTIONS="${DISTRIBUTIONS_LARGE:-zipf}"
+export ELL_MAX="${ELL_MAX_LARGE:-16}"
+export MAX_LSMR_ITER="${MAX_LSMR_ITER_LARGE:-250}"
+export CLEAR_OUTPUTS=0
+bash scripts/reproduce.sh
+
 bash scripts/evaluate.sh outputs/*.json
 python validate.py --compare
