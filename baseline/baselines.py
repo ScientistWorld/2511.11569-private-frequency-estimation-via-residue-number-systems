@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from data.distributions import empirical_histogram, make_distribution, mse, sample_users
-from data.ldp_primitives import grr_dra, ss_bits, ss_dra, ss_params, ss_randomize
+from data.ldp_primitives import grr_dra, oue_dra, ss_bits, ss_dra, ss_params, ss_randomize
 
 
 def run_ss(samples: np.ndarray, truth: np.ndarray, epsilon: float, seed: int) -> dict:
@@ -44,9 +44,25 @@ def run_grr(samples: np.ndarray, truth: np.ndarray, epsilon: float, seed: int) -
     return {"estimate": est.tolist(), "mse": mse(est, truth)}
 
 
+def run_oue(samples: np.ndarray, truth: np.ndarray, epsilon: float, seed: int) -> dict:
+    """Run Optimal Unary Encoding using the exact aggregate distribution."""
+    rng = np.random.default_rng(seed)
+    k = len(truth)
+    n = len(samples)
+    p = 0.5
+    q = 1.0 / (math.exp(epsilon) + 1.0)
+    true_counts = np.bincount(samples, minlength=k).astype(np.int64)
+    counts = rng.binomial(true_counts, p) + rng.binomial(n - true_counts, q)
+    ybar = counts.astype(np.float64) / float(n)
+    est = np.maximum((ybar - q) / (p - q), 0.0)
+    if est.sum() > 0:
+        est = est / est.sum()
+    return {"estimate": est.tolist(), "mse": mse(est, truth)}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--baseline", choices=["ss", "grr"], required=True)
+    parser.add_argument("--baseline", choices=["ss", "grr", "oue"], required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--k", type=int, default=1024)
     parser.add_argument("--n", type=int, default=10000)
@@ -64,14 +80,24 @@ def main() -> None:
         truth = empirical_histogram(samples, args.k)
         if args.baseline == "ss":
             rows.append(run_ss(samples, truth, args.epsilon, args.seed + 2000 * t))
-        else:
+        elif args.baseline == "grr":
             rows.append(run_grr(samples, truth, args.epsilon, args.seed + 2000 * t))
+        else:
+            rows.append(run_oue(samples, truth, args.epsilon, args.seed + 2000 * t))
 
     metrics = {
         "mse": float(np.mean([r["mse"] for r in rows])),
         "mse_std": float(np.std([r["mse"] for r in rows], ddof=1)) if len(rows) > 1 else 0.0,
-        "communication_bits": ss_bits(args.k, args.epsilon) if args.baseline == "ss" else float(math.ceil(math.log2(args.k))),
-        "dra_bound": ss_dra(args.k, args.epsilon) if args.baseline == "ss" else grr_dra(args.k, args.epsilon),
+        "communication_bits": {
+            "ss": ss_bits(args.k, args.epsilon),
+            "grr": float(math.ceil(math.log2(args.k))),
+            "oue": float(args.k),
+        }[args.baseline],
+        "dra_bound": {
+            "ss": ss_dra(args.k, args.epsilon),
+            "grr": grr_dra(args.k, args.epsilon),
+            "oue": oue_dra(args.k, args.epsilon),
+        }[args.baseline],
     }
     out = {
         "method": args.baseline,

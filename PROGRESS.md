@@ -3,7 +3,7 @@
 ## What Works
 
 - Implemented the paper's core ModularSubsetSelection algorithm: RNS prime moduli selection, one randomly chosen residue block per user, SubsetSelection perturbation, variance-weighted sparse design matrix, and LSMR decoding.
-- Implemented GRR and SS baselines plus synthetic Zipf and Spike data generation.
+- Implemented GRR, SS, and OUE baselines plus synthetic Zipf and Spike data generation.
 - Added reusable evaluation that reads output artifacts from `outputs/*.json` and writes `scoring/scores.json`.
 - Continuation audit fixed the main algorithmic gap: modulus search now computes the condition number on the variance-weighted design matrix used by the GLS/LSMR decoder, and it searches all configured block counts before selecting a valid tuple.
 - The standard evaluator now also recomputes `population_mse` and `population_l1` from emitted estimates, so the main score file covers the same additional error metrics as the train/test split evaluators.
@@ -21,7 +21,7 @@
 
 ## Remaining
 
-- Implementing PGR and OUE baselines would allow direct reproduction of the full baseline set.
+- Implementing PGR would allow direct reproduction of the full baseline set.
 - Increasing the number of Monte Carlo trials toward the paper's 300-seed protocol would tighten error bars, but the current 3- to 5-trial runs are enough to validate the reusable environment and main trends.
 
 ## Issues
@@ -33,6 +33,7 @@
 - Local numerical smoke tests cannot run in the login Python because NumPy is not installed there; syntax validation and `validate.py --compare` pass locally, and numerical validation is submitted through the container.
 - Exact smallest-singular-value and ARPACK-based leading-singular-value condition checks are unreliable for `k=22000` in a one-hour CPU test. The large-domain selector now uses a closed-form weighted-coverage proxy for screening, while still constructing and decoding with the same weighted MSS system.
 - A final packaging audit found that `decode_seconds` was still described as a target. It is now retained only as an unscored diagnostic; `lsmr_iterations` is the machine-independent decode-effort target.
+- Added the paper's OUE/RAPPOR-style baseline to improve baseline coverage. A CPU job is being submitted to regenerate OUE artifacts and rescore all experiments.
 
 ## Deviations from Paper
 

@@ -27,6 +27,7 @@ for epsilon in ${EPSILONS:-2.0}; do
   for dist in ${DISTRIBUTIONS:-zipf spike}; do
     bash scripts/baseline.sh grr "$dist" "$epsilon"
     bash scripts/baseline.sh ss "$dist" "$epsilon"
+    bash scripts/baseline.sh oue "$dist" "$epsilon"
     bash scripts/method.sh "$dist" "$epsilon"
   done
 done

@@ -11,7 +11,7 @@
 # You can decide what this baseline script should do yourself.
 #
 # Usage:
-#   bash scripts/baseline.sh [ss|grr] [distribution] [epsilon]
+#   bash scripts/baseline.sh [ss|grr|oue] [distribution] [epsilon]
 
 set -e
 

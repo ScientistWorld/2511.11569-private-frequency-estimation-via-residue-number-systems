@@ -45,5 +45,10 @@
 - Regenerated `scores.json` so it includes the population error metrics declared in `reference.json`.
 - Documented reference-value approximations and replaced wall-clock scoring language with machine-independent decoding effort.
 
+### [2026-06-01 12:40] - secondary_claims
+- Added OUE, the optimized RAPPOR baseline used by the paper, to the baseline implementation and reference scoring.
+- Updated `scripts/run.sh` so the next job regenerates reduced-scope artifacts from code rather than only validating pre-existing outputs.
+- Submitting a CPU validation job to regenerate all core artifacts, OUE artifacts, train/test score slices, and `scores.json`.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

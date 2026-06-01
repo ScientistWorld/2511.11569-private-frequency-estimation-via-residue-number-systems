@@ -75,6 +75,13 @@
           "condition_number": 10.0,
           "decode_seconds": 0.16,
           "lsmr_iterations": 20.0
+        },
+        "oue": {
+          "type": "baseline",
+          "mse": 7.240616609663105e-05,
+          "mse_std": 0.0,
+          "communication_bits": 1024.0,
+          "dra_bound": 0.004096218798305982
         }
       },
       "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
@@ -154,6 +161,13 @@
           "condition_number": 10.0,
           "decode_seconds": 0.16,
           "lsmr_iterations": 20.0
+        },
+        "oue": {
+          "type": "baseline",
+          "mse": 7.240616609663105e-05,
+          "mse_std": 0.0,
+          "communication_bits": 1024.0,
+          "dra_bound": 0.004096218798305982
         }
       },
       "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
@@ -233,6 +247,13 @@
           "condition_number": 10.0,
           "decode_seconds": 0.16,
           "lsmr_iterations": 20.0
+        },
+        "oue": {
+          "type": "baseline",
+          "mse": 2.2056402200823905e-05,
+          "mse_std": 0.0,
+          "communication_bits": 1024.0,
+          "dra_bound": 0.010295672325775228
         }
       },
       "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
@@ -312,6 +333,13 @@
           "condition_number": 10.0,
           "decode_seconds": 0.16,
           "lsmr_iterations": 20.0
+        },
+        "oue": {
+          "type": "baseline",
+          "mse": 2.2056402200823905e-05,
+          "mse_std": 0.0,
+          "communication_bits": 1024.0,
+          "dra_bound": 0.010295672325775228
         }
       },
       "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
@@ -391,6 +419,13 @@
           "condition_number": 10.0,
           "decode_seconds": 0.16,
           "lsmr_iterations": 20.0
+        },
+        "oue": {
+          "type": "baseline",
+          "mse": 7.240616609663105e-05,
+          "mse_std": 0.0,
+          "communication_bits": 22000.0,
+          "dra_bound": 0.00019066036588478752
         }
       },
       "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."

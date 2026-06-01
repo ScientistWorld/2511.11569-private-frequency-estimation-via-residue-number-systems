@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: secondary_claims
-notes: "Final verification passed: workspace is ready for gym use at secondary_claims with documented reduced-scope limitations."
+notes: "CPU validation job: regenerate reduced-scope artifacts from code, including the new OUE baseline, then rerun scoring and validate.py."

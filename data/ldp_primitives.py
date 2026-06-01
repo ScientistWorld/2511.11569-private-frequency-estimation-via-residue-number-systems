@@ -59,3 +59,14 @@ def ss_dra(k: int, epsilon: float) -> float:
 
 def grr_dra(k: int, epsilon: float) -> float:
     return float(math.exp(epsilon) / (math.exp(epsilon) + k - 1.0))
+
+
+def oue_dra(k: int, epsilon: float) -> float:
+    """Exact MAP success probability for OUE under a uniform prior."""
+    p = 0.5
+    q = 1.0 / (math.exp(epsilon) + 1.0)
+    if k <= 0:
+        raise ValueError("k must be positive")
+    truth_in_ones = p * (1.0 - (1.0 - q) ** k) / (k * q)
+    all_zero_report = (1.0 - p) * (1.0 - q) ** (k - 1) / k
+    return float(truth_in_ones + all_zero_report)
