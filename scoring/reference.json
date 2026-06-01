@@ -7,31 +7,48 @@
       "metrics": {
         "mse": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean squared error against the trial histogram; primary utility metric."
         },
         "mse_std": {
           "higher_is_better": false,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Standard deviation of trial MSE; catches brittle runs with unstable utility."
+        },
+        "population_mse": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean squared error against the configured population distribution, recomputed from emitted estimates."
+        },
+        "population_l1": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "L1 histogram error against the configured population distribution, recomputed from emitted estimates."
         },
         "communication_bits": {
           "higher_is_better": false,
-          "coefficient": -0.4
+          "coefficient": -0.4,
+          "description": "Per-user report size; penalizes utility gains that hide extra bandwidth cost."
         },
         "dra_bound": {
           "higher_is_better": false,
-          "coefficient": -0.3
+          "coefficient": -0.3,
+          "description": "Closed-form single-report reconstruction bound; penalizes easier inversion by an attacker."
         },
         "condition_number": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Numerical stability diagnostic for linear reconstruction systems."
         },
         "decode_seconds": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": 0.0,
+          "description": "Unscored legacy wall-clock diagnostic retained only for compatibility with existing score artifacts."
         },
         "lsmr_iterations": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Machine-independent decode-effort proxy for iterative linear solvers."
         }
       },
       "results": {
@@ -68,31 +85,48 @@
       "metrics": {
         "mse": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean squared error against the trial histogram; primary utility metric."
         },
         "mse_std": {
           "higher_is_better": false,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Standard deviation of trial MSE; catches brittle runs with unstable utility."
+        },
+        "population_mse": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean squared error against the configured population distribution, recomputed from emitted estimates."
+        },
+        "population_l1": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "L1 histogram error against the configured population distribution, recomputed from emitted estimates."
         },
         "communication_bits": {
           "higher_is_better": false,
-          "coefficient": -0.4
+          "coefficient": -0.4,
+          "description": "Per-user report size; penalizes utility gains that hide extra bandwidth cost."
         },
         "dra_bound": {
           "higher_is_better": false,
-          "coefficient": -0.3
+          "coefficient": -0.3,
+          "description": "Closed-form single-report reconstruction bound; penalizes easier inversion by an attacker."
         },
         "condition_number": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Numerical stability diagnostic for linear reconstruction systems."
         },
         "decode_seconds": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": 0.0,
+          "description": "Unscored legacy wall-clock diagnostic retained only for compatibility with existing score artifacts."
         },
         "lsmr_iterations": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Machine-independent decode-effort proxy for iterative linear solvers."
         }
       },
       "results": {
@@ -129,31 +163,48 @@
       "metrics": {
         "mse": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean squared error against the trial histogram; primary utility metric."
         },
         "mse_std": {
           "higher_is_better": false,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Standard deviation of trial MSE; catches brittle runs with unstable utility."
+        },
+        "population_mse": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean squared error against the configured population distribution, recomputed from emitted estimates."
+        },
+        "population_l1": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "L1 histogram error against the configured population distribution, recomputed from emitted estimates."
         },
         "communication_bits": {
           "higher_is_better": false,
-          "coefficient": -0.4
+          "coefficient": -0.4,
+          "description": "Per-user report size; penalizes utility gains that hide extra bandwidth cost."
         },
         "dra_bound": {
           "higher_is_better": false,
-          "coefficient": -0.3
+          "coefficient": -0.3,
+          "description": "Closed-form single-report reconstruction bound; penalizes easier inversion by an attacker."
         },
         "condition_number": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Numerical stability diagnostic for linear reconstruction systems."
         },
         "decode_seconds": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": 0.0,
+          "description": "Unscored legacy wall-clock diagnostic retained only for compatibility with existing score artifacts."
         },
         "lsmr_iterations": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Machine-independent decode-effort proxy for iterative linear solvers."
         }
       },
       "results": {
@@ -190,31 +241,48 @@
       "metrics": {
         "mse": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean squared error against the trial histogram; primary utility metric."
         },
         "mse_std": {
           "higher_is_better": false,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Standard deviation of trial MSE; catches brittle runs with unstable utility."
+        },
+        "population_mse": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean squared error against the configured population distribution, recomputed from emitted estimates."
+        },
+        "population_l1": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "L1 histogram error against the configured population distribution, recomputed from emitted estimates."
         },
         "communication_bits": {
           "higher_is_better": false,
-          "coefficient": -0.4
+          "coefficient": -0.4,
+          "description": "Per-user report size; penalizes utility gains that hide extra bandwidth cost."
         },
         "dra_bound": {
           "higher_is_better": false,
-          "coefficient": -0.3
+          "coefficient": -0.3,
+          "description": "Closed-form single-report reconstruction bound; penalizes easier inversion by an attacker."
         },
         "condition_number": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Numerical stability diagnostic for linear reconstruction systems."
         },
         "decode_seconds": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": 0.0,
+          "description": "Unscored legacy wall-clock diagnostic retained only for compatibility with existing score artifacts."
         },
         "lsmr_iterations": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Machine-independent decode-effort proxy for iterative linear solvers."
         }
       },
       "results": {
@@ -251,31 +319,48 @@
       "metrics": {
         "mse": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean squared error against the trial histogram; primary utility metric."
         },
         "mse_std": {
           "higher_is_better": false,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Standard deviation of trial MSE; catches brittle runs with unstable utility."
+        },
+        "population_mse": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean squared error against the configured population distribution, recomputed from emitted estimates."
+        },
+        "population_l1": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "L1 histogram error against the configured population distribution, recomputed from emitted estimates."
         },
         "communication_bits": {
           "higher_is_better": false,
-          "coefficient": -0.4
+          "coefficient": -0.4,
+          "description": "Per-user report size; penalizes utility gains that hide extra bandwidth cost."
         },
         "dra_bound": {
           "higher_is_better": false,
-          "coefficient": -0.3
+          "coefficient": -0.3,
+          "description": "Closed-form single-report reconstruction bound; penalizes easier inversion by an attacker."
         },
         "condition_number": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Numerical stability diagnostic for linear reconstruction systems."
         },
         "decode_seconds": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": 0.0,
+          "description": "Unscored legacy wall-clock diagnostic retained only for compatibility with existing score artifacts."
         },
         "lsmr_iterations": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Machine-independent decode-effort proxy for iterative linear solvers."
         }
       },
       "results": {

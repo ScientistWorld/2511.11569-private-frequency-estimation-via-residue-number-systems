@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from statistics import mean, stdev
 
+from data.distributions import make_distribution
+
 
 SLICE_NAME = "test"
 SLICE_PARITY = 1
@@ -54,6 +56,35 @@ def averaged(rows: list[dict], key: str, fallback: float | None = None) -> float
     return fallback
 
 
+def population_distribution(artifact: dict) -> list[float] | None:
+    config = artifact.get("config", {})
+    k = config.get("k")
+    distribution = config.get("distribution")
+    if k is None or distribution is None:
+        return None
+    return make_distribution(str(distribution), int(k)).tolist()
+
+
+def estimate_errors(rows: list[dict], truth: list[float] | None) -> dict[str, float]:
+    if truth is None:
+        return {}
+    mse_vals = []
+    l1_vals = []
+    for row in rows:
+        estimate = row.get("estimate")
+        if not isinstance(estimate, list) or len(estimate) != len(truth):
+            continue
+        diffs = [float(est) - ref for est, ref in zip(estimate, truth)]
+        mse_vals.append(mean(diff * diff for diff in diffs))
+        l1_vals.append(sum(abs(diff) for diff in diffs))
+    out = {}
+    if mse_vals:
+        out["population_mse"] = float(mean(mse_vals))
+    if l1_vals:
+        out["population_l1"] = float(mean(l1_vals))
+    return out
+
+
 def scored_metrics(artifact: dict) -> dict:
     metrics = artifact.get("metrics", {})
     rows = selected_trials(artifact)
@@ -68,11 +99,10 @@ def scored_metrics(artifact: dict) -> dict:
         out["mse_std"] = float(stdev(mse_vals))
     elif len(mse_vals) == 1:
         out["mse_std"] = 0.0
+    out.update(estimate_errors(rows, population_distribution(artifact)))
 
     if "condition_number" in metrics:
         out["condition_number"] = metrics["condition_number"]
-    if "decode_seconds" in metrics or any("decode_seconds" in row for row in rows):
-        out["decode_seconds"] = averaged(rows, "decode_seconds", metrics.get("decode_seconds"))
     if "lsmr_iterations" in metrics or any("lsmr_iterations" in row for row in rows):
         out["lsmr_iterations"] = averaged(rows, "lsmr_iterations", metrics.get("lsmr_iterations"))
     return {key: val for key, val in out.items() if val is not None}
