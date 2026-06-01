@@ -13,8 +13,8 @@
           "mse_std": 7.827933594581595e-06,
           "communication_bits": 392.75,
           "dra_bound": 0.0029536855414044843,
-          "condition_number": 2.320349212055254,
-          "decode_seconds": 0.0016348098404705524,
+          "condition_number": 2.3203472154732854,
+          "decode_seconds": 0.001953796669840813,
           "lsmr_iterations": 20.0
         },
         "ss": {
@@ -38,8 +38,8 @@
           "mse_std": 9.648578211739905e-06,
           "communication_bits": 204.75,
           "dra_bound": 0.0074065577708938065,
-          "condition_number": 2.3203505813835,
-          "decode_seconds": 0.0017210237681865692,
+          "condition_number": 2.320347668142509,
+          "decode_seconds": 0.0017151424195617436,
           "lsmr_iterations": 20.0
         },
         "ss": {
@@ -63,8 +63,8 @@
           "mse_std": 6.60009602055273e-06,
           "communication_bits": 392.75,
           "dra_bound": 0.0029536855414044843,
-          "condition_number": 2.320349099107737,
-          "decode_seconds": 0.0019005645997822284,
+          "condition_number": 2.3203485566041926,
+          "decode_seconds": 0.0020128576550632717,
           "lsmr_iterations": 20.0
         },
         "ss": {
@@ -88,8 +88,8 @@
           "mse_std": 1.0598600819337088e-05,
           "communication_bits": 204.75,
           "dra_bound": 0.0074065577708938065,
-          "condition_number": 2.320350255994315,
-          "decode_seconds": 0.0018127693794667721,
+          "condition_number": 2.3200245664403383,
+          "decode_seconds": 0.0016760351601988078,
           "lsmr_iterations": 20.0
         },
         "ss": {
@@ -97,6 +97,22 @@
           "mse_std": 4.4610258941234765e-06,
           "communication_bits": 280.0,
           "dra_bound": 0.010251952848350553
+        }
+      }
+    },
+    "utility_zipf_k22000_eps2": {
+      "results": {
+        "grr": {
+          "mse": 3.207915360630714e-05,
+          "mse_std": 3.3604407739559795e-07,
+          "communication_bits": 15.0,
+          "dra_bound": 0.0003357686751831201
+        },
+        "ss": {
+          "mse": 3.1281746240201435e-05,
+          "mse_std": 3.231477877346354e-07,
+          "communication_bits": 11588.0,
+          "dra_bound": 0.00019067496027644665
         }
       }
     }
