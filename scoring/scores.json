@@ -9,13 +9,13 @@
           "dra_bound": 0.007171132161385462
         },
         "mss": {
-          "mse": 0.0006883308760543208,
-          "mse_std": 1.0017727122557649e-05,
-          "communication_bits": 300.6666666666667,
-          "dra_bound": 0.003021889594832327,
-          "condition_number": 8.356971088205709,
-          "decode_seconds": 0.003729839436709881,
-          "lsmr_iterations": 56.0
+          "mse": 0.00061068595312205,
+          "mse_std": 7.827933594581595e-06,
+          "communication_bits": 392.75,
+          "dra_bound": 0.0029536855414044843,
+          "condition_number": 2.3203491900621396,
+          "decode_seconds": 0.0016348814126104117,
+          "lsmr_iterations": 20.0
         },
         "ss": {
           "mse": 0.000585668989018159,
@@ -34,13 +34,13 @@
           "dra_bound": 0.0192558867055471
         },
         "mss": {
-          "mse": 0.0005267447738038953,
-          "mse_std": 5.0942310047066174e-06,
-          "communication_bits": 157.33333333333334,
-          "dra_bound": 0.007514103772988032,
-          "condition_number": 8.356971023935314,
-          "decode_seconds": 0.004128993162885309,
-          "lsmr_iterations": 58.0
+          "mse": 0.00044638505568680916,
+          "mse_std": 9.648578211739905e-06,
+          "communication_bits": 204.75,
+          "dra_bound": 0.0074065577708938065,
+          "condition_number": 2.320350698546818,
+          "decode_seconds": 0.0015929933171719313,
+          "lsmr_iterations": 20.0
         },
         "ss": {
           "mse": 0.0004200814577354028,
@@ -59,13 +59,13 @@
           "dra_bound": 0.007171132161385462
         },
         "mss": {
-          "mse": 0.0004849897398370178,
-          "mse_std": 9.245661786830968e-06,
-          "communication_bits": 300.6666666666667,
-          "dra_bound": 0.003021889594832327,
-          "condition_number": 8.356971589902894,
-          "decode_seconds": 0.004506925353780389,
-          "lsmr_iterations": 55.6
+          "mse": 0.0004316105487747702,
+          "mse_std": 6.60009602055273e-06,
+          "communication_bits": 392.75,
+          "dra_bound": 0.0029536855414044843,
+          "condition_number": 2.3203492621463746,
+          "decode_seconds": 0.0018645108211785555,
+          "lsmr_iterations": 20.0
         },
         "ss": {
           "mse": 0.00041419320552037,
@@ -84,44 +84,19 @@
           "dra_bound": 0.0192558867055471
         },
         "mss": {
-          "mse": 0.0003726963397039996,
-          "mse_std": 4.619878882695893e-06,
-          "communication_bits": 157.33333333333334,
-          "dra_bound": 0.007514103772988032,
-          "condition_number": 8.355972493077958,
-          "decode_seconds": 0.0042940160725265745,
-          "lsmr_iterations": 57.6
+          "mse": 0.0003149982756397023,
+          "mse_std": 1.0598600819337088e-05,
+          "communication_bits": 204.75,
+          "dra_bound": 0.0074065577708938065,
+          "condition_number": 2.3203506172872372,
+          "decode_seconds": 0.0018021462485194207,
+          "lsmr_iterations": 20.0
         },
         "ss": {
           "mse": 0.0002963678340884444,
           "mse_std": 4.4610258941234765e-06,
           "communication_bits": 280.0,
           "dra_bound": 0.010251952848350553
-        }
-      }
-    },
-    "utility_zipf_k22000_eps2": {
-      "results": {
-        "grr": {
-          "mse": 3.207915360630714e-05,
-          "mse_std": 3.3604407739559795e-07,
-          "communication_bits": 15.0,
-          "dra_bound": 0.0003357686751831201
-        },
-        "mss": {
-          "mse": 3.161667106975373e-05,
-          "mse_std": 2.299894944735088e-07,
-          "communication_bits": 9565.0,
-          "dra_bound": 0.00011554045525794173,
-          "condition_number": 9.514364454222562,
-          "decode_seconds": 0.013016383008410534,
-          "lsmr_iterations": 27.0
-        },
-        "ss": {
-          "mse": 3.1281746240201435e-05,
-          "mse_std": 3.231477877346354e-07,
-          "communication_bits": 11588.0,
-          "dra_bound": 0.00019067496027644665
         }
       }
     }
