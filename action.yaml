@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
+action: pending
+gpus: 1
 test: false
-milestone: secondary_claims
-notes: "Reproduced the actual MSS method on the core k=1024 settings and one large-domain k=22000 setting. Large-domain job 6c0490f5-f11 supports secondary decoding/conditioning/communication/DRA claims; full PGR/OUE baselines and 300-trial epsilon grid remain unreproduced."
+milestone: core_claim_plus
+notes: ""
