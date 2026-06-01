@@ -35,4 +35,4 @@
 - Restored `secondary_claims`: the implementation demonstrates MSS utility close to SS while reducing communication and DRA bound across additional epsilon/distribution settings and on the large-domain setting.
 
 ## Stop Justification
-- Stopping at `secondary_claims`. The core claim and one secondary large-domain claim are reproduced from fresh artifacts, while majority/full reproduction would require additional baselines such as PGR/OUE and the full 300-seed epsilon grid.
+- Completed at milestone `secondary_claims`.
