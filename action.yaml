@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run the actual MSS pipeline plus GRR/SS baselines on the paper's large-domain Zipf setting k=22000, n=10000, epsilon=2.0 with 3 trials to strengthen runtime and scalability evidence."
+notes: "Audit restored core_claim_plus. Submit CPU job for the actual MSS pipeline plus GRR/SS baselines on the paper's large-domain Zipf setting k=22000, n=10000, epsilon=2.0 with 3 trials; subset sampling was optimized to avoid per-report O(k) pool allocation."
