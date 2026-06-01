@@ -18,11 +18,12 @@
 - Current milestone: `core_claim_plus`, because the actual MSS pipeline demonstrates the paper's utility/communication/privacy tradeoff across two distributions and two privacy settings.
 - Compute job `6c0490f5-f11` completed successfully for `utility_zipf_k22000_eps2`.
 - `utility_zipf_k22000_eps2`: GRR MSE `3.21e-5`, SS MSE `3.13e-5`, MSS MSE `3.16e-5`. MSS used `9565` communication bits versus SS `11588`, had DRA bound `1.16e-4` versus SS `1.91e-4`, condition number `9.51`, and average decode time `0.013s`.
-- Current conservative milestone: `method_runs` pending a fresh job with the weighted-moduli patch. Previous completed runs supported `secondary_claims`, but those artifacts should be regenerated because the moduli-selection code changed.
+- Continuation audit reset the active milestone to `core_claim_plus`, one level below the previous `secondary_claims` claim, as instructed. The method and evaluator remain structurally sound, but the current `outputs/` directory only contains the large-domain artifacts while `scoring/scores.json` also includes small-setting scores, so a fresh core rerun is being submitted to restore artifact provenance from the patched implementation.
 
 ## Remaining
 
-- Regenerate all output artifacts and `scoring/scores.json` from the patched implementation so every score is backed by the current `outputs/*.json` files.
+- Regenerate all core output artifacts and `scoring/scores.json` from the patched implementation so every score is backed by the current `outputs/*.json` files.
+- If the core rerun succeeds, rerun the large-domain `k=22000` setting from the patched implementation before restoring `secondary_claims`.
 - Implementing PGR and OUE baselines would allow direct reproduction of the full baseline set.
 - Increasing the number of Monte Carlo trials toward the paper's 300-seed protocol would tighten error bars, but the current 3- to 5-trial runs are enough to validate the reusable environment and main trends.
 
