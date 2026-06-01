@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: secondary_claims
-notes: "CPU validation job: regenerate scoring files from existing MSS/SS/GRR artifacts after evaluator-target cleanup and rerun validate.py."
+notes: "Final verification passed: workspace is ready for gym use at secondary_claims with documented reduced-scope limitations."

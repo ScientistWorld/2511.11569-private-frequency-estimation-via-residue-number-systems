@@ -40,5 +40,10 @@
 - Removed wall-clock decode time as an optimization target in `TARGETS.md`; `lsmr_iterations` remains the machine-independent decode-effort target.
 - Submitting a CPU validation job to regenerate score files from the existing artifacts and rerun `validate.py`.
 
+### [2026-06-01 12:28] - secondary_claims
+- Final verification confirmed the claimed milestone is justified.
+- Regenerated `scores.json` so it includes the population error metrics declared in `reference.json`.
+- Documented reference-value approximations and replaced wall-clock scoring language with machine-independent decoding effort.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

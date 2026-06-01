@@ -4,8 +4,6 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from data.distributions import make_distribution
-
 
 def load_artifacts(patterns: list[str]) -> list[dict]:
     artifacts = []
@@ -18,13 +16,25 @@ def load_artifacts(patterns: list[str]) -> list[dict]:
     return artifacts
 
 
+def make_distribution(kind: str, k: int, zipf_s: float = 3.0) -> list[float]:
+    if kind == "zipf":
+        vals = [float(rank) ** (-zipf_s) for rank in range(1, k + 1)]
+        total = sum(vals)
+        return [val / total for val in vals]
+    if kind == "spike":
+        return [1.0] + [0.0] * (k - 1)
+    if kind == "uniform":
+        return [1.0 / k] * k
+    raise ValueError(f"unknown distribution: {kind}")
+
+
 def population_distribution(artifact: dict) -> list[float] | None:
     config = artifact.get("config", {})
     k = config.get("k")
     distribution = config.get("distribution")
     if k is None or distribution is None:
         return None
-    return make_distribution(str(distribution), int(k)).tolist()
+    return make_distribution(str(distribution), int(k))
 
 
 def estimate_errors(artifact: dict) -> dict[str, float]:

@@ -76,7 +76,8 @@
           "decode_seconds": 0.16,
           "lsmr_iterations": 20.0
         }
-      }
+      },
+      "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
     },
     "utility_spike_k1024_eps2": {
       "description": "Spike synthetic LDP frequency estimation at k=1024, n=10000, epsilon=2.0. Paper reports the same relative utility and communication trends as Zipf.",
@@ -154,7 +155,8 @@
           "decode_seconds": 0.16,
           "lsmr_iterations": 20.0
         }
-      }
+      },
+      "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
     },
     "utility_zipf_k1024_eps3": {
       "description": "Zipf(s=3) synthetic LDP frequency estimation at k=1024, n=10000, epsilon=3.0. This extends the core MSS utility/communication/privacy tradeoff to a weaker privacy setting from the paper's epsilon sweep.",
@@ -232,7 +234,8 @@
           "decode_seconds": 0.16,
           "lsmr_iterations": 20.0
         }
-      }
+      },
+      "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
     },
     "utility_spike_k1024_eps3": {
       "description": "Spike synthetic LDP frequency estimation at k=1024, n=10000, epsilon=3.0. This checks the same tradeoff under a concentrated distribution at the weaker privacy setting.",
@@ -310,7 +313,8 @@
           "decode_seconds": 0.16,
           "lsmr_iterations": 20.0
         }
-      }
+      },
+      "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
     },
     "utility_zipf_k22000_eps2": {
       "description": "Large-domain Zipf(s=3) LDP frequency estimation at k=22000, n=10000, epsilon=2.0, matching the paper runtime setting in Table 2 and utility setting in Figure 1.",
@@ -388,7 +392,8 @@
           "decode_seconds": 0.16,
           "lsmr_iterations": 20.0
         }
-      }
+      },
+      "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
     }
   }
 }
