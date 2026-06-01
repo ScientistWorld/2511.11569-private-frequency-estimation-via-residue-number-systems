@@ -1,26 +1,150 @@
+# Overview
+
+- **Paper ID:** 2511.11569
+- **Title:** Private Frequency Estimation Via Residue Number Systems
+- **Domain:** Local Differential Privacy / Frequency Estimation
+- **TL;DR:** The paper proposes ModularSubsetSelection, a single-message LDP frequency oracle that aims to match near-optimal histogram MSE while reducing SubsetSelection communication, lowering projective-geometry decoding cost, and reducing single-report reconstruction attack success.
+
+## Short Summary
+
+The paper studies locally differentially private frequency estimation over a finite domain `[k]`, where each user sends one randomized report and an untrusted server estimates the population histogram. Its proposed method combines residue-number encodings with SubsetSelection on one randomly chosen modular coordinate, then reconstructs the full histogram with a variance-weighted sparse least-squares decoder. The central claim is a multi-constraint trade-off: MSE close to SS/PGR/OUE and much better than GRR, fewer transmitted bits than SS, faster decoding than PGR, and lower empirical data reconstruction attack success.
+
+## Key Results
+
+- Worst-case MSE is bounded by a condition-number factor times the SS bound, with modulus search intended to keep the weighted design matrix well conditioned.
+- In the main experiments, MSE tracks SS/PGR/OUE closely and substantially improves over GRR on Zipf and Spike synthetic histograms.
+- The method reduces per-user communication versus SS and reports the lowest empirical single-message DRA success among the evaluated protocols.
+
+---
+
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+This benchmark is about locally differentially private frequency estimation. There are `n` users, each holding one private categorical value in a finite domain `[k]`. Each user must send an epsilon-LDP randomized report to an untrusted server, and the server must estimate the full population histogram.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+Do not assume any particular encoding, algebraic construction, or decoder here. A future scientist should be able to solve the same problem with a different valid LDP frequency-oracle design.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a single-message local-DP frequency oracle estimate large-domain histograms accurately while keeping client communication small, server decoding practical, and single-report reconstruction risk low?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Federated telemetry and analytics often need population statistics without collecting raw user values. A useful solution must be accurate, bandwidth-efficient on clients, scalable on the server, and resistant to inference from any one user's randomized report.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should:
+
+- satisfy the requested epsilon-LDP guarantee for every user report;
+- achieve low histogram mean squared error across privacy levels, domain sizes, and non-uniform input distributions;
+- use fewer client communication bits than high-utility subset-based baselines where possible;
+- avoid excessive server decoding time for large domains;
+- keep Bayesian single-message data reconstruction attack success low.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper introduces ModularSubsetSelection (MSS), a single-message epsilon-LDP frequency oracle for estimating histograms over arbitrary finite domains. The contribution is a modular divide-and-conquer protocol that trades a small constant-factor utility cost for lower client communication, efficient sparse decoding, and reduced single-report attackability.
+
+## Approach
+
+MSS represents each domain value by residues under a tuple of pairwise-coprime moduli. Each user samples one modulus index uniformly, computes the corresponding residue, and applies SubsetSelection over that smaller residue domain using the full privacy budget. The report contains the sampled modulus index and the noisy subset.
+
+The server aggregates noisy subset counts per modulus, debiases each residue histogram with the SubsetSelection inclusion probabilities, builds a CRT-derived sparse design matrix, and solves a variance-weighted least-squares problem, typically with LSMR and optional ridge regularization. Moduli are selected offline to satisfy CRT coverage, full-rank requirements, and a target condition number for the weighted design matrix.
+
+## Main Claims
+
+- **Primary:** MSS achieves histogram MSE close to near-optimal frequency oracles such as SS/PGR/OUE and far below GRR in the evaluated regimes.
+- **Primary constraint:** MSS uses fewer per-user communication bits than standard SS.
+- **Primary constraint:** MSS has lower empirical Bayesian data reconstruction attack success than the evaluated LDP protocols.
+- **Secondary:** MSS decodes faster than PGR in the paper's large-domain runtime comparison.
+- **Secondary:** The modulus-selection procedure keeps the weighted design matrix sufficiently well conditioned, supporting the theoretical MSE bound.
+
+---
+
+# Evaluation
+
+This evaluation should remain method-agnostic: it measures whether any epsilon-LDP frequency-estimation system solves the same task under the same reporting, decoding, and attack model.
+
+## Metrics
+
+- **Histogram MSE:** `(1/k) * ||f_hat - f||_2^2`, averaged over independent trials. Lower is better.
+- **Relative MSE:** MSE ratios or gaps against fixed baselines such as SS and GRR under the same `k`, `n`, epsilon, distribution, and seeds. Lower ratio to strong baselines is better; larger improvement over GRR is better.
+- **Communication bits:** per-user report length in bits, including all information required to decode the report. Lower is better.
+- **DRA success rate:** success probability of a Bayesian adversary that observes one randomized report, knows the protocol and prior, and guesses the user's input. Lower is better.
+- **Server decoding time:** wall-clock time for aggregation and histogram reconstruction after reports are generated. Lower is better.
+- **Numerical conditioning:** condition number or equivalent stability diagnostic for the decoding system when applicable. Lower is better.
+
+## Baselines and Targets
+
+Use the paper's baseline set when available: Generalized Randomized Response (GRR), SubsetSelection (SS), Optimal Unary Encoding / optimized RAPPOR (OUE), and ProjectiveGeometryResponse (PGR). The key target is not one isolated metric; it is the joint profile of high utility, low communication, practical decoding, and low attackability.
+
+Good performance should show MSE near SS/PGR/OUE and clearly better than GRR, communication below SS, DRA below the evaluated baselines, and runtime competitive with or better than high-utility structured baselines such as PGR.
+
+## Evaluation Protocol
+
+Evaluate synthetic categorical populations under the distributions used by the paper: Zipf with exponent `s = 3` and Spike mass on one category. Use the same `k`, `n`, epsilon grid, number of trials, and random seeds for every method in a comparison.
+
+The paper's main settings use `n = 10000`, privacy budgets from `0.5` to `5.0` in increments of `0.5`, and domain sizes including `k = 1024` and `k = 22000` for utility/communication. DRA is evaluated on smaller and moderate domains including `k = 100` and `k = 1024`. Runtime is measured on the large-domain setting `k = 22000`, `n = 10000`.
+
+All methods must be evaluated from generated user reports, not from direct access to raw histograms except for computing final error metrics. Preprocessing, privacy budget, and communication accounting must be consistent across methods.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 15m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+<!-- Write your progress here -->
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 14m | **GPU**: 0.0h
+- **Jobs**: 2 total (2 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 00:00] - none
+- Read the paper and identified the core method: ModularSubsetSelection for LDP frequency estimation using RNS residues, SubsetSelection perturbation, and weighted least-squares decoding.
+- Implemented the method, GRR/SS baselines, synthetic data generation, artifact-based evaluation, and initial scoring references.
+
+### [2026-06-01 10:27] - core_claim
+- Compute job `7e204ce2-1e5` completed successfully and `python validate.py --compare` passed.
+- MSS ran end-to-end on Zipf and Spike synthetic LDP frequency estimation at `k=1024`, `n=10000`, `epsilon=2.0`.
+- The result supports the paper's core tradeoff at this scale: MSS MSE is close to SS while using substantially fewer communication bits and a lower DRA bound than SS/GRR.
+
+### [2026-06-01 10:36] - core_claim_plus
+- Compute job `88a60cef-927` completed successfully and `python validate.py --compare` passed on four experiment groups.
+- Added and ran the `epsilon=3.0` privacy setting for both Zipf and Spike distributions.
+- MSS again improved over GRR in MSE, stayed near SS utility, reduced communication bits versus SS, and reduced the DRA bound versus both SS and GRR.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.

@@ -19,5 +19,4 @@
 - MSS again improved over GRR in MSE, stayed near SS utility, reduced communication bits versus SS, and reduced the DRA bound versus both SS and GRR.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the reusable environment now runs the actual MSS method and baselines, evaluates artifact outputs independently, and demonstrates the central multi-constraint claim across two distributions and two privacy settings.
-- Remaining paper-scale work would mainly increase Monte Carlo seeds and domain size (`k=22000`), which is valuable but not required for a usable core reproduction.
+- Completed at milestone `core_claim_plus`.
