@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Regenerate GRR/SS/MSS core k=1024 plus large-domain k=22000 artifacts, then populate scores.json and train/test split scores from fresh outputs."
+notes: "Packaging audit passed: synthetic data only, download.sh needs no external fetches, and no shared paths are referenced."
