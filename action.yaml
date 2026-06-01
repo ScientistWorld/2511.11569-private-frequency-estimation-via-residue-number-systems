@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim_plus
-notes: "Reproduced the actual MSS method and baselines across Zipf/Spike distributions and eps=2.0/3.0. Artifact-based evaluation and validate.py --compare pass; environment is packaged for future agents."
+action: pending
+gpus: 1
+test: false
+milestone: core_claim
+notes: ""
