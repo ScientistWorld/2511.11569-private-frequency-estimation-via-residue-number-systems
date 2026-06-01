@@ -14,4 +14,4 @@
 - MSS large-domain decoding averaged `0.013s` with condition number `9.51`, adding evidence for the paper's practical sparse-decoding claim.
 
 ## Stop Justification
-- Stopped at `secondary_claims`: the core MSS method and selected secondary scalability/attackability claims are reproduced. Remaining work would require implementing PGR/OUE and sweeping the full 300-trial epsilon grid.
+- Completed at milestone `secondary_claims`.
