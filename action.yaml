@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Audit restored core_claim_plus. Submit CPU job for the actual MSS pipeline plus GRR/SS baselines on the paper's large-domain Zipf setting k=22000, n=10000, epsilon=2.0 with 3 trials; subset sampling was optimized to avoid per-report O(k) pool allocation."
+milestone: secondary_claims
+notes: "Reproduced the actual MSS method on the core k=1024 settings and one large-domain k=22000 setting. Large-domain job 6c0490f5-f11 supports secondary decoding/conditioning/communication/DRA claims; full PGR/OUE baselines and 300-trial epsilon grid remain unreproduced."

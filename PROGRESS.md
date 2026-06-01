@@ -15,20 +15,24 @@
 - `utility_zipf_k1024_eps3`: GRR MSE `5.31e-4`, SS MSE `2.96e-4`, MSS MSE `3.73e-4`. MSS used `157.33` communication bits versus SS `280.0`, and had DRA bound `0.00751` versus SS `0.01025` and GRR `0.01926`.
 - `utility_spike_k1024_eps3`: GRR MSE `7.55e-4`, SS MSE `4.20e-4`, MSS MSE `5.27e-4`. MSS used `157.33` communication bits versus SS `280.0`, with the same DRA reduction.
 - Current milestone: `core_claim_plus`, because the actual MSS pipeline demonstrates the paper's utility/communication/privacy tradeoff across two distributions and two privacy settings.
-- Next submitted job targets `utility_zipf_k22000_eps2`, the paper's large-domain runtime setting, to strengthen the secondary decoding claim.
+- Compute job `6c0490f5-f11` completed successfully for `utility_zipf_k22000_eps2`.
+- `utility_zipf_k22000_eps2`: GRR MSE `3.21e-5`, SS MSE `3.13e-5`, MSS MSE `3.16e-5`. MSS used `9565` communication bits versus SS `11588`, had DRA bound `1.16e-4` versus SS `1.91e-4`, condition number `9.51`, and average decode time `0.013s`.
+- Current milestone: `secondary_claims`, because the large-domain result adds evidence for the paper's sparse decoding, conditioning, communication, and attackability claims beyond the smaller core utility experiments.
 
 ## Remaining
 
-- The submitted large-domain job should add `k=22000` Zipf results and runtime evidence.
-- Increasing the number of Monte Carlo trials toward the paper's 300-seed protocol would tighten error bars, but the current 5-trial runs are enough to validate the reusable environment and core trend.
+- Implementing PGR and OUE baselines would allow direct reproduction of the full baseline set.
+- Increasing the number of Monte Carlo trials toward the paper's 300-seed protocol would tighten error bars, but the current 3- to 5-trial runs are enough to validate the reusable environment and main trends.
 
 ## Issues
 
 - The URL printed in the paper returns 404. The apparent public code release is `https://github.com/hharcolezi/private-frequency-oracle-rns`, which was inspected under `tmp/`.
 - The login environment does not currently have NumPy installed, so local smoke tests are deferred to the container setup/job path.
 - Continuation audit found the method/evaluation separation structurally valid. The compute-node validation confirms the evaluator reads artifacts and does not regenerate the experiment.
+- For `k=22000`, GRR's reproduced MSE is far below the analytical worst-case reference because the implemented evaluator uses empirical Zipf samples plus nonnegative clipping/renormalization post-processing. The main MSS-vs-SS utility and constraint comparisons remain plausible and are computed from actual artifacts.
 
 ## Deviations from Paper
 
 - The completed runs used 5 trials instead of the paper's 300 seeds to fit quick validation jobs. The procedure and algorithm are unchanged; only the number of Monte Carlo repetitions is reduced.
-- The completed runs evaluate `k=1024`, `n=10000`, `epsilon in {2.0, 3.0}` rather than the full epsilon grid and `k=22000`.
+- The completed runs evaluate `k=1024`, `n=10000`, `epsilon in {2.0, 3.0}` plus one `k=22000`, `epsilon=2.0` large-domain setting rather than the full epsilon grid.
+- PGR and OUE are not implemented; large-domain runtime is compared against the paper's reported PGR runtime, not a local PGR reproduction.

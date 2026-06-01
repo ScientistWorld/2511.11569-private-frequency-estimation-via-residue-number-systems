@@ -1,5 +1,105 @@
 {
   "experiments": {
+    "utility_spike_k1024_eps2": {
+      "results": {
+        "grr": {
+          "mse": 0.0008911803731261756,
+          "mse_std": 3.0012680047510463e-06,
+          "communication_bits": 10.0,
+          "dra_bound": 0.007171132161385462
+        },
+        "mss": {
+          "mse": 0.0006883308760543208,
+          "mse_std": 1.0017727122557649e-05,
+          "communication_bits": 300.6666666666667,
+          "dra_bound": 0.003021889594832327,
+          "condition_number": 8.356971088205709,
+          "decode_seconds": 0.003729839436709881,
+          "lsmr_iterations": 56.0
+        },
+        "ss": {
+          "mse": 0.000585668989018159,
+          "mse_std": 6.5450866519762675e-06,
+          "communication_bits": 535.0,
+          "dra_bound": 0.004097144517803386
+        }
+      }
+    },
+    "utility_spike_k1024_eps3": {
+      "results": {
+        "grr": {
+          "mse": 0.0007549907984502632,
+          "mse_std": 1.4290966109368616e-05,
+          "communication_bits": 10.0,
+          "dra_bound": 0.0192558867055471
+        },
+        "mss": {
+          "mse": 0.0005267447738038953,
+          "mse_std": 5.0942310047066174e-06,
+          "communication_bits": 157.33333333333334,
+          "dra_bound": 0.007514103772988032,
+          "condition_number": 8.356971023935314,
+          "decode_seconds": 0.004128993162885309,
+          "lsmr_iterations": 58.0
+        },
+        "ss": {
+          "mse": 0.0004200814577354028,
+          "mse_std": 5.061780423453253e-06,
+          "communication_bits": 280.0,
+          "dra_bound": 0.010251952848350553
+        }
+      }
+    },
+    "utility_zipf_k1024_eps2": {
+      "results": {
+        "grr": {
+          "mse": 0.0006317586424950245,
+          "mse_std": 6.314386755454308e-06,
+          "communication_bits": 10.0,
+          "dra_bound": 0.007171132161385462
+        },
+        "mss": {
+          "mse": 0.0004849897398370178,
+          "mse_std": 9.245661786830968e-06,
+          "communication_bits": 300.6666666666667,
+          "dra_bound": 0.003021889594832327,
+          "condition_number": 8.356971589902894,
+          "decode_seconds": 0.004506925353780389,
+          "lsmr_iterations": 55.6
+        },
+        "ss": {
+          "mse": 0.00041419320552037,
+          "mse_std": 6.897406571092902e-06,
+          "communication_bits": 535.0,
+          "dra_bound": 0.004097144517803386
+        }
+      }
+    },
+    "utility_zipf_k1024_eps3": {
+      "results": {
+        "grr": {
+          "mse": 0.0005306603684030925,
+          "mse_std": 8.583159918169646e-06,
+          "communication_bits": 10.0,
+          "dra_bound": 0.0192558867055471
+        },
+        "mss": {
+          "mse": 0.0003726963397039996,
+          "mse_std": 4.619878882695893e-06,
+          "communication_bits": 157.33333333333334,
+          "dra_bound": 0.007514103772988032,
+          "condition_number": 8.355972493077958,
+          "decode_seconds": 0.0042940160725265745,
+          "lsmr_iterations": 57.6
+        },
+        "ss": {
+          "mse": 0.0002963678340884444,
+          "mse_std": 4.4610258941234765e-06,
+          "communication_bits": 280.0,
+          "dra_bound": 0.010251952848350553
+        }
+      }
+    },
     "utility_zipf_k22000_eps2": {
       "results": {
         "grr": {

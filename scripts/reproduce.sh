@@ -18,7 +18,9 @@ set -e
 
 cd /home/user
 
-rm -rf outputs
+if [ "${CLEAR_OUTPUTS:-1}" != "0" ]; then
+  rm -rf outputs
+fi
 mkdir -p outputs
 
 for epsilon in ${EPSILONS:-2.0}; do
