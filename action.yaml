@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh over frozen outputs/*.json to populate split scores."
+notes: "Parity trial split over frozen outputs; 100 train metric values and 100 test metric values populated; primary MSE train/test gaps are small and non-identical across all experiments/methods. Caveat: large-domain held-out slice has one trial per method, so its mse_std is 0 and that split remains noisy."

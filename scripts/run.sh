@@ -10,3 +10,4 @@ rm -f scoring/scores_train.json scoring/scores_test.json
 
 bash scripts/evaluate_train.sh outputs/*.json
 bash scripts/evaluate_test.sh outputs/*.json
+python validate.py
