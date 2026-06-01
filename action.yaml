@@ -1,4 +1,5 @@
-action: done
+action: submit
 gpus: 0
 test: false
-notes: "Parity trial split over frozen outputs; 100 train metric values and 100 test metric values populated; primary MSE train/test gaps are small and non-identical across all experiments/methods. Caveat: large-domain held-out slice has one trial per method, so its mse_std is 0 and that split remains noisy."
+milestone: secondary_claims
+notes: "Regenerate GRR/SS/MSS core k=1024 plus large-domain k=22000 artifacts, then populate scores.json and train/test split scores from fresh outputs."
