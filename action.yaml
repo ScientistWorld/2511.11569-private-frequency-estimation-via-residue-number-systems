@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Improvements: added estimate-derived population MSE/L1 triangulation to train/test, documented metric definitions, removed wall-clock decode time from slice outputs. Notes: large-domain test split remains noisy with current trial count; see DESIGN_NOTES.md."
