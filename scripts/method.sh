@@ -20,7 +20,7 @@ python -m method.mss \
   --distribution "$distribution" \
   --trials "${TRIALS:-20}" \
   --ell-max 12 \
-  --moduli-trials 30 \
+  --moduli-trials "${MODULI_TRIALS:-30}" \
   --seed 13
 
 bash scripts/evaluate.sh outputs/*.json
