@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "CPU container test: rerun the four k=1024 core experiments plus the k=22000 Zipf secondary experiment from the current weighted-moduli code, refresh outputs/scores, and run validate.py --compare."
+notes: "CPU container test after fixing large-domain MSS modulus screening: rerun the four k=1024 core experiments plus the k=22000 Zipf secondary experiment, refresh outputs/scores, and run validate.py --compare."

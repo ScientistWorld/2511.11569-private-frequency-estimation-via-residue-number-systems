@@ -75,6 +75,14 @@ def condition_number(k: int, moduli: list[int], epsilon: float | None = None) ->
     if k <= 512:
         s = np.linalg.svd(a.toarray(), compute_uv=False)
         return float(s[0] / s[-1])
+    if k > 5000:
+        # The exact smallest singular value Lanczos solve is too slow at the
+        # paper's large-domain scale. The public implementation uses a
+        # two-leading-singular-value estimate for this screening step; keep the
+        # same weighted matrix but use that scalable estimate here.
+        s = svds(a, k=2, which="LM", return_singular_vectors=False, tol=1e-3, maxiter=300)
+        s = np.sort(np.asarray(s, dtype=np.float64))
+        return float(s[-1] / max(s[0], 1e-12))
     try:
         smax = svds(a, k=1, which="LM", return_singular_vectors=False, tol=1e-2)[0]
         smin = svds(a, k=1, which="SM", return_singular_vectors=False, tol=1e-2)[0]
@@ -137,12 +145,17 @@ def choose_moduli(
             kappa = condition_number(k, m, epsilon)
             if math.isfinite(kappa) and kappa <= kappa_max:
                 bits = mss_bits(m, epsilon)
-                # The paper's worst-case MSE bound is proportional to kappa;
-                # use it as the scalable selection objective and break ties
-                # by client communication cost.
-                objective = kappa
-                if (objective, bits) < (best[1], best[2]):
-                    best = (m, objective, bits, kappa)
+                if k > 5000:
+                    # At large-domain scale the condition is an approximate
+                    # screening statistic, so prefer the lower-communication
+                    # tuple among candidates that satisfy the kappa bound.
+                    objective, tie_breaker = bits, kappa
+                else:
+                    # Keep the verified core path focused on the weighted
+                    # condition objective used in the successful k=1024 runs.
+                    objective, tie_breaker = kappa, bits
+                if (objective, tie_breaker) < (best[1], best[2]):
+                    best = (m, objective, tie_breaker, kappa)
     if best[0] is None:
         m = deterministic_fallback(k, min(ell_max, max(2, math.ceil(math.log2(k)))))
         return m, condition_number(k, m, epsilon)

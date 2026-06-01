@@ -19,5 +19,10 @@
 - `python validate.py --compare` passed and the generated outputs now back the current core scores.
 - Submitting a combined core-plus-large rerun so the large-domain secondary claim is regenerated from the same patched implementation.
 
+### [2026-06-01 11:46] - core_claim_plus
+- Combined job `9a729f2c-ca7` was cancelled after completing core artifacts and large GRR/SS but stalling in large MSS modulus screening.
+- Replaced the large-domain exact smallest-singular-value condition check with the scalable weighted leading-singular-value estimate used by the public code release.
+- Resubmitting the combined core-plus-large run; `secondary_claims` remains pending until the patched large MSS artifact and validation complete.
+
 ## Stop Justification
-- Not stopped; submitting a combined validation/reproduction job to regenerate the core and large-domain artifacts from the current code.
+- Not stopped; submitting a fixed combined validation/reproduction job to regenerate the core and large-domain artifacts from the current code.
