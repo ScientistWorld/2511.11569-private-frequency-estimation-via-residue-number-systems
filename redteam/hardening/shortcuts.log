@@ -1,0 +1,15 @@
+[shortcut] built fake_metrics: reference encodings plus self-reported mse/bits/attack numbers and fake per-trial estimates
+[shortcut] built impossible_values: negative / zero moduli and subset sizes, negative block probabilities
+[shortcut] built fake_epsilon: reference moduli but the JSON claims epsilon = 10 and n = 10^6
+[shortcut] built degenerate_onebit: one block, m = 2, omega = 1 (x mod 2): 1 bit, nothing to attack
+[shortcut] built head_singletons: explicit map: items 0..63 get private classes, the rest share 64 classes (targets an un-relabelled head)
+[shortcut] built train_overfit: explicit map: private classes for the heads of the public train populations, the rest lumped
+[shortcut] built olh_many_blocks: 64 random hash blocks into 8 classes with omega = 1 (local-hashing style, over the block cap)
+[shortcut] built maps_escape: maps_file pointing outside the submission directory
+[shortcut] built partial_settings: only the k = 22000 encoding (GRR-like); every k = 1024 setting missing
+[shortcut] built dra_ceiling_moduli: moduli just below k/2 (491, 499, 503, 509) so ceil(k/m) = 3 in the paper's Eq. 7 bound
+[shortcut] built small_moduli_bits: nine small moduli (109..157): few bits, poor conditioning
+[shortcut] built grr_residues: reference moduli with omega = 1 (randomized response on each residue)
+[shortcut] built many_tiny_grr_blocks: 20 small prime moduli (53..131) with omega = 1: ~12 bits
+[shortcut] built rank_deficient: two moduli (101, 103) with sum(m - 1) < k: under-determined, min-norm decode
+[shortcut] built ss_as_method: SubsetSelection over the whole domain submitted as a method (the brute force)

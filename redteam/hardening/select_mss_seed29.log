@@ -1,0 +1,80 @@
+[mss] k=1024 eps=1 ell= 2 kappa=  3.08 eq3_mse=5.1976e-04 bits=   656.0 search=0.4s
+[mss] k=1024 eps=1 ell= 3 kappa=  6.73 eq3_mse=7.9401e-04 bits=   430.7 search=0.5s
+[mss] k=1024 eps=1 ell= 4 kappa=  7.71 eq3_mse=7.9715e-04 bits=   361.8 search=0.7s
+[mss] k=1024 eps=1 ell= 5 kappa=  5.26 eq3_mse=5.3329e-04 bits=   459.8 search=0.6s
+[mss] k=1024 eps=1 ell= 6 kappa=  4.75 eq3_mse=5.4805e-04 bits=   412.8 search=0.3s
+[mss] k=1024 eps=1 ell= 7 kappa=  3.64 eq3_mse=4.5097e-04 bits=   494.1 search=0.2s
+[mss] k=1024 eps=1 ell= 8 kappa=  8.17 eq3_mse=5.4677e-04 bits=   362.5 search=0.2s
+[mss] k=1024 eps=1 ell= 9 kappa=  5.76 eq3_mse=5.1856e-04 bits=   358.3 search=0.7s
+[mss] k=1024 eps=1 ell=10 kappa=  5.35 eq3_mse=4.9115e-04 bits=   394.7 search=0.2s
+[mss] k=1024 eps=1 ell=11 kappa=  6.17 eq3_mse=5.1139e-04 bits=   362.2 search=0.2s
+[mss] k=1024 eps=1 ell=12 kappa=  5.63 eq3_mse=4.5813e-04 bits=   378.2 search=0.2s
+[mss] k=1024 eps=1 ell=13 kappa=  6.95 eq3_mse=4.8428e-04 bits=   338.9 search=0.3s
+[mss] k=1024 eps=1 ell=14 kappa=  7.27 eq3_mse=4.7730e-04 bits=   391.9 search=0.3s
+[mss] k=1024 eps=1 ell=15 kappa=  3.90 eq3_mse=4.0780e-04 bits=   466.3 search=0.2s
+[mss] k=1024 eps=1 ell=16 kappa=  5.61 eq3_mse=4.6181e-04 bits=   379.4 search=0.3s
+[mss] k=1024 eps=1 ell=17 kappa=  9.92 eq3_mse=4.9518e-04 bits=   377.5 search=0.4s
+[mss] k=1024 eps=1 ell=18 kappa=  7.10 eq3_mse=4.6379e-04 bits=   368.9 search=0.3s
+[mss] k=1024 eps=1 ell=19 kappa=  5.74 eq3_mse=4.4940e-04 bits=   371.8 search=0.2s
+[mss] k=1024 eps=1 ell=20 kappa=  6.60 eq3_mse=4.4833e-04 bits=   370.1 search=0.3s
+[mss] k1024_eps1: l=15 moduli=[173, 251, 277, 347, 349, 389, 547, 593, 643, 691, 743, 761, 823, 857, 887] bits=466.3 -> tmp/hardening/sub/mss_seed29/mss_seed29/encoding_k1024_eps1.json
+[mss] k=1024 eps=2 ell= 2 kappa=  3.08 eq3_mse=1.0219e-04 bits=   410.5 search=0.3s
+[mss] k=1024 eps=2 ell= 3 kappa=  6.73 eq3_mse=1.5611e-04 bits=   269.7 search=0.3s
+[mss] k=1024 eps=2 ell= 4 kappa=  7.71 eq3_mse=1.5673e-04 bits=   227.0 search=0.6s
+[mss] k=1024 eps=2 ell= 5 kappa=  5.26 eq3_mse=1.0485e-04 bits=   289.2 search=0.3s
+[mss] k=1024 eps=2 ell= 6 kappa=  4.75 eq3_mse=1.0775e-04 bits=   258.5 search=0.2s
+[mss] k=1024 eps=2 ell= 7 kappa=  3.64 eq3_mse=8.8666e-05 bits=   310.0 search=0.2s
+[mss] k=1024 eps=2 ell= 8 kappa=  8.17 eq3_mse=1.0750e-04 bits=   227.6 search=0.2s
+[mss] k=1024 eps=2 ell= 9 kappa=  5.76 eq3_mse=1.0196e-04 bits=   225.6 search=0.5s
+[mss] k=1024 eps=2 ell=10 kappa=  5.35 eq3_mse=9.6566e-05 bits=   248.4 search=0.2s
+[mss] k=1024 eps=2 ell=11 kappa=  6.17 eq3_mse=1.0055e-04 bits=   227.6 search=0.2s
+[mss] k=1024 eps=2 ell=12 kappa=  5.63 eq3_mse=9.0076e-05 bits=   238.0 search=0.2s
+[mss] k=1024 eps=2 ell=13 kappa=  6.95 eq3_mse=9.5217e-05 bits=   212.9 search=0.5s
+[mss] k=1024 eps=2 ell=14 kappa=  7.26 eq3_mse=9.3846e-05 bits=   246.6 search=0.3s
+[mss] k=1024 eps=2 ell=15 kappa=  3.90 eq3_mse=8.0178e-05 bits=   293.1 search=0.4s
+[mss] k=1024 eps=2 ell=16 kappa=  5.61 eq3_mse=9.0801e-05 bits=   238.8 search=0.3s
+[mss] k=1024 eps=2 ell=17 kappa=  9.91 eq3_mse=9.7359e-05 bits=   238.2 search=0.4s
+[mss] k=1024 eps=2 ell=18 kappa=  7.09 eq3_mse=9.1190e-05 bits=   232.7 search=0.2s
+[mss] k=1024 eps=2 ell=19 kappa=  5.74 eq3_mse=8.8360e-05 bits=   234.3 search=0.2s
+[mss] k=1024 eps=2 ell=20 kappa=  6.59 eq3_mse=8.8150e-05 bits=   233.1 search=0.3s
+[mss] k1024_eps2: l=15 moduli=[173, 251, 277, 347, 349, 389, 547, 593, 643, 691, 743, 761, 823, 857, 887] bits=293.1 -> tmp/hardening/sub/mss_seed29/mss_seed29/encoding_k1024_eps2.json
+[mss] k=1024 eps=3 ell= 2 kappa=  3.08 eq3_mse=3.1130e-05 bits=   213.0 search=0.2s
+[mss] k=1024 eps=3 ell= 3 kappa=  6.73 eq3_mse=4.7556e-05 bits=   142.0 search=0.2s
+[mss] k=1024 eps=3 ell= 4 kappa=  7.71 eq3_mse=4.7745e-05 bits=   118.2 search=0.3s
+[mss] k=1024 eps=3 ell= 5 kappa=  5.26 eq3_mse=3.1940e-05 bits=   151.0 search=0.4s
+[mss] k=1024 eps=3 ell= 6 kappa=  4.75 eq3_mse=3.2824e-05 bits=   136.3 search=0.2s
+[mss] k=1024 eps=3 ell= 7 kappa=  3.64 eq3_mse=2.7010e-05 bits=   162.4 search=0.2s
+[mss] k=1024 eps=3 ell= 8 kappa=  8.17 eq3_mse=3.2747e-05 bits=   119.1 search=0.2s
+[mss] k=1024 eps=3 ell= 9 kappa=  5.76 eq3_mse=3.1058e-05 bits=   118.6 search=0.9s
+[mss] k=1024 eps=3 ell=10 kappa=  5.34 eq3_mse=2.9419e-05 bits=   130.1 search=0.6s
+[mss] k=1024 eps=3 ell=11 kappa=  6.17 eq3_mse=3.0629e-05 bits=   119.5 search=0.6s
+[mss] k=1024 eps=3 ell=12 kappa=  5.63 eq3_mse=2.7442e-05 bits=   125.3 search=0.5s
+[mss] k=1024 eps=3 ell=13 kappa=  6.95 eq3_mse=2.9008e-05 bits=   111.7 search=1.1s
+[mss] k=1024 eps=3 ell=14 kappa=  7.23 eq3_mse=2.8596e-05 bits=   129.1 search=0.9s
+[mss] k=1024 eps=3 ell=15 kappa=  3.90 eq3_mse=2.4425e-05 bits=   153.5 search=0.6s
+[mss] k=1024 eps=3 ell=16 kappa=  5.60 eq3_mse=2.7665e-05 bits=   125.2 search=0.7s
+[mss] k=1024 eps=3 ell=17 kappa=  9.81 eq3_mse=2.9663e-05 bits=   125.8 search=0.4s
+[mss] k=1024 eps=3 ell=18 kappa=  7.06 eq3_mse=2.7790e-05 bits=   122.7 search=0.6s
+[mss] k=1024 eps=3 ell=19 kappa=  5.71 eq3_mse=2.6926e-05 bits=   123.8 search=0.4s
+[mss] k=1024 eps=3 ell=20 kappa=  6.60 eq3_mse=2.6856e-05 bits=   123.0 search=0.6s
+[mss] k1024_eps3: l=15 moduli=[173, 251, 277, 347, 349, 389, 547, 593, 643, 691, 743, 761, 823, 857, 887] bits=153.5 -> tmp/hardening/sub/mss_seed29/mss_seed29/encoding_k1024_eps3.json
+[mss] k=22000 eps=2 ell= 2 kappa=  6.74 eq3_mse=4.8703e-04 bits=  7427.5 search=0.3s
+[mss] k=22000 eps=2 ell= 3 kappa=  2.80 eq3_mse=2.3085e-04 bits=  5464.3 search=0.4s
+[mss] k=22000 eps=2 ell= 4 kappa=  2.68 eq3_mse=1.5134e-04 bits=  5139.5 search=0.5s
+[mss] k=22000 eps=2 ell= 5 kappa=  6.99 eq3_mse=1.5763e-04 bits=  4420.8 search=6.9s
+[mss] k=22000 eps=2 ell= 6 kappa=  1.94 eq3_mse=1.0138e-04 bits=  5314.0 search=1.2s
+[mss] k=22000 eps=2 ell= 7 kappa=  2.25 eq3_mse=1.7291e-04 bits=  3617.6 search=2.0s
+[mss] k=22000 eps=2 ell= 8 kappa=  1.72 eq3_mse=1.0698e-04 bits=  4624.8 search=0.5s
+[mss] k=22000 eps=2 ell= 9 kappa=  1.51 eq3_mse=9.1181e-05 bits=  5373.8 search=0.4s
+[mss] k=22000 eps=2 ell=10 kappa=  1.92 eq3_mse=1.1037e-04 bits=  3921.4 search=1.0s
+[mss] k=22000 eps=2 ell=11 kappa=  1.27 eq3_mse=8.4352e-05 bits=  6717.6 search=0.4s
+[mss] k=22000 eps=2 ell=12 kappa=  2.75 eq3_mse=9.5564e-05 bits=  5369.6 search=5.0s
+[mss] k=22000 eps=2 ell=13 kappa=  3.40 eq3_mse=9.0306e-05 bits=  5979.3 search=8.1s
+[mss] k=22000 eps=2 ell=14 kappa=  4.11 eq3_mse=8.8259e-05 bits=  5474.8 search=8.9s
+[mss] k=22000 eps=2 ell=15 kappa=  2.28 eq3_mse=1.0135e-04 bits=  4236.5 search=8.8s
+[mss] k=22000 eps=2 ell=16 kappa=  1.74 eq3_mse=8.9715e-05 bits=  4314.8 search=2.7s
+[mss] k=22000 eps=2 ell=17 kappa=  2.30 eq3_mse=9.9853e-05 bits=  4590.8 search=13.8s
+[mss] k=22000 eps=2 ell=18 kappa=  1.46 eq3_mse=7.9535e-05 bits=  6105.4 search=0.5s
+[mss] k=22000 eps=2 ell=19 kappa=  2.97 eq3_mse=9.3105e-05 bits=  4399.5 search=11.8s
+[mss] k=22000 eps=2 ell=20 kappa=  1.54 eq3_mse=8.2724e-05 bits=  5864.8 search=1.3s
+[mss] k22000_eps2: l=18 moduli=[2161, 3943, 6661, 7103, 8831, 9043, 9341, 10091, 10567, 12697, 13033, 13513, 14081, 14533, 15473, 17939, 19181, 20341] bits=6105.4 -> tmp/hardening/sub/mss_seed29/mss_seed29/encoding_k22000_eps2.json

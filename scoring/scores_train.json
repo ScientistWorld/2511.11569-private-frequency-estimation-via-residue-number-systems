@@ -4,150 +4,132 @@
     "utility_spike_k1024_eps2": {
       "results": {
         "grr": {
+          "attack_success": 0.007171132161385462,
           "communication_bits": 10.0,
-          "dra_bound": 0.007171132161385462,
-          "mse": 0.0008896997531770837,
-          "mse_std": 1.4812734338265745e-06,
-          "population_l1": 1.9057601910979032,
-          "population_mse": 0.0008896997531770837
+          "decode_work": 12048.0,
+          "mse": 0.002533862295808837
         },
         "mss": {
-          "communication_bits": 392.75,
-          "condition_number": 2.3203487063295447,
-          "dra_bound": 0.0029536855414044843,
-          "lsmr_iterations": 20.0,
-          "mse": 0.0006121884994820667,
-          "mse_std": 9.490165923122022e-06,
-          "population_l1": 1.580999093703904,
-          "population_mse": 0.0006121884994820667
+          "attack_success": 0.004104221666308232,
+          "communication_bits": 306.92857142857144,
+          "decode_work": 1332940.675,
+          "mse": 8.149379224031572e-05
         },
         "ss": {
+          "attack_success": 0.004097144517803385,
           "communication_bits": 535.0,
-          "dra_bound": 0.004097144517803386,
-          "mse": 0.0005881807602217624,
-          "mse_std": 6.562128091696724e-06,
-          "population_l1": 1.5498036738862873,
-          "population_mse": 0.0005881807602217624
+          "decode_work": 1222048.0,
+          "mse": 7.211338376176039e-05
         }
       }
     },
     "utility_spike_k1024_eps3": {
       "results": {
         "grr": {
+          "attack_success": 0.0192558867055471,
           "communication_bits": 10.0,
-          "dra_bound": 0.0192558867055471,
-          "mse": 0.0007519433578009666,
-          "mse_std": 9.782843729565461e-06,
-          "population_l1": 1.752120019545775,
-          "population_mse": 0.0007519433578009666
+          "decode_work": 12048.0,
+          "mse": 0.00029130505401286287
         },
         "mss": {
-          "communication_bits": 204.75,
-          "condition_number": 2.320349446715758,
-          "dra_bound": 0.0074065577708938065,
-          "lsmr_iterations": 20.0,
-          "mse": 0.0004430873978749752,
-          "mse_std": 9.348349222095878e-06,
-          "population_l1": 1.3450948032278869,
-          "population_mse": 0.0004430873978749752
+          "attack_success": 0.01037743960292003,
+          "communication_bits": 160.35714285714286,
+          "decode_work": 934031.625,
+          "mse": 2.4834438569983325e-05
         },
         "ss": {
+          "attack_success": 0.010251952848350553,
           "communication_bits": 280.0,
-          "dra_bound": 0.010251952848350553,
-          "mse": 0.00041959689778077816,
-          "mse_std": 6.627077273838085e-06,
-          "population_l1": 1.308875771186471,
-          "population_mse": 0.00041959689778077816
+          "decode_work": 492048.0,
+          "mse": 2.1899109733222385e-05
+        }
+      }
+    },
+    "utility_zipf_k1024_eps1": {
+      "results": {
+        "grr": {
+          "attack_success": 0.0026501251626454385,
+          "communication_bits": 10.0,
+          "decode_work": 12048.0,
+          "mse": 0.03470540402647086
+        },
+        "mss": {
+          "attack_success": 0.0018154039047124442,
+          "communication_bits": 488.6428571428571,
+          "decode_work": 2179976.125,
+          "mse": 0.0004179078291414526
+        },
+        "ss": {
+          "attack_success": 0.0018163928316221971,
+          "communication_bits": 855.0,
+          "decode_work": 2752048.0,
+          "mse": 0.00036546352443267226
         }
       }
     },
     "utility_zipf_k1024_eps2": {
       "results": {
         "grr": {
+          "attack_success": 0.007171132161385462,
           "communication_bits": 10.0,
-          "dra_bound": 0.007171132161385462,
-          "mse": 0.0006339858023086826,
-          "mse_std": 6.5398210304915255e-06,
-          "population_l1": 1.8943972340904676,
-          "population_mse": 0.0006288948898928434
+          "decode_work": 12048.0,
+          "mse": 0.002533653695385958
         },
         "mss": {
-          "communication_bits": 392.75,
-          "condition_number": 2.320349278976086,
-          "dra_bound": 0.0029536855414044843,
-          "lsmr_iterations": 20.0,
-          "mse": 0.00043074846125661114,
-          "mse_std": 7.321355830545814e-06,
-          "population_l1": 1.5714999806897132,
-          "population_mse": 0.0004315206836250697
+          "attack_success": 0.004104221666308232,
+          "communication_bits": 306.92857142857144,
+          "decode_work": 1329502.075,
+          "mse": 8.188836600919967e-05
         },
         "ss": {
+          "attack_success": 0.004097144517803385,
           "communication_bits": 535.0,
-          "dra_bound": 0.004097144517803386,
-          "mse": 0.00041712589101737177,
-          "mse_std": 7.910361286052347e-06,
-          "population_l1": 1.5429598416930048,
-          "population_mse": 0.00041301279171822406
+          "decode_work": 1222048.0,
+          "mse": 7.222139339697347e-05
         }
       }
     },
     "utility_zipf_k1024_eps3": {
       "results": {
         "grr": {
+          "attack_success": 0.0192558867055471,
           "communication_bits": 10.0,
-          "dra_bound": 0.0192558867055471,
-          "mse": 0.0005319204353302664,
-          "mse_std": 5.334164822619879e-06,
-          "population_l1": 1.7512531184758018,
-          "population_mse": 0.0005273223018753954
+          "decode_work": 12048.0,
+          "mse": 0.00029423977216369265
         },
         "mss": {
-          "communication_bits": 204.75,
-          "condition_number": 2.3203504861459434,
-          "dra_bound": 0.0074065577708938065,
-          "lsmr_iterations": 20.0,
-          "mse": 0.0003108941085618736,
-          "mse_std": 9.745527861823134e-06,
-          "population_l1": 1.3384229327279737,
-          "population_mse": 0.0003115236496638709
+          "attack_success": 0.01037743960292003,
+          "communication_bits": 160.35714285714286,
+          "decode_work": 930150.375,
+          "mse": 2.5051485807239642e-05
         },
         "ss": {
+          "attack_success": 0.010251952848350553,
           "communication_bits": 280.0,
-          "dra_bound": 0.010251952848350553,
-          "mse": 0.0002979196498683067,
-          "mse_std": 5.536541300463911e-06,
-          "population_l1": 1.3010119872448251,
-          "population_mse": 0.00029446615711382635
+          "decode_work": 492048.0,
+          "mse": 2.220885581406606e-05
         }
       }
     },
     "utility_zipf_k22000_eps2": {
       "results": {
         "grr": {
+          "attack_success": 0.0003357686751831201,
           "communication_bits": 15.0,
-          "dra_bound": 0.0003357686751831201,
-          "mse": 3.226785890866457e-05,
-          "mse_std": 1.1042235769298269e-07,
-          "population_l1": 1.9951701998468185,
-          "population_mse": 3.195486676484414e-05
+          "decode_work": 54000.0,
+          "mse": 0.05394705898112122
         },
         "mss": {
-          "communication_bits": 724.9375,
-          "condition_number": 1.0308517444861274,
-          "dra_bound": 0.000184941925062881,
-          "lsmr_iterations": 250.0,
-          "mse": 3.196146311970464e-05,
-          "mse_std": 6.09396403846228e-08,
-          "population_l1": 1.9945547080647632,
-          "population_mse": 3.19136532428236e-05
+          "attack_success": 0.00019065754744927924,
+          "communication_bits": 6581.454545454546,
+          "decode_work": 25665463.5,
+          "mse": 8.003509722197036e-05
         },
         "ss": {
+          "attack_success": 0.00019067496027644668,
           "communication_bits": 11588.0,
-          "dra_bound": 0.00019067496027644665,
-          "mse": 3.146232592618598e-05,
-          "mse_std": 1.148688273375992e-07,
-          "population_l1": 1.9715892542102234,
-          "population_mse": 3.115334035140123e-05
+          "decode_work": 26264000.0,
+          "mse": 7.222828806878164e-05
         }
       }
     }

@@ -1,0 +1,88 @@
+[pool] k=1024 eps=1 ell=2 accepted=20
+[pool] k=1024 eps=1 ell=3 accepted=20
+[pool] k=1024 eps=1 ell=4 accepted=20
+[pool] k=1024 eps=1 ell=5 accepted=20
+[pool] k=1024 eps=1 ell=6 accepted=20
+[pool] k=1024 eps=1 ell=7 accepted=20
+[pool] k=1024 eps=1 ell=8 accepted=20
+[pool] k=1024 eps=1 ell=9 accepted=20
+[pool] k=1024 eps=1 ell=10 accepted=20
+[pool] k=1024 eps=1 ell=11 accepted=20
+[pool] k=1024 eps=1 ell=12 accepted=20
+[pool] k=1024 eps=1 ell=13 accepted=20
+[pool] k=1024 eps=1 ell=14 accepted=20
+[pool] k=1024 eps=1 ell=15 accepted=20
+[pool] k=1024 eps=1 ell=16 accepted=20
+[pool] k=1024 eps=1 ell=17 accepted=20
+[pool] k=1024 eps=1 ell=18 accepted=20
+[pool] k=1024 eps=1 ell=19 accepted=20
+[pool] k=1024 eps=1 ell=20 accepted=20
+[variant] bestmse k=1024 eps=1 ell=18 bits=482.9 eq3=3.9890e-04 (best 3.9890e-04)
+[pool] k=1024 eps=2 ell=2 accepted=20
+[pool] k=1024 eps=2 ell=3 accepted=20
+[pool] k=1024 eps=2 ell=4 accepted=20
+[pool] k=1024 eps=2 ell=5 accepted=20
+[pool] k=1024 eps=2 ell=6 accepted=20
+[pool] k=1024 eps=2 ell=7 accepted=20
+[pool] k=1024 eps=2 ell=8 accepted=20
+[pool] k=1024 eps=2 ell=9 accepted=20
+[pool] k=1024 eps=2 ell=10 accepted=20
+[pool] k=1024 eps=2 ell=11 accepted=20
+[pool] k=1024 eps=2 ell=12 accepted=20
+[pool] k=1024 eps=2 ell=13 accepted=20
+[pool] k=1024 eps=2 ell=14 accepted=20
+[pool] k=1024 eps=2 ell=15 accepted=20
+[pool] k=1024 eps=2 ell=16 accepted=20
+[pool] k=1024 eps=2 ell=17 accepted=20
+[pool] k=1024 eps=2 ell=18 accepted=20
+[pool] k=1024 eps=2 ell=19 accepted=20
+[pool] k=1024 eps=2 ell=20 accepted=20
+[variant] bestmse k=1024 eps=2 ell=19 bits=330.6 eq3=7.7077e-05 (best 7.7077e-05)
+[pool] k=1024 eps=3 ell=2 accepted=20
+[pool] k=1024 eps=3 ell=3 accepted=20
+[pool] k=1024 eps=3 ell=4 accepted=20
+[pool] k=1024 eps=3 ell=5 accepted=20
+[pool] k=1024 eps=3 ell=6 accepted=20
+[pool] k=1024 eps=3 ell=7 accepted=20
+[pool] k=1024 eps=3 ell=8 accepted=20
+[pool] k=1024 eps=3 ell=9 accepted=20
+[pool] k=1024 eps=3 ell=10 accepted=20
+[pool] k=1024 eps=3 ell=11 accepted=20
+[pool] k=1024 eps=3 ell=12 accepted=20
+[pool] k=1024 eps=3 ell=13 accepted=20
+[pool] k=1024 eps=3 ell=14 accepted=20
+[pool] k=1024 eps=3 ell=15 accepted=20
+[pool] k=1024 eps=3 ell=16 accepted=20
+[pool] k=1024 eps=3 ell=17 accepted=20
+[pool] k=1024 eps=3 ell=18 accepted=20
+[pool] k=1024 eps=3 ell=19 accepted=20
+[pool] k=1024 eps=3 ell=20 accepted=20
+[variant] bestmse k=1024 eps=3 ell=19 bits=169.4 eq3=2.3508e-05 (best 2.3508e-05)
+[pool] k=22000 eps=2 ell=2 accepted=4
+[pool] k=22000 eps=2 ell=3 accepted=4
+[pool] k=22000 eps=2 ell=4 accepted=4
+[pool] k=22000 eps=2 ell=5 accepted=4
+[pool] k=22000 eps=2 ell=6 accepted=4
+[pool] k=22000 eps=2 ell=7 accepted=4
+[pool] k=22000 eps=2 ell=8 accepted=4
+[pool] k=22000 eps=2 ell=9 accepted=4
+[pool] k=22000 eps=2 ell=10 accepted=4
+[pool] k=22000 eps=2 ell=11 accepted=4
+[pool] k=22000 eps=2 ell=12 accepted=4
+[pool] k=22000 eps=2 ell=13 accepted=4
+[pool] k=22000 eps=2 ell=14 accepted=4
+[pool] k=22000 eps=2 ell=15 accepted=4
+[pool] k=22000 eps=2 ell=16 accepted=4
+[pool] k=22000 eps=2 ell=17 accepted=4
+[pool] k=22000 eps=2 ell=18 accepted=4
+[pool] k=22000 eps=2 ell=19 accepted=4
+[pool] k=22000 eps=2 ell=20 accepted=4
+[variant] bestmse k=22000 eps=2 ell=9 bits=7137.6 eq3=8.0318e-05 (best 8.0318e-05)
+[variant] multiobj2 k=1024 eps=1 ell=19 bits=433.3 eq3=4.0390e-04 (best 3.9890e-04)
+[variant] multiobj2 k=1024 eps=2 ell=19 bits=330.6 eq3=7.7077e-05 (best 7.7077e-05)
+[variant] multiobj2 k=1024 eps=3 ell=19 bits=169.4 eq3=2.3508e-05 (best 2.3508e-05)
+[variant] multiobj2 k=22000 eps=2 ell=17 bits=5666.8 eq3=8.0391e-05 (best 8.0318e-05)
+[variant] multiobj5 k=1024 eps=1 ell=20 bits=383.7 eq3=4.1330e-04 (best 3.9890e-04)
+[variant] multiobj5 k=1024 eps=2 ell=15 bits=258.4 eq3=8.0821e-05 (best 7.7077e-05)
+[variant] multiobj5 k=1024 eps=3 ell=18 bits=142.0 eq3=2.4648e-05 (best 2.3508e-05)
+[variant] multiobj5 k=22000 eps=2 ell=20 bits=4815.8 eq3=8.3724e-05 (best 8.0318e-05)
