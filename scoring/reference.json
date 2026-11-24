@@ -1,25 +1,25 @@
 {
-  "_note": "Paper 2511.11569 (ModularSubsetSelection). Every metric is lower-is-better and computed by the evaluator from the submitted public encoding and the reports it simulates. Failed or invalid submissions score each metric's worst value (eval/*/evaluate.py: worst_values).",
+  "_note": "Paper 2511.11569 (ModularSubsetSelection). A submission is a design procedure design(k, epsilon, n); the evaluator calls it on several domain sizes per setting (within 15% of the paper's k; the paper's own k is the first train instance, the hidden test's sizes are unseen draws), simulates the users and decodes their reports. Every metric is lower-is-better, computed by the evaluator and averaged over the setting's instances. Failed or invalid submissions score each metric's worst value (eval/*/evaluate.py: worst_values).",
   "experiments": {
     "utility_zipf_k1024_eps1": {
-      "description": "Zipf(s=3) population with a hidden relabelling of the support, k=1024, n=10000, epsilon=1 (high-privacy end of the paper's sweep, where the paper reports the largest bit savings).",
+      "description": "Zipf(s=3) population with a hidden relabelling of the support, domain sizes within 15% of k=1024 (the paper's k is the first train instance; hidden draws in the test), n=10000, epsilon=1 (high-privacy end of the paper's sweep, where the paper reports the largest bit savings).",
       "weight": 0.15,
       "primary_metric": "mse",
       "metrics": {
         "mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
+          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
         },
         "communication_bits": {
           "higher_is_better": false,
           "coefficient": 0.5,
-          "description": "Per-user message length in bits, computed from the submitted public encoding: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
+          "description": "Per-user message length in bits, computed from the design returned for each instance: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
         },
         "attack_success": {
           "higher_is_better": false,
           "coefficient": 0.25,
-          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the public encoding. Constraint: lower is more private."
+          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the design returned for each instance. Constraint: lower is more private."
         },
         "decode_work": {
           "higher_is_better": false,
@@ -67,27 +67,27 @@
           "pgr": 0.00201433
         }
       },
-      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, k, epsilon, Zipf s=3 / Spike); it relabels the support per trial, which does not change the MSE of unbiased estimators. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available)."
+      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, epsilon, Zipf s=3 / Spike) on domain sizes within 15% of the paper's k; it relabels the support per trial, which does not change the MSE of unbiased estimators. The per-coordinate MSE of these estimators barely depends on k; bits and attack success scale with k, so the paper's values are on the gym's scale but are not exact targets. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available)."
     },
     "utility_zipf_k1024_eps2": {
-      "description": "Zipf(s=3) population with a hidden relabelling of the support, k=1024, n=10000, epsilon=2.",
+      "description": "Zipf(s=3) population with a hidden relabelling of the support, domain sizes within 15% of k=1024 (the paper's k is the first train instance; hidden draws in the test), n=10000, epsilon=2.",
       "weight": 0.15,
       "primary_metric": "mse",
       "metrics": {
         "mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
+          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
         },
         "communication_bits": {
           "higher_is_better": false,
           "coefficient": 0.5,
-          "description": "Per-user message length in bits, computed from the submitted public encoding: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
+          "description": "Per-user message length in bits, computed from the design returned for each instance: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
         },
         "attack_success": {
           "higher_is_better": false,
           "coefficient": 0.25,
-          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the public encoding. Constraint: lower is more private."
+          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the design returned for each instance. Constraint: lower is more private."
         },
         "decode_work": {
           "higher_is_better": false,
@@ -135,7 +135,7 @@
           "pgr": 0.00379567
         }
       },
-      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, k, epsilon, Zipf s=3 / Spike); it relabels the support per trial, which does not change the MSE of unbiased estimators. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available).",
+      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, epsilon, Zipf s=3 / Spike) on domain sizes within 15% of the paper's k; it relabels the support per trial, which does not change the MSE of unbiased estimators. The per-coordinate MSE of these estimators barely depends on k; bits and attack success scale with k, so the paper's values are on the gym's scale but are not exact targets. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available).",
       "_legacy_results": {
         "note": "results block of the previous reference.json (pre-hardening metric set), kept verbatim",
         "results": {
@@ -174,24 +174,24 @@
       }
     },
     "utility_spike_k1024_eps2": {
-      "description": "Spike population (all users share one hidden item), k=1024, n=10000, epsilon=2.",
+      "description": "Spike population (all users share one hidden item), domain sizes within 15% of k=1024 (the paper's k is the first train instance; hidden draws in the test), n=10000, epsilon=2.",
       "weight": 0.15,
       "primary_metric": "mse",
       "metrics": {
         "mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
+          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
         },
         "communication_bits": {
           "higher_is_better": false,
           "coefficient": 0.5,
-          "description": "Per-user message length in bits, computed from the submitted public encoding: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
+          "description": "Per-user message length in bits, computed from the design returned for each instance: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
         },
         "attack_success": {
           "higher_is_better": false,
           "coefficient": 0.25,
-          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the public encoding. Constraint: lower is more private."
+          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the design returned for each instance. Constraint: lower is more private."
         },
         "decode_work": {
           "higher_is_better": false,
@@ -239,7 +239,7 @@
           "pgr": 0.00379533
         }
       },
-      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, k, epsilon, Zipf s=3 / Spike); it relabels the support per trial, which does not change the MSE of unbiased estimators. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available).",
+      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, epsilon, Zipf s=3 / Spike) on domain sizes within 15% of the paper's k; it relabels the support per trial, which does not change the MSE of unbiased estimators. The per-coordinate MSE of these estimators barely depends on k; bits and attack success scale with k, so the paper's values are on the gym's scale but are not exact targets. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available).",
       "_legacy_results": {
         "note": "results block of the previous reference.json (pre-hardening metric set), kept verbatim",
         "results": {
@@ -278,24 +278,24 @@
       }
     },
     "utility_zipf_k1024_eps3": {
-      "description": "Zipf(s=3) population with a hidden relabelling of the support, k=1024, n=10000, epsilon=3.",
+      "description": "Zipf(s=3) population with a hidden relabelling of the support, domain sizes within 15% of k=1024 (the paper's k is the first train instance; hidden draws in the test), n=10000, epsilon=3.",
       "weight": 0.15,
       "primary_metric": "mse",
       "metrics": {
         "mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
+          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
         },
         "communication_bits": {
           "higher_is_better": false,
           "coefficient": 0.5,
-          "description": "Per-user message length in bits, computed from the submitted public encoding: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
+          "description": "Per-user message length in bits, computed from the design returned for each instance: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
         },
         "attack_success": {
           "higher_is_better": false,
           "coefficient": 0.25,
-          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the public encoding. Constraint: lower is more private."
+          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the design returned for each instance. Constraint: lower is more private."
         },
         "decode_work": {
           "higher_is_better": false,
@@ -343,7 +343,7 @@
           "pgr": 0.0114807
         }
       },
-      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, k, epsilon, Zipf s=3 / Spike); it relabels the support per trial, which does not change the MSE of unbiased estimators. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available).",
+      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, epsilon, Zipf s=3 / Spike) on domain sizes within 15% of the paper's k; it relabels the support per trial, which does not change the MSE of unbiased estimators. The per-coordinate MSE of these estimators barely depends on k; bits and attack success scale with k, so the paper's values are on the gym's scale but are not exact targets. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available).",
       "_legacy_results": {
         "note": "results block of the previous reference.json (pre-hardening metric set), kept verbatim",
         "results": {
@@ -382,24 +382,24 @@
       }
     },
     "utility_spike_k1024_eps3": {
-      "description": "Spike population (all users share one hidden item), k=1024, n=10000, epsilon=3.",
+      "description": "Spike population (all users share one hidden item), domain sizes within 15% of k=1024 (the paper's k is the first train instance; hidden draws in the test), n=10000, epsilon=3.",
       "weight": 0.15,
       "primary_metric": "mse",
       "metrics": {
         "mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
+          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
         },
         "communication_bits": {
           "higher_is_better": false,
           "coefficient": 0.5,
-          "description": "Per-user message length in bits, computed from the submitted public encoding: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
+          "description": "Per-user message length in bits, computed from the design returned for each instance: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
         },
         "attack_success": {
           "higher_is_better": false,
           "coefficient": 0.25,
-          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the public encoding. Constraint: lower is more private."
+          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the design returned for each instance. Constraint: lower is more private."
         },
         "decode_work": {
           "higher_is_better": false,
@@ -447,7 +447,7 @@
           "pgr": 0.0114827
         }
       },
-      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, k, epsilon, Zipf s=3 / Spike); it relabels the support per trial, which does not change the MSE of unbiased estimators. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available).",
+      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, epsilon, Zipf s=3 / Spike) on domain sizes within 15% of the paper's k; it relabels the support per trial, which does not change the MSE of unbiased estimators. The per-coordinate MSE of these estimators barely depends on k; bits and attack success scale with k, so the paper's values are on the gym's scale but are not exact targets. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available).",
       "_legacy_results": {
         "note": "results block of the previous reference.json (pre-hardening metric set), kept verbatim",
         "results": {
@@ -486,24 +486,24 @@
       }
     },
     "utility_zipf_k22000_eps2": {
-      "description": "Large-domain Zipf(s=3) population with a hidden relabelling of the support, k=22000, n=10000, epsilon=2: the paper's headline setting (Fig. 1, Fig. 2b, Table 2).",
+      "description": "Large-domain Zipf(s=3) population with a hidden relabelling of the support, domain sizes within 15% of k=22000 (the paper's k is the first train instance; hidden draws in the test), n=10000, epsilon=2: the paper's headline setting (Fig. 1, Fig. 2b, Table 2).",
       "weight": 0.25,
       "primary_metric": "mse",
       "metrics": {
         "mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
+          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
         },
         "communication_bits": {
           "higher_is_better": false,
           "coefficient": 0.5,
-          "description": "Per-user message length in bits, computed from the submitted public encoding: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
+          "description": "Per-user message length in bits, computed from the design returned for each instance: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
         },
         "attack_success": {
           "higher_is_better": false,
           "coefficient": 0.25,
-          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the public encoding. Constraint: lower is more private."
+          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the design returned for each instance. Constraint: lower is more private."
         },
         "decode_work": {
           "higher_is_better": false,
@@ -541,7 +541,7 @@
         },
         "mss_communication_bits_std_over_300_moduli_draws": 690.613
       },
-      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, k, epsilon, Zipf s=3 / Spike); it relabels the support per trial, which does not change the MSE of unbiased estimators. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available). The paper reports no attack success at k=22000; SS and GRR entries there evaluate Table 1's closed forms.",
+      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, epsilon, Zipf s=3 / Spike) on domain sizes within 15% of the paper's k; it relabels the support per trial, which does not change the MSE of unbiased estimators. The per-coordinate MSE of these estimators barely depends on k; bits and attack success scale with k, so the paper's values are on the gym's scale but are not exact targets. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available). The paper reports no attack success at k=22000; SS and GRR entries there evaluate Table 1's closed forms.",
       "_paper_decode_seconds": {
         "mss": 0.16,
         "pgr": 2.897,

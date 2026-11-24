@@ -11,7 +11,7 @@ The paper studies locally differentially private frequency estimation over a fin
 
 ## This Gym
 
-A submission is a public design (encoding) per `(k, epsilon)` setting, within a family that contains SS, GRR and MSS. The evaluator simulates users from the paper's Zipf and Spike populations with a hidden relabelling, runs the randomizer and a fixed unbiased decoder, and scores error, bits, exact attack success and decoding work. See `evaluation.md`.
+A submission is a design procedure, `design(k, epsilon, n)`, that returns a public design within a family that contains SS, GRR and MSS. The evaluator calls it on domain sizes around the paper's (hidden ones in the test), simulates users from the paper's Zipf and Spike populations with a hidden relabelling, runs the randomizer and a fixed unbiased decoder, and scores error, bits, exact attack success and decoding work. See `evaluation.md`.
 
 ## Key Results (paper)
 

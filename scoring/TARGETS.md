@@ -1,6 +1,6 @@
 # Evaluation Targets
 
-The paper claims a multi-constraint trade-off for single-message LDP frequency estimation: estimation error close to the near-optimal SubsetSelection (SS), with shorter messages than SS, low single-report attack success, and practical server decoding. Every target below is scored in all six experiments (`utility_zipf_k1024_eps1`, `utility_zipf_k1024_eps2`, `utility_spike_k1024_eps2`, `utility_zipf_k1024_eps3`, `utility_spike_k1024_eps3`, `utility_zipf_k22000_eps2`). The evaluator computes every number from the reports it simulates for the submitted public encoding.
+The paper claims a multi-constraint trade-off for single-message LDP frequency estimation: estimation error close to the near-optimal SubsetSelection (SS), with shorter messages than SS, low single-report attack success, and practical server decoding. Every target below is scored in all six experiments (`utility_zipf_k1024_eps1`, `utility_zipf_k1024_eps2`, `utility_spike_k1024_eps2`, `utility_zipf_k1024_eps3`, `utility_spike_k1024_eps3`, `utility_zipf_k22000_eps2`). Each experiment averages over several domain sizes within 15% of the paper's `k` (hidden ones in the test). The evaluator computes every number from the reports it simulates for the design the submission's `design(k, epsilon, n)` returns on each instance.
 
 ## Primary: mse
 
@@ -33,4 +33,4 @@ Server reconstruction must stay practical as the domain grows (paper Table 1 cos
 
 ## Failure
 
-A missing or invalid encoding fails the experiment: every metric records its worst value (`mse` = twice GRR's variance, `communication_bits` = k + 5, `attack_success` = the epsilon-LDP ceiling, `decode_work` = the largest admissible). Valid values are clipped to the same bounds.
+A missing `design.py`, an exception, an invalid design or an exhausted CPU budget on any instance fails the experiment. Every metric then records its worst value (`mse` = twice GRR's variance, `communication_bits` = k + 5, `attack_success` = the epsilon-LDP ceiling, `decode_work` = the largest admissible), averaged over the instances. Valid values are clipped to the same bounds.

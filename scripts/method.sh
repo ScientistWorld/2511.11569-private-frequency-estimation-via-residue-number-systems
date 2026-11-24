@@ -1,15 +1,16 @@
 #!/bin/bash
-# Run the paper's method: ModularSubsetSelection public-parameter selection
-# (paper Appendix A, Algorithms 2 and 3, paper defaults). Writes one public
-# encoding per setting to outputs/mss/; the evaluators run the protocol.
+# Install the paper's method as a gym submission: outputs/mss/design.py is a
+# snapshot of method/mss.py, whose design(k, epsilon, n) runs the paper's
+# moduli selection (Appendix A, Algorithms 2 and 3, paper defaults) for any
+# domain size. The evaluators call design() on every instance they score
+# (scripts/evaluate_train.sh, scripts/evaluate_test.sh) and run the protocol
+# themselves.
 #
-# Usage: bash scripts/method.sh [extra args for python -m method.mss]
+# Usage: bash scripts/method.sh
 
 set -euo pipefail
 cd /home/user
-# Single-threaded BLAS: the jobs get one CPU (oversubscribed BLAS threads slow
-# dense linear algebra by an order of magnitude) and results stay bitwise
-# reproducible across machines.
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 rm -rf outputs/mss
-python -m method.mss --out-dir outputs/mss "$@"
+mkdir -p outputs/mss
+cp method/mss.py outputs/mss/design.py
+echo "[method] installed outputs/mss/design.py (snapshot of method/mss.py)"

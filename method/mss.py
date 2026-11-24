@@ -6,8 +6,10 @@ over [m_J] around x mod m_J, with omega_j = round(m_j / (e^eps + 1)) (as in the
 paper's code). The server debiases each block, stacks the CRT design matrix with
 variance-optimal row weights and solves the weighted least-squares problem with
 LSMR (Section 3.2). In this gym that user-side randomizer and server-side
-decoder run inside the evaluator, so the method's output is the public
-encoding: the moduli and subset sizes for each (k, epsilon) setting.
+decoder run inside the evaluator, so the method is the design procedure:
+``design(k, epsilon, n)`` returns the moduli and subset sizes for any domain
+size k and budget epsilon. The evaluators call it on every instance they score
+(including domain sizes the method has never seen).
 
 The moduli come from the paper's Appendix A (Algorithms 2 and 3):
   for l = 2..l_max: draw l distinct primes from the band
@@ -25,9 +27,14 @@ For larger k, a tuple must make LSMR recover a random consistent system to
 the reported condition number is LSMR's condA estimate. The Eq. (3) MSE uses
 the paper's diagonal covariance with n_j = n / l: exact trace for k <= 4096,
 32-probe Hutchinson with conjugate gradients otherwise (as in the paper's code).
+(The authors' released code screens tuples with svds(k=2), i.e. the ratio of
+the two largest singular values, which accepts almost any tuple; this module
+applies the paper's stated criterion, the true condition number.)
 
 Usage:
-    python -m method.mss --out-dir outputs/mss
+    scripts/method.sh installs this file as outputs/mss/design.py (the gym entry
+    point is design() below). To preview the designs at the paper's settings:
+    python -m method.mss --out-dir tmp/mss_preview
 """
 
 from __future__ import annotations
@@ -279,6 +286,14 @@ def encoding(k: int, epsilon: float, moduli: list[int], extra: dict | None = Non
     return spec
 
 
+def design(k: int, epsilon: float, n: int = N_USERS) -> dict:
+    """Gym entry point: the paper's App. A moduli selection for (k, epsilon), paper defaults."""
+    d = PAPER_DEFAULTS
+    moduli, _info = choose_moduli(int(k), float(epsilon), int(n), d["ell_max"], d["kappa_max"], d["beta"],
+                                  d["trials"], d["seed"])
+    return encoding(int(k), float(epsilon), moduli)
+
+
 def write_encoding(out_dir: Path, spec: dict) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"encoding_k{spec['k']}_eps{spec['epsilon']:g}.json"
@@ -288,8 +303,8 @@ def write_encoding(out_dir: Path, spec: dict) -> Path:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="MSS moduli selection (paper App. A)")
-    parser.add_argument("--out-dir", default="outputs/mss")
+    parser = argparse.ArgumentParser(description="Preview MSS designs at the paper's settings (paper App. A)")
+    parser.add_argument("--out-dir", default="tmp/mss_preview")
     parser.add_argument("--settings", nargs="*", default=None, help="e.g. k1024_eps2 (default: all)")
     parser.add_argument("--n", type=int, default=N_USERS)
     parser.add_argument("--ell-max", type=int, default=PAPER_DEFAULTS["ell_max"])

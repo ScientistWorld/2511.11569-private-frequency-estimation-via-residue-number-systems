@@ -1,13 +1,13 @@
 """Hidden (test) evaluator for the locally private frequency-estimation gym.
 
-Same protocol runtime and metrics as the visible train evaluator, run on
-user populations drawn from a secret seed (hidden support relabelling, hidden
-users, hidden randomness) with more trials. It deletes any existing output
-file before scoring, so a crash can never leave a stale score behind.
+A submission is a directory ``outputs/<method>/`` holding ``design.py``, a
+Python file that defines
 
-A submission is a directory ``outputs/<method>/`` that holds one *public
-encoding* per setting, ``encoding_k<K>_eps<E>.json`` (format below). The
-encoding fully specifies a single-message epsilon-LDP protocol of the form
+    def design(k: int, epsilon: float, n: int) -> dict
+
+and returns the *public encoding* of a single-message epsilon-LDP protocol
+for a domain of size ``k`` (format below). The encoding fully specifies a
+protocol of the form
 
     user with private x in [k]:
         draw a block index J ~ block_prob          (independent of x)
@@ -15,26 +15,35 @@ encoding fully specifies a single-message epsilon-LDP protocol of the form
         report (J, Z), Z a size-omega_J subset of [m_J] drawn by
         SubsetSelection with privacy budget epsilon around r.
 
-This evaluator plays both sides itself. It samples the private values, runs
-the randomizer, aggregates the reports and reconstructs the histogram with
-the canonical unbiased weighted least-squares decoder (LSMR). It then computes
-every scored number from those raw reports and estimates. Nothing a method
-writes besides its encoding is read: extra JSON keys are ignored.
+The hidden test calls ``design`` on domain sizes that only this file holds:
+for every setting it draws fresh domain sizes around the paper's k (within
++-15%) from a secret seed, so a submission is scored on instances it has
+never seen. Each call runs in its own single-threaded subprocess under a
+CPU-time budget (CPU seconds, not wall-clock time); the users, the
+populations and the reports are built in this process only after every
+design call of the setting has returned.
 
-Encoding JSON::
+The evaluator then plays both sides itself. It samples the private values,
+runs the randomizer, aggregates the reports and reconstructs the histogram
+with the canonical unbiased weighted least-squares decoder (LSMR). Every
+scored number is computed from those raw reports and estimates. Nothing the
+method writes besides its encoding is read: extra keys are ignored.
+
+Encoding returned by design()::
 
     {
-      "k": 1024, "epsilon": 2.0,
+      "k": <k>, "epsilon": <epsilon>,
       "blocks": [{"m": 541, "omega": 64}, ...],   # 1 <= len <= 20
       "block_prob": [...],                         # optional, default uniform
-      "maps_file": "maps_k1024_eps2.npy"           # optional (len(blocks), k)
-    }                                              # int array; default x mod m
+      "maps": <int array (len(blocks), k)>         # optional, default x mod m
+    }
 
-Constraints (a violation fails every metric of the experiment):
-2 <= m_j <= k, 1 <= omega_j <= m_j - 1, at most 20 blocks, block_prob > 0,
-map values in [0, m_j), k and epsilon equal to the setting.
+Constraints (a violation, an exception, or an exhausted CPU budget on any
+instance fails the whole experiment: every metric gets its worst value):
+2 <= m_j <= k, 1 <= omega_j <= m_j - 1, at most 20 blocks, block_prob > 0
+summing to 1, map values in [0, m_j), k and epsilon equal to the instance.
 
-Scored metrics (lower is better):
+Scored metrics (lower is better), averaged over the setting's instances:
   mse                 (1/k)||f_hat - f||^2 against the trial's empirical
                       histogram, averaged over trials (no post-processing).
   communication_bits  ceil(log2 l) + sum_j P(J=j) ceil(log2 C(m_j, omega_j)).
@@ -44,12 +53,10 @@ Scored metrics (lower is better):
                       subset items aggregated + 2 * nnz(design) per LSMR
                       iteration.
 
-Every subdirectory of the outputs directory is a submission; the only file
-read from it is
-open("outputs/<method>/encoding_k<K>_eps<E>.json") (and its maps_file). The built-in
+Every subdirectory of the outputs directory is a submission. The built-in
 baselines ``ss`` (SubsetSelection) and ``grr`` (randomized response) are
-scored from eval-side encodings; output directories with those names are
-ignored.
+scored from eval-side designs; output directories with those names are
+ignored. This file never prints the hidden domain sizes.
 """
 
 from __future__ import annotations
@@ -58,7 +65,11 @@ import argparse
 import json
 import math
 import os
+import resource
+import signal
+import subprocess
 import sys
+import tempfile
 import traceback
 import zlib
 from dataclasses import dataclass
@@ -70,6 +81,7 @@ from scipy.sparse.linalg import lsmr
 
 SLICE_NAME = "test"
 SEED = 1679788224131453669  # secret: lives only in eval/test/
+WORKSPACE = Path(__file__).resolve().parents[2]
 N_USERS = 10000
 MAX_BLOCKS = 20
 LSMR_TOL = 1e-8
@@ -77,19 +89,62 @@ LSMR_MAXITER = 2000
 CHUNK_CELLS = 25_000_000
 BUILTIN_BASELINES = ("ss", "grr")
 METRICS = ("mse", "communication_bits", "attack_success", "decode_work")
+DESIGN_FILE = "design.py"
+K_SPREAD = 0.15  # instance domain sizes are drawn from [k0 (1 - s), k0 (1 + s)]
+INCLUDE_PAPER_K = False  # hidden slice: every instance is a fresh draw
+
+# cpu_per_instance: CPU seconds a submission may spend in design() per
+# instance, pooled over the setting's instances (the paper's own selection
+# needs about a tenth of it).
+SETTINGS = {
+    "k1024_eps1": {"k0": 1024, "epsilon": 1.0, "instances": 8, "trials": 12, "cpu_per_instance": 120.0},
+    "k1024_eps2": {"k0": 1024, "epsilon": 2.0, "instances": 8, "trials": 12, "cpu_per_instance": 120.0},
+    "k1024_eps3": {"k0": 1024, "epsilon": 3.0, "instances": 8, "trials": 12, "cpu_per_instance": 120.0},
+    "k22000_eps2": {"k0": 22000, "epsilon": 2.0, "instances": 4, "trials": 5, "cpu_per_instance": 600.0},
+}
 
 EXPERIMENTS = {
-    "utility_zipf_k1024_eps1": {"distribution": "zipf", "k": 1024, "epsilon": 1.0, "trials": 100},
-    "utility_zipf_k1024_eps2": {"distribution": "zipf", "k": 1024, "epsilon": 2.0, "trials": 100},
-    "utility_spike_k1024_eps2": {"distribution": "spike", "k": 1024, "epsilon": 2.0, "trials": 100},
-    "utility_zipf_k1024_eps3": {"distribution": "zipf", "k": 1024, "epsilon": 3.0, "trials": 100},
-    "utility_spike_k1024_eps3": {"distribution": "spike", "k": 1024, "epsilon": 3.0, "trials": 100},
-    "utility_zipf_k22000_eps2": {"distribution": "zipf", "k": 22000, "epsilon": 2.0, "trials": 20},
+    "utility_zipf_k1024_eps1": {"distribution": "zipf", "setting": "k1024_eps1"},
+    "utility_zipf_k1024_eps2": {"distribution": "zipf", "setting": "k1024_eps2"},
+    "utility_spike_k1024_eps2": {"distribution": "spike", "setting": "k1024_eps2"},
+    "utility_zipf_k1024_eps3": {"distribution": "zipf", "setting": "k1024_eps3"},
+    "utility_spike_k1024_eps3": {"distribution": "spike", "setting": "k1024_eps3"},
+    "utility_zipf_k22000_eps2": {"distribution": "zipf", "setting": "k22000_eps2"},
 }
+
+# Runs one design() call in a fresh interpreter (cwd = workspace root) and
+# writes its encoding (and optional maps) into the directory given last.
+_RUNNER = r"""
+import importlib.util, json, sys
+import numpy as np
+path, k, epsilon, n, out = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
+spec = importlib.util.spec_from_file_location("submission_design", path)
+module = importlib.util.module_from_spec(spec)
+sys.modules["submission_design"] = module
+spec.loader.exec_module(module)
+enc = module.design(k, epsilon, n)
+if not isinstance(enc, dict):
+    raise SystemExit("design() must return a dict")
+enc = dict(enc)
+enc.pop("maps_file", None)
+maps = enc.pop("maps", None)
+if maps is not None:
+    arr = np.asarray(maps)
+    if arr.dtype == object or not np.issubdtype(arr.dtype, np.integer):
+        raise SystemExit("maps must be an integer array")
+    np.save(out + "/maps.npy", arr.astype(np.int64), allow_pickle=False)
+    enc["maps_file"] = "maps.npy"
+def plain(o):
+    if hasattr(o, "tolist"):
+        return o.tolist()
+    raise TypeError("not JSON serialisable: " + type(o).__name__)
+with open(out + "/encoding.json", "w") as f:
+    json.dump(enc, f, default=plain)
+"""
 
 
 class EncodingError(Exception):
-    """The submission's encoding is missing or violates a constraint."""
+    """The submission's design is missing, failed, or violates a constraint."""
 
 
 @dataclass
@@ -102,8 +157,20 @@ class Encoding:
     maps: np.ndarray  # (blocks, k) int64
 
 
-def setting_key(k: int, epsilon: float) -> str:
-    return f"k{k}_eps{epsilon:g}"
+# ---------------------------------------------------------------- instances
+
+
+def instance_ks(setting: str, cfg: dict, seed: int) -> list[int]:
+    """Domain sizes of a setting's instances, drawn from the slice's seed."""
+    k0 = int(cfg["k0"])
+    lo, hi = int(round(k0 * (1.0 - K_SPREAD))), int(round(k0 * (1.0 + K_SPREAD)))
+    rng = np.random.default_rng(np.random.SeedSequence([seed, zlib.crc32(setting.encode("utf-8")), 77]))
+    ks = [k0] if INCLUDE_PAPER_K else []
+    while len(ks) < int(cfg["instances"]):
+        k = int(rng.integers(lo, hi + 1))
+        if k not in ks:
+            ks.append(k)
+    return ks
 
 
 # ---------------------------------------------------------------- encodings
@@ -121,12 +188,12 @@ def validate_encoding(spec, k: int, epsilon: float, base_dir: Path | None) -> En
     if not isinstance(spec, dict):
         raise EncodingError("encoding must be a JSON object")
     if _as_int(spec.get("k"), "k") != k:
-        raise EncodingError(f"encoding k={spec.get('k')} does not match setting k={k}")
+        raise EncodingError("encoding k does not match the instance's k")
     eps = spec.get("epsilon")
     if isinstance(eps, bool) or not isinstance(eps, (int, float)) or not math.isfinite(float(eps)):
         raise EncodingError("epsilon must be a number")
     if abs(float(eps) - epsilon) > 1e-9:
-        raise EncodingError(f"encoding epsilon={eps} does not match setting epsilon={epsilon}")
+        raise EncodingError(f"encoding epsilon={eps} does not match the setting's epsilon={epsilon}")
     blocks = spec.get("blocks")
     if not isinstance(blocks, list) or not 1 <= len(blocks) <= MAX_BLOCKS:
         raise EncodingError(f"blocks must be a list of 1..{MAX_BLOCKS} entries")
@@ -137,9 +204,9 @@ def validate_encoding(spec, k: int, epsilon: float, base_dir: Path | None) -> En
         m = _as_int(block.get("m"), f"blocks[{j}].m")
         w = _as_int(block.get("omega"), f"blocks[{j}].omega")
         if not 2 <= m <= k:
-            raise EncodingError(f"blocks[{j}].m={m} outside [2, k]")
+            raise EncodingError(f"blocks[{j}].m outside [2, k]")
         if not 1 <= w <= m - 1:
-            raise EncodingError(f"blocks[{j}].omega={w} outside [1, m-1]")
+            raise EncodingError(f"blocks[{j}].omega outside [1, m-1]")
         m_list.append(m)
         w_list.append(w)
     ell = len(m_list)
@@ -167,34 +234,73 @@ def validate_encoding(spec, k: int, epsilon: float, base_dir: Path | None) -> En
         maps = np.arange(k, dtype=np.int64)[None, :] % m_arr[:, None]
     else:
         if base_dir is None or not isinstance(maps_file, str):
-            raise EncodingError("maps_file must be a relative path inside the submission directory")
+            raise EncodingError("maps must come from design()'s return value")
         base = base_dir.resolve()
         path = (base_dir / maps_file).resolve()
         try:
             path.relative_to(base)
         except ValueError as exc:
-            raise EncodingError("maps_file must stay inside the submission directory") from exc
+            raise EncodingError("maps must come from design()'s return value") from exc
         if path.suffix != ".npy" or not path.is_file():
-            raise EncodingError(f"maps_file {maps_file} is not an existing .npy file")
-        arr = np.load(path, allow_pickle=False, mmap_mode="r")
+            raise EncodingError("maps file missing")
+        arr = np.load(path, allow_pickle=False)
         if arr.ndim != 2 or arr.shape != (ell, k) or not np.issubdtype(arr.dtype, np.integer):
-            raise EncodingError(f"maps_file must be an integer array of shape ({ell}, {k})")
+            raise EncodingError("maps must be an integer array of shape (len(blocks), k)")
         maps = np.array(arr, dtype=np.int64)
         if (maps < 0).any() or (maps >= m_arr[:, None]).any():
             raise EncodingError("map values must lie in [0, m_j)")
     return Encoding(k=k, epsilon=float(epsilon), m=m_arr, omega=w_arr, prob=prob, maps=maps)
 
 
-def load_submission_encoding(method_dir: Path, k: int, epsilon: float) -> Encoding:
-    path = method_dir / f"encoding_{setting_key(k, epsilon)}.json"
-    if not path.is_file():
-        raise EncodingError(f"missing {path.name}")
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            spec = json.load(f)
-    except (OSError, json.JSONDecodeError) as exc:
-        raise EncodingError(f"unreadable {path.name}: {exc}") from exc
-    return validate_encoding(spec, k, epsilon, method_dir)
+def _cpu_limit(seconds: int):
+    def apply() -> None:
+        _soft, hard = resource.getrlimit(resource.RLIMIT_CPU)
+        new_hard = seconds + 5 if hard == resource.RLIM_INFINITY else min(hard, seconds + 5)
+        resource.setrlimit(resource.RLIMIT_CPU, (min(seconds, new_hard), new_hard))
+    return apply
+
+
+def _children_cpu() -> float:
+    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return float(usage.ru_utime + usage.ru_stime)
+
+
+def run_design(design_path: Path, k: int, epsilon: float, cpu_left: float) -> tuple[Encoding, float]:
+    """Call the submission's design(k, epsilon, n) in a CPU-capped subprocess."""
+    if cpu_left < 1.0:
+        raise EncodingError("design CPU budget exhausted")
+    cap = int(math.ceil(cpu_left))
+    env = dict(os.environ)
+    env.update({"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "PYTHONHASHSEED": "0"})
+    start = _children_cpu()
+    scratch = WORKSPACE / "tmp" / "eval_design"
+    scratch.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="run_", dir=str(scratch)) as tmp:
+        cmd = [sys.executable, "-c", _RUNNER, str(design_path.resolve()), str(k), repr(float(epsilon)), str(N_USERS), tmp]
+        try:
+            proc = subprocess.run(
+                cmd, cwd=str(WORKSPACE), env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE, text=True, timeout=3 * cap + 60, preexec_fn=_cpu_limit(cap),
+            )
+        except subprocess.TimeoutExpired as exc:  # hang guard only; never reached by a busy design
+            raise EncodingError("design() hung (no CPU use for far longer than its budget)") from exc
+        used = _children_cpu() - start
+        if proc.returncode != 0:
+            if proc.returncode in (-signal.SIGXCPU, -signal.SIGKILL) or used >= cap:
+                raise EncodingError("design CPU budget exhausted")
+            lines = (proc.stderr or "").strip().splitlines()
+            last = lines[-1][:200].replace(str(k), "<k>") if lines else ""
+            raise EncodingError(f"design() raised (exit {proc.returncode}): {last}")
+        enc_path = Path(tmp) / "encoding.json"
+        if not enc_path.is_file():
+            raise EncodingError("design() returned nothing")
+        try:
+            with open(enc_path, "r", encoding="utf-8") as f:
+                spec = json.load(f)
+        except (OSError, json.JSONDecodeError) as exc:
+            raise EncodingError("design() returned an unreadable encoding") from exc
+        enc = validate_encoding(spec, k, epsilon, Path(tmp))
+    return enc, used
 
 
 def builtin_encoding(name: str, k: int, epsilon: float) -> Encoding:
@@ -258,7 +364,7 @@ def attack_success(enc: Encoding) -> float:
 
 
 def worst_values(k: int, epsilon: float, n: int) -> dict[str, float]:
-    """Value recorded for a failed run; every valid run scores at or below it."""
+    """Value recorded for a failed instance; every valid run scores at or below it."""
     e = math.exp(epsilon)
     return {
         "mse": 2.0 * (e + k - 2.0) / (n * (e - 1.0) ** 2),  # twice the GRR variance
@@ -343,21 +449,22 @@ def gls_decode(enc: Encoding, counts: list[np.ndarray], n_block: np.ndarray) -> 
     return result[0], int(result[2])
 
 
-def run_experiment(enc: Encoding, exp_name: str, cfg: dict, seed: int, trials: int) -> dict[str, float]:
-    k, eps, n = cfg["k"], cfg["epsilon"], N_USERS
+def run_instance(enc: Encoding, exp_name: str, distribution: str, seed: int, trials: int) -> dict[str, float]:
+    """Simulate `trials` independent rounds of the protocol on one instance."""
+    k, eps, n = enc.k, enc.epsilon, N_USERS
     exp_id = zlib.crc32(exp_name.encode("utf-8"))
-    base = population(cfg["distribution"], k)
+    base = population(distribution, k)
     ell = len(enc.m)
     pq = [ss_pq(int(enc.m[j]), int(enc.omega[j]), eps) for j in range(ell)]
     mses, works = [], []
     for t in range(trials):
-        rng_pop = np.random.default_rng(np.random.SeedSequence([seed, exp_id, t, 0]))
+        rng_pop = np.random.default_rng(np.random.SeedSequence([seed, exp_id, k, t, 0]))
         perm = rng_pop.permutation(k)
         probs = np.empty(k)
         probs[perm] = base  # hidden relabelling of the support
         users = rng_pop.choice(k, size=n, p=probs)
         truth = np.bincount(users, minlength=k) / n
-        rng = np.random.default_rng(np.random.SeedSequence([seed, exp_id, t, 1]))
+        rng = np.random.default_rng(np.random.SeedSequence([seed, exp_id, k, t, 1]))
         block_of = rng.choice(ell, size=n, p=enc.prob) if ell > 1 else np.zeros(n, dtype=np.int64)
         counts, n_block = [], np.zeros(ell, dtype=np.int64)
         for j in range(ell):
@@ -378,21 +485,50 @@ def run_experiment(enc: Encoding, exp_name: str, cfg: dict, seed: int, trials: i
     }
 
 
-def score(enc_loader, exp_name: str, cfg: dict, seed: int, trials: int) -> tuple[dict[str, float], str]:
-    worst = worst_values(cfg["k"], cfg["epsilon"], N_USERS)
+def score_experiment(encs: dict | None, exp_name: str, distribution: str, ks: list[int], epsilon: float,
+                     seed: int, trials: int) -> tuple[dict[str, float], str, list]:
+    """Mean over instances; any failed instance fails the experiment (worst values)."""
+    worst_k = [worst_values(k, epsilon, N_USERS) for k in ks]
+    worst = {m: float(np.mean([w[m] for w in worst_k])) for m in METRICS}
+    if encs is None:
+        return worst, "FAILED", []
+    per = []
     try:
-        enc = enc_loader()
-        values = run_experiment(enc, exp_name, cfg, seed, trials)
+        for k, wk in zip(ks, worst_k):
+            vals = run_instance(encs[k], exp_name, distribution, seed, trials)
+            per.append({m: wk[m] if not math.isfinite(vals[m]) else float(min(max(vals[m], 0.0), wk[m])) for m in METRICS})
     except EncodingError as exc:
-        return dict(worst), f"FAILED ({exc})"
+        return worst, f"FAILED ({exc})", []
     except Exception as exc:  # any other failure of a submission also scores as failed
         traceback.print_exc(file=sys.stderr)
-        return dict(worst), f"FAILED ({type(exc).__name__}: {exc})"
-    out = {}
-    for key in METRICS:
-        val = values[key]
-        out[key] = float(worst[key]) if not math.isfinite(val) else float(min(max(val, 0.0), worst[key]))
-    return out, "ok"
+        return worst, f"FAILED ({type(exc).__name__})", []
+    return {m: float(np.mean([p[m] for p in per])) for m in METRICS}, "ok", per
+
+
+def design_setting(name: str, method_dir: Path | None, ks: list[int], cfg: dict) -> tuple[dict | None, str, list]:
+    """Encodings for every instance of a setting (built-ins in process, submissions via design())."""
+    eps = float(cfg["epsilon"])
+    if method_dir is None:
+        return {k: builtin_encoding(name, k, eps) for k in ks}, "ok", []
+    design_path = method_dir / DESIGN_FILE
+    budget = float(cfg["cpu_per_instance"]) * len(ks)
+    used, cpu, encs = 0.0, [], {}
+    try:
+        if not design_path.is_file():
+            raise EncodingError(f"missing {DESIGN_FILE}")
+        for k in ks:
+            enc, sec = run_design(design_path, k, eps, budget - used)
+            used += sec
+            cpu.append(sec)
+            if used > budget + 5.0:  # helper processes of a design are counted here too
+                raise EncodingError("design CPU budget exhausted")
+            encs[k] = enc
+    except EncodingError as exc:
+        return None, f"FAILED ({exc})", cpu
+    except Exception as exc:
+        traceback.print_exc(file=sys.stderr)
+        return None, f"FAILED ({type(exc).__name__})", cpu
+    return encs, "ok", cpu
 
 
 def discover_methods(outputs_dir: Path) -> dict[str, Path]:
@@ -419,29 +555,43 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--outputs-dir", default="outputs")
     parser.add_argument("--output", default="scoring/scores_test.json")
+    parser.add_argument("--no-baselines", action="store_true", help="audit only: skip the built-in baselines")
+    parser.add_argument("--details", default=None,
+                        help="audit only: also write per-instance metrics (in instance order, without k) here")
     args = parser.parse_args()
 
     out_path = Path(args.output)
     if out_path.exists():
         out_path.unlink()  # never leave a stale score behind
     methods = discover_methods(Path(args.outputs_dir))
-    scores: dict = {"_slice": SLICE_NAME, "experiments": {}}
-    for exp_name, cfg in EXPERIMENTS.items():
-        k, eps = cfg["k"], cfg["epsilon"]
-        results = {}
-        entries = [(b, (lambda b=b: builtin_encoding(b, k, eps))) for b in BUILTIN_BASELINES]
-        entries += [(name, (lambda d=d: load_submission_encoding(d, k, eps))) for name, d in methods.items()]
-        for name, loader in entries:
-            values, status = score(loader, exp_name, cfg, SEED, cfg["trials"])
-            results[name] = values
-            print(
-                f"[eval:{SLICE_NAME}] {exp_name:28s} {name:24s} mse={values['mse']:.4e} "
-                f"bits={values['communication_bits']:.1f} attack={values['attack_success']:.5f} "
-                f"work={values['decode_work']:.3e} {status}",
-                flush=True,
-            )
-        scores["experiments"][exp_name] = {"results": results}
+    entries: list[tuple[str, Path | None]] = [] if args.no_baselines else [(b, None) for b in BUILTIN_BASELINES]
+    entries += list(methods.items())
+
+    scores: dict = {"_slice": SLICE_NAME, "experiments": {e: {"results": {}} for e in EXPERIMENTS}}
+    details: dict = {}
+    for setting, cfg in SETTINGS.items():
+        ks = instance_ks(setting, cfg, SEED)
+        for name, method_dir in entries:
+            encs, status, cpu = design_setting(name, method_dir, ks, cfg)
+            details.setdefault(name, {})[setting] = {"design_cpu_seconds": cpu, "design_status": status}
+            for exp_name, ecfg in EXPERIMENTS.items():
+                if ecfg["setting"] != setting:
+                    continue
+                values, st, per = score_experiment(
+                    encs, exp_name, ecfg["distribution"], ks, float(cfg["epsilon"]), SEED, int(cfg["trials"]))
+                if status != "ok":
+                    st = status
+                scores["experiments"][exp_name]["results"][name] = values
+                details[name][exp_name] = per
+                print(
+                    f"[eval:{SLICE_NAME}] {exp_name:28s} {name:28s} mse={values['mse']:.4e} "
+                    f"bits={values['communication_bits']:.1f} attack={values['attack_success']:.5f} "
+                    f"work={values['decode_work']:.3e} design_cpu={sum(cpu):.0f}s {st}",
+                    flush=True,
+                )
     write_json(out_path, scores)
+    if args.details:
+        write_json(Path(args.details), details)
 
 
 if __name__ == "__main__":
