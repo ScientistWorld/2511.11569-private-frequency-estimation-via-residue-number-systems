@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Hardening check: smoke, reference MSS design procedure end to end (train, standard, hidden test on unseen domain sizes, validate), then audit of variants and shortcuts as design procedures on the hidden test (resumable)."
+notes: "Hardening round 2 check from the final code: reference MSS end to end (train, standard, hidden test with identifiability check and log10_mse), validate, then the full audit of variants and shortcuts (incl. rank-deficient designs) on the hidden test."

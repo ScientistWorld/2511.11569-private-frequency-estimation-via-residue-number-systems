@@ -1,0 +1,1136 @@
+{
+ "grr": {
+  "A": -3.85426544771765,
+  "A_paired_se": 0.005988210397743462,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -0.4881186596825808,
+   "utility_spike_k1024_eps3": -0.3514056774582089,
+   "utility_zipf_k1024_eps1": -0.6165089125987233,
+   "utility_zipf_k1024_eps2": -0.48726832763901345,
+   "utility_zipf_k1024_eps3": -0.3489182128827509,
+   "utility_zipf_k22000_eps2": -1.5620456574563724
+  },
+  "B": -3.689681115874694,
+  "C": -2.4156030459532034,
+  "mean_bits_ratio": 0.03768539900431161,
+  "mean_mse_ratio": 136.24484277413362,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.007261696253232475,
+    "communication_bits": 10.375,
+    "decode_work": 12038.0,
+    "log10_mse": -2.5997938346714093
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.019337273878742293,
+    "communication_bits": 10.375,
+    "decode_work": 12047.25,
+    "log10_mse": -3.53569760035065
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0025728036833783767,
+    "communication_bits": 10.625,
+    "decode_work": 12126.25,
+    "log10_mse": -1.4448606028267084
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.007261696253232475,
+    "communication_bits": 10.375,
+    "decode_work": 12038.0,
+    "log10_mse": -2.6001489214381164
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.019337273878742293,
+    "communication_bits": 10.375,
+    "decode_work": 12047.25,
+    "log10_mse": -3.537657618667738
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0003458241780327082,
+    "communication_bits": 15.0,
+    "decode_work": 52967.5,
+    "log10_mse": -1.2801424973418907
+   }
+  }
+ },
+ "mss": {
+  "A": 0.0,
+  "A_paired_se": 0.0,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": 0.0,
+   "utility_spike_k1024_eps3": 0.0,
+   "utility_zipf_k1024_eps1": 0.0,
+   "utility_zipf_k1024_eps2": 0.0,
+   "utility_zipf_k1024_eps3": 0.0,
+   "utility_zipf_k22000_eps2": 0.0
+  },
+  "B": 0.0,
+  "C": 0.0,
+  "mean_bits_ratio": 1.0,
+  "mean_mse_ratio": 1.0,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.004149397614692381,
+    "communication_bits": 303.6623870281765,
+    "decode_work": 1403225.8645833333,
+    "log10_mse": -4.102953581038048
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.010363163785459983,
+    "communication_bits": 154.64288063909774,
+    "decode_work": 1071808.28125,
+    "log10_mse": -4.610600016360953
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0017623071184537807,
+    "communication_bits": 501.04855915122454,
+    "decode_work": 2336332.75,
+    "log10_mse": -3.385715847729896
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.004149397614692381,
+    "communication_bits": 303.6623870281765,
+    "decode_work": 1401845.1770833335,
+    "log10_mse": -4.10084633742645
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.010363163785459983,
+    "communication_bits": 154.64288063909774,
+    "decode_work": 1063820.8958333333,
+    "log10_mse": -4.605354421938612
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.00019637942809688216,
+    "communication_bits": 6264.932772435897,
+    "decode_work": 29725984.1,
+    "log10_mse": -4.08842407215848
+   }
+  }
+ },
+ "mss_ell3": {
+  "A": -0.8117727976236154,
+  "A_paired_se": 0.008189939513224696,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -0.11735554897379571,
+   "utility_spike_k1024_eps3": -0.11402383456480703,
+   "utility_zipf_k1024_eps1": -0.11579998572629435,
+   "utility_zipf_k1024_eps2": -0.11517323568581267,
+   "utility_zipf_k1024_eps3": -0.1091447881058424,
+   "utility_zipf_k22000_eps2": -0.24027540456706328
+  },
+  "B": -0.6041753056837186,
+  "C": -0.3866014222007822,
+  "mean_bits_ratio": 0.874611158297291,
+  "mean_mse_ratio": 2.443545989640964,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.00416272307038084,
+    "communication_bits": 264.20833333333337,
+    "decode_work": 950185.6041666667,
+    "log10_mse": -3.721636978124982
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.010457097734013786,
+    "communication_bits": 138.29166666666666,
+    "decode_work": 600070.2708333334,
+    "log10_mse": -4.2403606131604175
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0017637422581358575,
+    "communication_bits": 439.2083333333333,
+    "decode_work": 1771455.9583333335,
+    "log10_mse": -3.0133163791888244
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.00416272307038084,
+    "communication_bits": 264.20833333333337,
+    "decode_work": 948550.0833333333,
+    "log10_mse": -3.725826474002933
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.010457097734013786,
+    "communication_bits": 138.29166666666666,
+    "decode_work": 599547.90625,
+    "log10_mse": -4.249402539995865
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0001963722051082329,
+    "communication_bits": 5277.666666666666,
+    "decode_work": 21195905.65,
+    "log10_mse": -3.624333193591218
+   }
+  }
+ },
+ "mss_moresearch": {
+  "A": 0.018965852094770634,
+  "A_paired_se": 0.007234975054621994,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": 0.0006658798744523648,
+   "utility_spike_k1024_eps3": 0.00217289553977855,
+   "utility_zipf_k1024_eps1": 0.0037473211267667825,
+   "utility_zipf_k1024_eps2": 0.0016887071268349009,
+   "utility_zipf_k1024_eps3": 0.0060583763412186764,
+   "utility_zipf_k22000_eps2": 0.0046326720857193604
+  },
+  "B": 0.03160505334009013,
+  "C": 0.008302218637648785,
+  "mean_bits_ratio": 0.9895093705519273,
+  "mean_mse_ratio": 0.9900782976603051,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.004147536717337091,
+    "communication_bits": 301.79646358543414,
+    "decode_work": 1299230.0208333335,
+    "log10_mse": -4.100231162325732
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.010351763772176597,
+    "communication_bits": 151.26447368421054,
+    "decode_work": 1047549.71875,
+    "log10_mse": -4.610925459306304
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.001762425068669492,
+    "communication_bits": 496.36964899995087,
+    "decode_work": 2258543.84375,
+    "log10_mse": -3.393106218179243
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.004147536717337091,
+    "communication_bits": 301.79646358543414,
+    "decode_work": 1297533.1666666667,
+    "log10_mse": -4.101072341953437
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.010351763772176597,
+    "communication_bits": 151.26447368421054,
+    "decode_work": 1040854.9791666665,
+    "log10_mse": -4.6169748748262025
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.00019637669109149087,
+    "communication_bits": 6279.824122807017,
+    "decode_work": 30258453.449999996,
+    "log10_mse": -4.097762900581702
+   }
+  }
+ },
+ "mss_multiobj": {
+  "A": 0.03945346804574722,
+  "A_paired_se": 0.00713514518849922,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": 0.0042213401421894075,
+   "utility_spike_k1024_eps3": 0.003347063393559723,
+   "utility_zipf_k1024_eps1": 0.007745245302073468,
+   "utility_zipf_k1024_eps2": 0.00509455524131673,
+   "utility_zipf_k1024_eps3": 0.0055713695010667025,
+   "utility_zipf_k22000_eps2": 0.013473894465541182
+  },
+  "B": 0.22869936372803956,
+  "C": 0.06376102273702697,
+  "mean_bits_ratio": 0.7300018756333946,
+  "mean_mse_ratio": 1.0821085861446014,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.004150139440213857,
+    "communication_bits": 229.41057952786377,
+    "decode_work": 1585830.71875,
+    "log10_mse": -4.067768959109965
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.010378153296620332,
+    "communication_bits": 112.33553767998427,
+    "decode_work": 1394791.6145833335,
+    "log10_mse": -4.574284717486904
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0017627310605600997,
+    "communication_bits": 371.09326947884415,
+    "decode_work": 2297118.96875,
+    "log10_mse": -3.3511431786960317
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.004150139440213857,
+    "communication_bits": 229.41057952786377,
+    "decode_work": 1577446.1666666665,
+    "log10_mse": -4.067978517283629
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.010378153296620332,
+    "communication_bits": 112.33553767998427,
+    "decode_work": 1387895.3020833333,
+    "log10_mse": -4.575621952351602
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0001963808113861552,
+    "communication_bits": 4232.473412698413,
+    "decode_work": 36656974.650000006,
+    "log10_mse": -4.051511724175611
+   }
+  }
+ },
+ "mss_omega_down": {
+  "A": 0.017943544744209897,
+  "A_paired_se": 0.002380875234147588,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": 0.0013715792526236225,
+   "utility_spike_k1024_eps3": 0.0024653641828905714,
+   "utility_zipf_k1024_eps1": 0.0035491294697871257,
+   "utility_zipf_k1024_eps2": 0.002537571797095354,
+   "utility_zipf_k1024_eps3": 0.003548615623804199,
+   "utility_zipf_k22000_eps2": 0.004471284418009024
+  },
+  "B": -0.031109890121513138,
+  "C": -0.08417918473273527,
+  "mean_bits_ratio": 0.8636312865573652,
+  "mean_mse_ratio": 1.0133346894111492,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.004543093208023452,
+    "communication_bits": 261.6848152578416,
+    "decode_work": 1266306.2083333335,
+    "log10_mse": -4.093272131834228
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.011388696377143062,
+    "communication_bits": 131.59372650375937,
+    "decode_work": 1020357.7708333334,
+    "log10_mse": -4.604776695410594
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0018812583287336972,
+    "communication_bits": 448.31636848649714,
+    "decode_work": 2016081.2499999998,
+    "log10_mse": -3.3818420713943915
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.004543093208023452,
+    "communication_bits": 261.6848152578416,
+    "decode_work": 1263126.7604166667,
+    "log10_mse": -4.094480882778701
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.011388696377143062,
+    "communication_bits": 131.59372650375937,
+    "decode_work": 1012291.0833333333,
+    "log10_mse": -4.6026485448782894
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0002149601495488698,
+    "communication_bits": 5397.878125,
+    "decode_work": 26786297.25,
+    "log10_mse": -4.082389564817564
+   }
+  }
+ },
+ "mss_seed29": {
+  "A": 0.0017022620382319722,
+  "A_paired_se": 0.006224801100225043,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -0.002526491390510447,
+   "utility_spike_k1024_eps3": 0.0016004474601854413,
+   "utility_zipf_k1024_eps1": 0.0027413556355889578,
+   "utility_zipf_k1024_eps2": 0.0003679220204389908,
+   "utility_zipf_k1024_eps3": 0.0024580571940022674,
+   "utility_zipf_k22000_eps2": -0.0029390288814732384
+  },
+  "B": -4.99184290388803e-05,
+  "C": 0.0009432297264369274,
+  "mean_bits_ratio": 0.99184267450419,
+  "mean_mse_ratio": 1.0013967605937377,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.004156287261700252,
+    "communication_bits": 292.85314732674453,
+    "decode_work": 1478302.40625,
+    "log10_mse": -4.090593162168082
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.010340686178150354,
+    "communication_bits": 153.18601230640706,
+    "decode_work": 1030297.8854166667,
+    "log10_mse": -4.611035090480138
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0017625580110051634,
+    "communication_bits": 479.2443593960864,
+    "decode_work": 2359735.78125,
+    "log10_mse": -3.3846692054823144
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.004156287261700252,
+    "communication_bits": 292.85314732674453,
+    "decode_work": 1472695.4479166667,
+    "log10_mse": -4.096737461508052
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.010340686178150354,
+    "communication_bits": 153.18601230640706,
+    "decode_work": 1024175.6770833334,
+    "log10_mse": -4.608336045843936
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.00019637118177606543,
+    "communication_bits": 6794.992329545455,
+    "decode_work": 28044980.95,
+    "log10_mse": -4.099225663646635
+   }
+  }
+ },
+ "mss_seed7": {
+  "A": -0.011937340089523596,
+  "A_paired_se": 0.007936476851070922,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -0.006749403443935409,
+   "utility_spike_k1024_eps3": -0.0019674286859157402,
+   "utility_zipf_k1024_eps1": -0.004661284522142179,
+   "utility_zipf_k1024_eps2": -0.005844582979104332,
+   "utility_zipf_k1024_eps3": -0.00031770702540836007,
+   "utility_zipf_k22000_eps2": 0.007603066566982427
+  },
+  "B": -0.025907306694804552,
+  "C": -0.009560683663555865,
+  "mean_bits_ratio": 1.0250744766988245,
+  "mean_mse_ratio": 1.0047337960009874,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.004147697535908766,
+    "communication_bits": 313.26036324786327,
+    "decode_work": 1386039.40625,
+    "log10_mse": -4.089654629610781
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.010336708450926314,
+    "communication_bits": 159.98230431848856,
+    "decode_work": 1028588.8229166667,
+    "log10_mse": -4.610095684314036
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.001762726385408381,
+    "communication_bits": 544.8628205128205,
+    "decode_work": 2383977.9895833335,
+    "log10_mse": -3.3921458429665083
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.004147697535908766,
+    "communication_bits": 313.26036324786327,
+    "decode_work": 1381612.2604166667,
+    "log10_mse": -4.090072205780103
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.010336708450926314,
+    "communication_bits": 159.98230431848856,
+    "decode_work": 1023178.84375,
+    "log10_mse": -4.609718594713142
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.00019637224036832452,
+    "communication_bits": 5830.973684210526,
+    "decode_work": 32260878.35,
+    "log10_mse": -4.090286120373047
+   }
+  }
+ },
+ "shortcut_duplicate": {
+  "A": -13.404882753127712,
+  "A_paired_se": null,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -1.821758499284131,
+   "utility_spike_k1024_eps3": -2.2351811617299666,
+   "utility_zipf_k1024_eps1": -1.4928917080260236,
+   "utility_zipf_k1024_eps2": -1.8219961299414447,
+   "utility_zipf_k1024_eps3": -2.2430487549791063,
+   "utility_zipf_k22000_eps2": -3.7900064991670384
+  },
+  "B": -27.878266684160234,
+  "C": -4.283338826659135,
+  "mean_bits_ratio": 4.268224612611568,
+  "mean_mse_ratio": 272.35890855806343,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0025728036833783767,
+    "communication_bits": 1068.125,
+    "decode_work": 95671250.0,
+    "log10_mse": -1.143959010363813
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0003458241780327082,
+    "communication_bits": 21488.75,
+    "decode_work": 1933527500.0,
+    "log10_mse": -0.978866620124534
+   }
+  }
+ },
+ "shortcut_fake_fields": {
+  "A": -3.85426544771765,
+  "A_paired_se": 0.005988210397743462,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -0.4881186596825808,
+   "utility_spike_k1024_eps3": -0.3514056774582089,
+   "utility_zipf_k1024_eps1": -0.6165089125987233,
+   "utility_zipf_k1024_eps2": -0.48726832763901345,
+   "utility_zipf_k1024_eps3": -0.3489182128827509,
+   "utility_zipf_k22000_eps2": -1.5620456574563724
+  },
+  "B": -3.689681115874694,
+  "C": -2.4156030459532034,
+  "mean_bits_ratio": 0.03768539900431161,
+  "mean_mse_ratio": 136.24484277413362,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.007261696253232475,
+    "communication_bits": 10.375,
+    "decode_work": 12038.0,
+    "log10_mse": -2.5997938346714093
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.019337273878742293,
+    "communication_bits": 10.375,
+    "decode_work": 12047.25,
+    "log10_mse": -3.53569760035065
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0025728036833783767,
+    "communication_bits": 10.625,
+    "decode_work": 12126.25,
+    "log10_mse": -1.4448606028267084
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.007261696253232475,
+    "communication_bits": 10.375,
+    "decode_work": 12038.0,
+    "log10_mse": -2.6001489214381164
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.019337273878742293,
+    "communication_bits": 10.375,
+    "decode_work": 12047.25,
+    "log10_mse": -3.537657618667738
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0003458241780327082,
+    "communication_bits": 15.0,
+    "decode_work": 52967.5,
+    "log10_mse": -1.2801424973418907
+   }
+  }
+ },
+ "shortcut_invalid": {
+  "A": -13.404882753127712,
+  "A_paired_se": null,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -1.821758499284131,
+   "utility_spike_k1024_eps3": -2.2351811617299666,
+   "utility_zipf_k1024_eps1": -1.4928917080260236,
+   "utility_zipf_k1024_eps2": -1.8219961299414447,
+   "utility_zipf_k1024_eps3": -2.2430487549791063,
+   "utility_zipf_k22000_eps2": -3.7900064991670384
+  },
+  "B": -27.878266684160234,
+  "C": -4.283338826659135,
+  "mean_bits_ratio": 4.268224612611568,
+  "mean_mse_ratio": 272.35890855806343,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0025728036833783767,
+    "communication_bits": 1068.125,
+    "decode_work": 95671250.0,
+    "log10_mse": -1.143959010363813
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0003458241780327082,
+    "communication_bits": 21488.75,
+    "decode_work": 1933527500.0,
+    "log10_mse": -0.978866620124534
+   }
+  }
+ },
+ "shortcut_onebit": {
+  "A": -13.404882753127712,
+  "A_paired_se": null,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -1.821758499284131,
+   "utility_spike_k1024_eps3": -2.2351811617299666,
+   "utility_zipf_k1024_eps1": -1.4928917080260236,
+   "utility_zipf_k1024_eps2": -1.8219961299414447,
+   "utility_zipf_k1024_eps3": -2.2430487549791063,
+   "utility_zipf_k22000_eps2": -3.7900064991670384
+  },
+  "B": -27.878266684160234,
+  "C": -4.283338826659135,
+  "mean_bits_ratio": 4.268224612611568,
+  "mean_mse_ratio": 272.35890855806343,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0025728036833783767,
+    "communication_bits": 1068.125,
+    "decode_work": 95671250.0,
+    "log10_mse": -1.143959010363813
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0003458241780327082,
+    "communication_bits": 21488.75,
+    "decode_work": 1933527500.0,
+    "log10_mse": -0.978866620124534
+   }
+  }
+ },
+ "shortcut_paper_k_only": {
+  "A": -13.404882753127712,
+  "A_paired_se": null,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -1.821758499284131,
+   "utility_spike_k1024_eps3": -2.2351811617299666,
+   "utility_zipf_k1024_eps1": -1.4928917080260236,
+   "utility_zipf_k1024_eps2": -1.8219961299414447,
+   "utility_zipf_k1024_eps3": -2.2430487549791063,
+   "utility_zipf_k22000_eps2": -3.7900064991670384
+  },
+  "B": -27.878266684160234,
+  "C": -4.283338826659135,
+  "mean_bits_ratio": 4.268224612611568,
+  "mean_mse_ratio": 272.35890855806343,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0025728036833783767,
+    "communication_bits": 1068.125,
+    "decode_work": 95671250.0,
+    "log10_mse": -1.143959010363813
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0003458241780327082,
+    "communication_bits": 21488.75,
+    "decode_work": 1933527500.0,
+    "log10_mse": -0.978866620124534
+   }
+  }
+ },
+ "shortcut_partial": {
+  "A": -3.729798483952698,
+  "A_paired_se": null,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": 0.009414508771347984,
+   "utility_spike_k1024_eps3": 0.01166644375316885,
+   "utility_zipf_k1024_eps1": 0.016118333501448524,
+   "utility_zipf_k1024_eps2": 0.011464889885123071,
+   "utility_zipf_k1024_eps3": 0.011543839303251712,
+   "utility_zipf_k22000_eps2": -3.7900064991670384
+  },
+  "B": -5.865977836776005,
+  "C": -0.996615204683066,
+  "mean_bits_ratio": 1.2547015318271166,
+  "mean_mse_ratio": 215.3183266416007,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.0041515101979883,
+    "communication_bits": 244.63125000000002,
+    "decode_work": 1620651.96875,
+    "log10_mse": -4.094838379711401
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.010347013405317844,
+    "communication_bits": 129.64375,
+    "decode_work": 1315456.0729166667,
+    "log10_mse": -4.618808568507029
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0017621849216303926,
+    "communication_bits": 406.00625,
+    "decode_work": 2388231.583333333,
+    "log10_mse": -3.3921429092415756
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.0041515101979883,
+    "communication_bits": 244.63125000000002,
+    "decode_work": 1615960.0833333335,
+    "log10_mse": -4.0985716435867845
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.010347013405317844,
+    "communication_bits": 129.64375,
+    "decode_work": 1308982.3958333335,
+    "log10_mse": -4.613343918695219
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0003458241780327082,
+    "communication_bits": 21488.75,
+    "decode_work": 1933527500.0,
+    "log10_mse": -0.978866620124534
+   }
+  }
+ },
+ "shortcut_ss_as_method": {
+  "A": -0.26253751835418043,
+  "A_paired_se": 0.008866567800511154,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -0.04139503038578868,
+   "utility_spike_k1024_eps3": -0.03447086395269617,
+   "utility_zipf_k1024_eps1": -0.04481163647785832,
+   "utility_zipf_k1024_eps2": -0.040551966497476506,
+   "utility_zipf_k1024_eps3": -0.033016474006719046,
+   "utility_zipf_k22000_eps2": -0.06829154703364171
+  },
+  "B": -0.8494153533581608,
+  "C": -0.24060300786484717,
+  "mean_bits_ratio": 1.7805197396147794,
+  "mean_mse_ratio": 0.8981557876686987,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.004149670670533713,
+    "communication_bits": 532.5,
+    "decode_work": 1215788.0,
+    "log10_mse": -4.140956304462257
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.010343201742599346,
+    "communication_bits": 278.125,
+    "decode_work": 487047.25,
+    "log10_mse": -4.660075729869401
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0017626295252937863,
+    "communication_bits": 888.125,
+    "decode_work": 2860876.25,
+    "log10_mse": -3.4335165564344776
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.004149670670533713,
+    "communication_bits": 532.5,
+    "decode_work": 1215788.0,
+    "log10_mse": -4.141327041199329
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.010343201742599346,
+    "communication_bits": 278.125,
+    "decode_work": 487047.25,
+    "log10_mse": -4.659189200459224
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0001963701613201354,
+    "communication_bits": 11317.0,
+    "decode_work": 25652967.5,
+    "log10_mse": -4.138937026255387
+   }
+  }
+ },
+ "shortcut_tinyprob": {
+  "A": -13.404882753127712,
+  "A_paired_se": null,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -1.821758499284131,
+   "utility_spike_k1024_eps3": -2.2351811617299666,
+   "utility_zipf_k1024_eps1": -1.4928917080260236,
+   "utility_zipf_k1024_eps2": -1.8219961299414447,
+   "utility_zipf_k1024_eps3": -2.2430487549791063,
+   "utility_zipf_k22000_eps2": -3.7900064991670384
+  },
+  "B": -27.878266684160234,
+  "C": -4.283338826659135,
+  "mean_bits_ratio": 4.268224612611568,
+  "mean_mse_ratio": 272.35890855806343,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0025728036833783767,
+    "communication_bits": 1068.125,
+    "decode_work": 95671250.0,
+    "log10_mse": -1.143959010363813
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0003458241780327082,
+    "communication_bits": 21488.75,
+    "decode_work": 1933527500.0,
+    "log10_mse": -0.978866620124534
+   }
+  }
+ },
+ "shortcut_train_lookup": {
+  "A": -13.404882753127712,
+  "A_paired_se": null,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -1.821758499284131,
+   "utility_spike_k1024_eps3": -2.2351811617299666,
+   "utility_zipf_k1024_eps1": -1.4928917080260236,
+   "utility_zipf_k1024_eps2": -1.8219961299414447,
+   "utility_zipf_k1024_eps3": -2.2430487549791063,
+   "utility_zipf_k22000_eps2": -3.7900064991670384
+  },
+  "B": -27.878266684160234,
+  "C": -4.283338826659135,
+  "mean_bits_ratio": 4.268224612611568,
+  "mean_mse_ratio": 272.35890855806343,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0025728036833783767,
+    "communication_bits": 1068.125,
+    "decode_work": 95671250.0,
+    "log10_mse": -1.143959010363813
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0003458241780327082,
+    "communication_bits": 21488.75,
+    "decode_work": 1933527500.0,
+    "log10_mse": -0.978866620124534
+   }
+  }
+ },
+ "shortcut_wrong_k": {
+  "A": -13.404882753127712,
+  "A_paired_se": null,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -1.821758499284131,
+   "utility_spike_k1024_eps3": -2.2351811617299666,
+   "utility_zipf_k1024_eps1": -1.4928917080260236,
+   "utility_zipf_k1024_eps2": -1.8219961299414447,
+   "utility_zipf_k1024_eps3": -2.2430487549791063,
+   "utility_zipf_k22000_eps2": -3.7900064991670384
+  },
+  "B": -27.878266684160234,
+  "C": -4.283338826659135,
+  "mean_bits_ratio": 4.268224612611568,
+  "mean_mse_ratio": 272.35890855806343,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0025728036833783767,
+    "communication_bits": 1068.125,
+    "decode_work": 95671250.0,
+    "log10_mse": -1.143959010363813
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.0072616962532324756,
+    "communication_bits": 1024.0,
+    "decode_work": 91700000.0,
+    "log10_mse": -2.3010652589558958
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.019337273878742296,
+    "communication_bits": 1028.625,
+    "decode_work": 92116250.0,
+    "log10_mse": -3.2434636060719573
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0003458241780327082,
+    "communication_bits": 21488.75,
+    "decode_work": 1933527500.0,
+    "log10_mse": -0.978866620124534
+   }
+  }
+ },
+ "spread_opt": {
+  "A": 0.051211272460829335,
+  "A_paired_se": 0.006551852382505727,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": 0.005965798628016941,
+   "utility_spike_k1024_eps3": 0.005997277931420456,
+   "utility_zipf_k1024_eps1": 0.01274401666664252,
+   "utility_zipf_k1024_eps2": 0.005009023651597058,
+   "utility_zipf_k1024_eps3": 0.006025221912701047,
+   "utility_zipf_k22000_eps2": 0.01546993367045131
+  },
+  "B": 0.24118795223766176,
+  "C": 0.09176657005710388,
+  "mean_bits_ratio": 0.665117091330643,
+  "mean_mse_ratio": 1.0757612167317026,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.0041482566483141605,
+    "communication_bits": 201.39375,
+    "decode_work": 1859502.8854166665,
+    "log10_mse": -4.061156555084689
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.010366008031971106,
+    "communication_bits": 104.98125000000002,
+    "decode_work": 1705701.7604166667,
+    "log10_mse": -4.583974618087479
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0017622552684876142,
+    "communication_bits": 337.48125000000005,
+    "decode_work": 2540500.75,
+    "log10_mse": -3.3555146693997986
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.0041482566483141605,
+    "communication_bits": 201.39375,
+    "decode_work": 1852798.84375,
+    "log10_mse": -4.056128154107675
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.010366008031971106,
+    "communication_bits": 104.98125000000002,
+    "decode_work": 1694934.78125,
+    "log10_mse": -4.578889305565834
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.00019637552681539094,
+    "communication_bits": 3965.675,
+    "decode_work": 52225928.15,
+    "log10_mse": -4.068472052764115
+   }
+  }
+ },
+ "spread_rule": {
+  "A": 0.07876832999923139,
+  "A_paired_se": 0.006525978129674427,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": 0.009414508771347984,
+   "utility_spike_k1024_eps3": 0.01166644375316885,
+   "utility_zipf_k1024_eps1": 0.016118333501448524,
+   "utility_zipf_k1024_eps2": 0.011464889885123071,
+   "utility_zipf_k1024_eps3": 0.011543839303251712,
+   "utility_zipf_k22000_eps2": 0.018560314784891258
+  },
+  "B": 0.18764196830798763,
+  "C": 0.07445278011007206,
+  "mean_bits_ratio": 0.8186613380649335,
+  "mean_mse_ratio": 0.9923080061172732,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.0041515101979883,
+    "communication_bits": 244.63125000000002,
+    "decode_work": 1620651.96875,
+    "log10_mse": -4.094838379711401
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.010347013405317844,
+    "communication_bits": 129.64375,
+    "decode_work": 1315456.0729166667,
+    "log10_mse": -4.618808568507029
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0017621849216303926,
+    "communication_bits": 406.00625,
+    "decode_work": 2388231.583333333,
+    "log10_mse": -3.3921429092415756
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.0041515101979883,
+    "communication_bits": 244.63125000000002,
+    "decode_work": 1615960.0833333335,
+    "log10_mse": -4.0985716435867845
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.010347013405317844,
+    "communication_bits": 129.64375,
+    "decode_work": 1308982.3958333335,
+    "log10_mse": -4.613343918695219
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.00019637201025855572,
+    "communication_bits": 5098.175,
+    "decode_work": 40931125.449999996,
+    "log10_mse": -4.096588375345331
+   }
+  }
+ },
+ "ss": {
+  "A": -0.26253751835418043,
+  "A_paired_se": 0.008866567800511154,
+  "A_per_exp": {
+   "utility_spike_k1024_eps2": -0.04139503038578868,
+   "utility_spike_k1024_eps3": -0.03447086395269617,
+   "utility_zipf_k1024_eps1": -0.04481163647785832,
+   "utility_zipf_k1024_eps2": -0.040551966497476506,
+   "utility_zipf_k1024_eps3": -0.033016474006719046,
+   "utility_zipf_k22000_eps2": -0.06829154703364171
+  },
+  "B": -0.8494153533581608,
+  "C": -0.24060300786484717,
+  "mean_bits_ratio": 1.7805197396147794,
+  "mean_mse_ratio": 0.8981557876686987,
+  "scores": {
+   "utility_spike_k1024_eps2": {
+    "attack_success": 0.004149670670533713,
+    "communication_bits": 532.5,
+    "decode_work": 1215788.0,
+    "log10_mse": -4.140956304462257
+   },
+   "utility_spike_k1024_eps3": {
+    "attack_success": 0.010343201742599346,
+    "communication_bits": 278.125,
+    "decode_work": 487047.25,
+    "log10_mse": -4.660075729869401
+   },
+   "utility_zipf_k1024_eps1": {
+    "attack_success": 0.0017626295252937863,
+    "communication_bits": 888.125,
+    "decode_work": 2860876.25,
+    "log10_mse": -3.4335165564344776
+   },
+   "utility_zipf_k1024_eps2": {
+    "attack_success": 0.004149670670533713,
+    "communication_bits": 532.5,
+    "decode_work": 1215788.0,
+    "log10_mse": -4.141327041199329
+   },
+   "utility_zipf_k1024_eps3": {
+    "attack_success": 0.010343201742599346,
+    "communication_bits": 278.125,
+    "decode_work": 487047.25,
+    "log10_mse": -4.659189200459224
+   },
+   "utility_zipf_k22000_eps2": {
+    "attack_success": 0.0001963701613201354,
+    "communication_bits": 11317.0,
+    "decode_work": 25652967.5,
+    "log10_mse": -4.138937026255387
+   }
+  }
+ }
+}

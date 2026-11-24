@@ -1,0 +1,137 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "utility_spike_k1024_eps2": {
+      "results": {
+        "grr": {
+          "attack_success": 0.007202885883340299,
+          "communication_bits": 10.25,
+          "decode_work": 12050.0,
+          "log10_mse": -2.5962120165185603
+        },
+        "mss": {
+          "attack_success": 0.004116393759521867,
+          "communication_bits": 319.2899877899878,
+          "decode_work": 1376781.0499999998,
+          "log10_mse": -4.098115982060785
+        },
+        "ss": {
+          "attack_success": 0.004113643055960459,
+          "communication_bits": 536.0,
+          "decode_work": 1224550.0,
+          "log10_mse": -4.140671737154277
+        }
+      }
+    },
+    "utility_spike_k1024_eps3": {
+      "results": {
+        "grr": {
+          "attack_success": 0.019492509818851915,
+          "communication_bits": 10.25,
+          "decode_work": 12034.5,
+          "log10_mse": -3.545868427103948
+        },
+        "mss": {
+          "attack_success": 0.010452334518334447,
+          "communication_bits": 149.69484126984128,
+          "decode_work": 1135208.25,
+          "log10_mse": -4.614873831370632
+        },
+        "ss": {
+          "attack_success": 0.010397364332196969,
+          "communication_bits": 277.5,
+          "decode_work": 487034.5,
+          "log10_mse": -4.659286908308155
+        }
+      }
+    },
+    "utility_zipf_k1024_eps1": {
+      "results": {
+        "grr": {
+          "attack_success": 0.0027225584925562978,
+          "communication_bits": 10.5,
+          "decode_work": 12006.5,
+          "log10_mse": -1.465565295686959
+        },
+        "mss": {
+          "attack_success": 0.0018650658043549103,
+          "communication_bits": 468.83326330532213,
+          "decode_work": 2141111.425,
+          "log10_mse": -3.3859310803253746
+        },
+        "ss": {
+          "attack_success": 0.0018659847644528144,
+          "communication_bits": 837.75,
+          "decode_work": 2697006.5,
+          "log10_mse": -3.440039160505045
+        }
+      }
+    },
+    "utility_zipf_k1024_eps2": {
+      "results": {
+        "grr": {
+          "attack_success": 0.007202885883340299,
+          "communication_bits": 10.25,
+          "decode_work": 12050.0,
+          "log10_mse": -2.595037804423149
+        },
+        "mss": {
+          "attack_success": 0.004116393759521867,
+          "communication_bits": 319.2899877899878,
+          "decode_work": 1372382.55,
+          "log10_mse": -4.093963766311384
+        },
+        "ss": {
+          "attack_success": 0.004113643055960459,
+          "communication_bits": 536.0,
+          "decode_work": 1224550.0,
+          "log10_mse": -4.145138900915397
+        }
+      }
+    },
+    "utility_zipf_k1024_eps3": {
+      "results": {
+        "grr": {
+          "attack_success": 0.019492509818851915,
+          "communication_bits": 10.25,
+          "decode_work": 12034.5,
+          "log10_mse": -3.541389123500972
+        },
+        "mss": {
+          "attack_success": 0.010452334518334447,
+          "communication_bits": 149.69484126984128,
+          "decode_work": 1125065.75,
+          "log10_mse": -4.612313293920886
+        },
+        "ss": {
+          "attack_success": 0.010397364332196969,
+          "communication_bits": 277.5,
+          "decode_work": 487034.5,
+          "log10_mse": -4.658438085102716
+        }
+      }
+    },
+    "utility_zipf_k22000_eps2": {
+      "results": {
+        "grr": {
+          "attack_success": 0.0003550211647996122,
+          "communication_bits": 15.0,
+          "decode_work": 51736.0,
+          "log10_mse": -1.2918987074289157
+        },
+        "mss": {
+          "attack_success": 0.0002015417393097374,
+          "communication_bits": 5860.577272727272,
+          "decode_work": 31776461.25,
+          "log10_mse": -4.084505520305895
+        },
+        "ss": {
+          "attack_success": 0.00020159536329829406,
+          "communication_bits": 10992.5,
+          "decode_work": 24916736.0,
+          "log10_mse": -4.141740677536307
+        }
+      }
+    }
+  }
+}
