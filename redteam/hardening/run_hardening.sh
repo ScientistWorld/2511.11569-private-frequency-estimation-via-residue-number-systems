@@ -41,6 +41,7 @@ score_train() {  # extra args after the name go to the train evaluator
 
 # Cheap shortcuts first, then the variants (most expensive last).
 for n in shortcut_invalid shortcut_wrong_k shortcut_paper_k_only shortcut_partial shortcut_onebit \
+         shortcut_tinyprob shortcut_duplicate \
          shortcut_fake_fields shortcut_train_lookup spread_rule mss_ell3 shortcut_ss_as_method \
          spread_opt mss_multiobj mss_seed7 mss_seed29 mss_omega_down mss_moresearch; do
   score_test "$n"

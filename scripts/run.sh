@@ -9,7 +9,7 @@ cd /home/user
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 stamp() { echo "[run] $(date +%T) $*"; }
 
-if [ ! -f tmp/smoke/passed ]; then
+if [ ! -f tmp/smoke/passed2 ]; then
   stamp "smoke: compile, one train experiment with the real procedure, test evaluator on a cheap design"
   python -m py_compile method/mss.py eval/train/evaluate.py eval/test/evaluate.py baseline/baselines.py \
     redteam/hardening/designs.py redteam/hardening/rank.py
@@ -25,15 +25,15 @@ tr = json.load(open("tmp/smoke/train_scores.json"))["experiments"]["utility_zipf
 det = json.load(open("tmp/smoke/train_details.json"))
 print("train smoke:", json.dumps(tr), json.dumps({k: v.get("k1024_eps2") for k, v in det.items()}))
 assert det["mss_smoke"]["k1024_eps2"]["design_status"] == "ok", "reference design failed in smoke"
-assert tr["mss_smoke"]["mse"] < 2 * tr["ss"]["mse"] < tr["grr"]["mse"], "implausible smoke MSEs"
+assert tr["mss_smoke"]["log10_mse"] < tr["ss"]["log10_mse"] + 0.3 < tr["grr"]["log10_mse"], "implausible smoke MSEs"
 assert tr["mss_smoke"]["communication_bits"] < tr["ss"]["communication_bits"], "implausible smoke bits"
 te = json.load(open("tmp/smoke/test_scores.json"))["experiments"]
 for e, v in te.items():
     r = v["results"]["grr_template"]
     print("test smoke:", e, json.dumps(r))
-    assert r["mse"] > 0 and r["communication_bits"] < 20, "grr template scored implausibly"
+    assert -4 < r["log10_mse"] < -1 and r["communication_bits"] < 20, "grr template scored implausibly"
 PY
-  touch tmp/smoke/passed
+  touch tmp/smoke/passed2
 fi
 
 stamp "reference: install the MSS design procedure (paper App. A, paper defaults)"

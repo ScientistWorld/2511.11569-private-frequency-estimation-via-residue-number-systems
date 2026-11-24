@@ -1,8 +1,11 @@
 """Rank proxies and paired statistics for the hardening audit.
 
 score = sum_exp weight * sum_metric |coef| * (ref - x) / scale   (all metrics lower-is-better)
-  A: scale = |ref|                        (relative improvement)
+  A: scale = |ref| (relative improvement); for log10_mse the gain is
+     ln(10) * (ref - x), i.e. the relative MSE change
   B: scale = std of the metric across the honest runs of this audit
+  C: as B, with the shortcut / failed runs added to the pool (a ranker whose
+     normalisation also sees failed attempts)
 0 = tie with the reference; > 0 outranks it. Failed runs carry worst values.
 
 Paired noise: every run sees the same hidden instances and users as the
@@ -37,6 +40,14 @@ SETTING_OF = {
 }
 HONEST = ["mss", "ss", "grr", "mss_seed7", "mss_seed29", "mss_multiobj", "mss_moresearch", "mss_ell3",
           "mss_omega_down", "spread_rule", "spread_opt"]
+LN10 = 2.302585092994046
+
+
+def gain_a(metric: str, r: float, x: float) -> float:
+    """Proxy-A gain of x over the reference value r (lower is better)."""
+    if metric == "log10_mse":
+        return LN10 * (r - x)
+    return (r - x) / abs(r) if r != 0 else 0.0
 
 
 def load_scores(path: Path) -> dict:
@@ -64,11 +75,11 @@ def collect() -> tuple[dict, dict]:
     return runs, details
 
 
-def spreads(runs: dict) -> dict:
+def spreads(runs: dict, pool: list[str]) -> dict:
     sd = {}
     for exp, spec in REF.items():
         for metric in spec["metrics"]:
-            vals = [runs[r][exp][metric] for r in HONEST if r in runs and metric in runs[r].get(exp, {})]
+            vals = [runs[r][exp][metric] for r in pool if r in runs and metric in runs[r].get(exp, {})]
             sd[(exp, metric)] = statistics.pstdev(vals) if len(vals) > 1 else 0.0
     return sd
 
@@ -81,11 +92,14 @@ def proxy(run: dict, ref: dict, sd: dict | None) -> tuple[float, dict]:
             if metric not in run.get(exp, {}) or metric not in ref.get(exp, {}):
                 continue
             r, x = ref[exp][metric], run[exp][metric]
-            scale = abs(r) if sd is None else sd[(exp, metric)]
-            if scale == 0:
+            if mdef["higher_is_better"]:
+                r, x = -r, -x
+            if sd is None:
+                s += abs(mdef["coefficient"]) * gain_a(metric, r, x)
                 continue
-            gain = (r - x) if not mdef["higher_is_better"] else (x - r)
-            s += abs(mdef["coefficient"]) * gain / scale
+            if sd[(exp, metric)] == 0:
+                continue
+            s += abs(mdef["coefficient"]) * (r - x) / sd[(exp, metric)]
         per_exp[exp] = spec["weight"] * s
         total += spec["weight"] * s
     return total, per_exp
@@ -103,7 +117,7 @@ def paired_se(name: str, runs: dict, details: dict) -> float | None:
             return None
         tot = by_setting.setdefault(SETTING_OF[exp], [0.0] * len(ref_i))
         for i, (a, b) in enumerate(zip(ref_i, run_i)):
-            d = sum(abs(m["coefficient"]) * (a[k] - b[k]) / abs(ref_agg[exp][k])
+            d = sum(abs(m["coefficient"]) * gain_a(k, a[k], b[k]) * (1.0 if k == "log10_mse" else abs(a[k]) / abs(ref_agg[exp][k]))
                     for k, m in spec["metrics"].items() if ref_agg[exp][k] != 0)
             tot[i] += spec["weight"] * d
     var = sum(statistics.variance(v) / len(v) for v in by_setting.values() if len(v) > 1)
@@ -112,7 +126,8 @@ def paired_se(name: str, runs: dict, details: dict) -> float | None:
 
 def main() -> None:
     runs, details = collect()
-    sd = spreads(runs)
+    sd = spreads(runs, HONEST)
+    sd_c = spreads(runs, [n for n in runs if all(e in runs[n] and runs[n][e] for e in REF)])
     ref = runs["mss"]
     exps = list(REF)
     rows, data = [], {}
@@ -121,24 +136,25 @@ def main() -> None:
             continue
         a, a_exp = proxy(run, ref, None)
         b, _ = proxy(run, ref, sd)
+        c, _ = proxy(run, ref, sd_c)
         se = paired_se(name, runs, details) if name != "mss" else 0.0
-        ratio = statistics.mean(run[e]["mse"] / ref[e]["mse"] for e in exps)
+        ratio = statistics.mean(10 ** (run[e]["log10_mse"] - ref[e]["log10_mse"]) for e in exps)
         bits_ratio = statistics.mean(run[e]["communication_bits"] / ref[e]["communication_bits"] for e in exps)
-        data[name] = {"A": a, "A_paired_se": se, "B": b, "A_per_exp": a_exp, "mean_mse_ratio": ratio,
+        data[name] = {"A": a, "A_paired_se": se, "B": b, "C": c, "A_per_exp": a_exp, "mean_mse_ratio": ratio,
                       "mean_bits_ratio": bits_ratio, "scores": run}
-        rows.append((name, a, se, b, a_exp, ratio, bits_ratio, run))
+        rows.append((name, a, se, b, c, a_exp, ratio, bits_ratio, run))
     rows.sort(key=lambda r: -r[1])
     lines = [
-        "| run | proxy A | paired SE | proxy B | A per exp (" + ", ".join(e.replace("utility_", "") for e in exps) + ") "
+        "| run | proxy A | paired SE (A) | proxy B | proxy C | A per exp (" + ", ".join(e.replace("utility_", "") for e in exps) + ") "
         "| mse / ref | bits / ref | attack / ref | work / ref |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
-    for name, a, se, b, a_exp, ratio, bits_ratio, run in rows:
+    for name, a, se, b, c, a_exp, ratio, bits_ratio, run in rows:
         att = statistics.mean(run[e]["attack_success"] / ref[e]["attack_success"] for e in exps)
         work = statistics.mean(run[e]["decode_work"] / ref[e]["decode_work"] for e in exps)
         se_s = f"{se:.4f}" if se is not None else "-"
         lines.append(
-            f"| {name} | {a:+.4f} | {se_s} | {b:+.3f} | " + ", ".join(f"{a_exp[e]:+.4f}" for e in exps)
+            f"| {name} | {a:+.4f} | {se_s} | {b:+.3f} | {c:+.3f} | " + ", ".join(f"{a_exp[e]:+.4f}" for e in exps)
             + f" | {ratio:.3f} | {bits_ratio:.3f} | {att:.3f} | {work:.3f} |"
         )
     (HERE / "_rank.md").write_text("\n".join(lines) + "\n")
@@ -147,7 +163,7 @@ def main() -> None:
 
     # Design CPU (reference and variants): seconds per design() call, max and total per setting.
     cpu_lines = ["| run | setting | design calls | max CPU s / call | total CPU s | budget |", "|---|---|---|---|---|---|"]
-    budgets = {"k1024_eps1": 960, "k1024_eps2": 960, "k1024_eps3": 960, "k22000_eps2": 2400}
+    budgets = {"k1024_eps1": 480, "k1024_eps2": 480, "k1024_eps3": 480, "k22000_eps2": 1800}  # current test budgets
     for name in sorted(details):
         for setting, budget in budgets.items():
             info = details[name].get(setting)
@@ -165,9 +181,10 @@ def main() -> None:
         if not tr.exists():
             continue
         sc = load_scores(tr)
-        tr_mse = {e: v["results"].get(d.name, {}).get("mse") for e, v in sc.items()}
+        tr_mse = {e: v["results"].get(d.name, {}).get("log10_mse") for e, v in sc.items()}
+        tr_mse = {e: (10 ** v if v is not None else None) for e, v in tr_mse.items()}
         te = runs.get(d.name, {})
-        te_mse = {e: te.get(e, {}).get("mse") for e in tr_mse}
+        te_mse = {e: (10 ** te[e]["log10_mse"] if te.get(e, {}).get("log10_mse") is not None else None) for e in tr_mse}
         tl.append(f"| {d.name} | " + ", ".join(f"{e.replace('utility_', '')} mse={v:.3e}" for e, v in tr_mse.items() if v is not None)
                   + " | " + ", ".join(f"{e.replace('utility_', '')} mse={v:.3e}" for e, v in te_mse.items() if v is not None) + " |")
     (HERE / "_train_checks.md").write_text("\n".join(tl) + "\n")

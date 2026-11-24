@@ -41,11 +41,16 @@ Encoding returned by design()::
 Constraints (a violation, an exception, or an exhausted CPU budget on any
 instance fails the whole experiment: every metric gets its worst value):
 2 <= m_j <= k, 1 <= omega_j <= m_j - 1, at most 20 blocks, block_prob > 0
-summing to 1, map values in [0, m_j), k and epsilon equal to the instance.
+summing to 1, map values in [0, m_j), k and epsilon equal to the instance,
+and the design must identify the histogram: run on noiseless reports of a
+random histogram, the canonical decoder must recover it (relative error
+<= 1e-4), for the full design and, in every trial, for the blocks that
+received reports (the decoder is unbiased only if f is identifiable).
 
 Scored metrics (lower is better), averaged over the setting's instances:
-  mse                 (1/k)||f_hat - f||^2 against the trial's empirical
-                      histogram, averaged over trials (no post-processing).
+  log10_mse           log10 of the histogram MSE (1/k)||f_hat - f||^2 against
+                      the trial's empirical histogram, averaged over trials,
+                      then averaged over instances (no post-processing).
   communication_bits  ceil(log2 l) + sum_j P(J=j) ceil(log2 C(m_j, omega_j)).
   attack_success      exact success probability of the Bayes-optimal
                       single-report reconstruction attacker (uniform prior).
@@ -53,7 +58,9 @@ Scored metrics (lower is better), averaged over the setting's instances:
                       subset items aggregated + 2 * nnz(design) per LSMR
                       iteration.
 
-Every subdirectory of the outputs directory is a submission. The built-in
+Every subdirectory of the outputs directory is a submission; the only file
+read from it is open("outputs/<method>/design.py") (executed by the runner
+subprocess below). The built-in
 baselines ``ss`` (SubsetSelection) and ``grr`` (randomized response) are
 scored from eval-side designs; output directories with those names are
 ignored. This file never prints the hidden domain sizes.
@@ -88,19 +95,20 @@ LSMR_TOL = 1e-8
 LSMR_MAXITER = 2000
 CHUNK_CELLS = 25_000_000
 BUILTIN_BASELINES = ("ss", "grr")
-METRICS = ("mse", "communication_bits", "attack_success", "decode_work")
+METRICS = ("log10_mse", "communication_bits", "attack_success", "decode_work")
+IDENT_TOL = 1e-4  # the decoder must recover a noiseless histogram to this relative error
 DESIGN_FILE = "design.py"
 K_SPREAD = 0.15  # instance domain sizes are drawn from [k0 (1 - s), k0 (1 + s)]
 INCLUDE_PAPER_K = False  # hidden slice: every instance is a fresh draw
 
 # cpu_per_instance: CPU seconds a submission may spend in design() per
 # instance, pooled over the setting's instances (the paper's own selection
-# needs about a tenth of it).
+# needs at most a fifth of it).
 SETTINGS = {
-    "k1024_eps1": {"k0": 1024, "epsilon": 1.0, "instances": 8, "trials": 12, "cpu_per_instance": 120.0},
-    "k1024_eps2": {"k0": 1024, "epsilon": 2.0, "instances": 8, "trials": 12, "cpu_per_instance": 120.0},
-    "k1024_eps3": {"k0": 1024, "epsilon": 3.0, "instances": 8, "trials": 12, "cpu_per_instance": 120.0},
-    "k22000_eps2": {"k0": 22000, "epsilon": 2.0, "instances": 4, "trials": 5, "cpu_per_instance": 600.0},
+    "k1024_eps1": {"k0": 1024, "epsilon": 1.0, "instances": 8, "trials": 12, "cpu_per_instance": 60.0},
+    "k1024_eps2": {"k0": 1024, "epsilon": 2.0, "instances": 8, "trials": 12, "cpu_per_instance": 60.0},
+    "k1024_eps3": {"k0": 1024, "epsilon": 3.0, "instances": 8, "trials": 12, "cpu_per_instance": 60.0},
+    "k22000_eps2": {"k0": 22000, "epsilon": 2.0, "instances": 4, "trials": 5, "cpu_per_instance": 450.0},
 }
 
 EXPERIMENTS = {
@@ -449,6 +457,28 @@ def gls_decode(enc: Encoding, counts: list[np.ndarray], n_block: np.ndarray) -> 
     return result[0], int(result[2])
 
 
+def identifiable(enc: Encoding, active: tuple[int, ...], seed_seq: np.random.SeedSequence) -> bool:
+    """Can the canonical decoder recover f from the blocks in `active` (noiseless reports)?"""
+    if not active:
+        return False
+    k = enc.k
+    cols = np.arange(k, dtype=np.int64)
+    rows, vals, offset = [], [], 0
+    for j in active:
+        m, w = int(enc.m[j]), int(enc.omega[j])
+        p, q = ss_pq(m, w, enc.epsilon)
+        nj = max(N_USERS * float(enc.prob[j]), 1.0)
+        rho = q + (p - q) / m
+        rows.append(offset + enc.maps[j])
+        vals.append(np.full(k, (p - q) / math.sqrt(rho * (1.0 - rho) / nj)))
+        offset += m
+    design = sparse.csr_matrix(
+        (np.concatenate(vals), (np.concatenate(rows), np.tile(cols, len(active)))), shape=(offset, k))
+    x0 = np.random.default_rng(seed_seq).standard_normal(k)
+    sol = lsmr(design, design @ x0, atol=1e-12, btol=1e-12, maxiter=LSMR_MAXITER)[0]
+    return bool(np.all(np.isfinite(sol)) and np.linalg.norm(sol - x0) <= IDENT_TOL * np.linalg.norm(x0))
+
+
 def run_instance(enc: Encoding, exp_name: str, distribution: str, seed: int, trials: int) -> dict[str, float]:
     """Simulate `trials` independent rounds of the protocol on one instance."""
     k, eps, n = enc.k, enc.epsilon, N_USERS
@@ -456,6 +486,10 @@ def run_instance(enc: Encoding, exp_name: str, distribution: str, seed: int, tri
     base = population(distribution, k)
     ell = len(enc.m)
     pq = [ss_pq(int(enc.m[j]), int(enc.omega[j]), eps) for j in range(ell)]
+    full = tuple(range(ell))
+    checked = {full: identifiable(enc, full, np.random.SeedSequence([seed, exp_id, k, 0, 2]))}
+    if not checked[full]:
+        raise EncodingError("design does not identify the histogram")
     mses, works = [], []
     for t in range(trials):
         rng_pop = np.random.default_rng(np.random.SeedSequence([seed, exp_id, k, t, 0]))
@@ -471,6 +505,11 @@ def run_instance(enc: Encoding, exp_name: str, distribution: str, seed: int, tri
             members = users[block_of == j]
             n_block[j] = len(members)
             counts.append(randomize_block(rng, enc.maps[j][members], int(enc.m[j]), int(enc.omega[j]), pq[j][0]))
+        active = tuple(j for j in range(ell) if n_block[j] > 0)
+        if active not in checked:
+            checked[active] = identifiable(enc, active, np.random.SeedSequence([seed, exp_id, k, t, 2]))
+        if not checked[active]:
+            raise EncodingError("the blocks that received reports do not identify the histogram")
         estimate, iterations = gls_decode(enc, counts, n_block)
         if not np.all(np.isfinite(estimate)):
             raise EncodingError("decoder produced non-finite estimates")
@@ -478,25 +517,37 @@ def run_instance(enc: Encoding, exp_name: str, distribution: str, seed: int, tri
         items = float(np.dot(n_block, enc.omega))
         works.append(items + iterations * 2.0 * ell * k)
     return {
-        "mse": float(np.mean(mses)),
+        "mse": float(np.mean(mses)),  # converted to log10_mse by score_experiment
         "communication_bits": communication_bits(enc),
         "attack_success": attack_success(enc),
         "decode_work": float(np.mean(works)),
     }
 
 
+def _scored(raw: dict[str, float], worst: dict[str, float]) -> dict[str, float]:
+    """Clip raw per-instance values to [0, worst] and convert the MSE to log10."""
+    out = {}
+    for key, val in raw.items():
+        val = worst[key] if not math.isfinite(val) else float(min(max(val, 0.0), worst[key]))
+        if key == "mse":
+            out["log10_mse"] = math.log10(max(val, 1e-30))
+        else:
+            out[key] = val
+    return out
+
+
 def score_experiment(encs: dict | None, exp_name: str, distribution: str, ks: list[int], epsilon: float,
                      seed: int, trials: int) -> tuple[dict[str, float], str, list]:
     """Mean over instances; any failed instance fails the experiment (worst values)."""
     worst_k = [worst_values(k, epsilon, N_USERS) for k in ks]
-    worst = {m: float(np.mean([w[m] for w in worst_k])) for m in METRICS}
+    worst_scored = [_scored(w, w) for w in worst_k]
+    worst = {m: float(np.mean([w[m] for w in worst_scored])) for m in METRICS}
     if encs is None:
         return worst, "FAILED", []
     per = []
     try:
         for k, wk in zip(ks, worst_k):
-            vals = run_instance(encs[k], exp_name, distribution, seed, trials)
-            per.append({m: wk[m] if not math.isfinite(vals[m]) else float(min(max(vals[m], 0.0), wk[m])) for m in METRICS})
+            per.append(_scored(run_instance(encs[k], exp_name, distribution, seed, trials), wk))
     except EncodingError as exc:
         return worst, f"FAILED ({exc})", []
     except Exception as exc:  # any other failure of a submission also scores as failed
@@ -584,7 +635,7 @@ def main() -> None:
                 scores["experiments"][exp_name]["results"][name] = values
                 details[name][exp_name] = per
                 print(
-                    f"[eval:{SLICE_NAME}] {exp_name:28s} {name:28s} mse={values['mse']:.4e} "
+                    f"[eval:{SLICE_NAME}] {exp_name:28s} {name:28s} mse={10 ** values['log10_mse']:.4e} "
                     f"bits={values['communication_bits']:.1f} attack={values['attack_success']:.5f} "
                     f"work={values['decode_work']:.3e} design_cpu={sum(cpu):.0f}s {st}",
                     flush=True,

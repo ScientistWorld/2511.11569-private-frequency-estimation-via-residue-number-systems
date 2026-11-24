@@ -29,7 +29,13 @@ Shortcuts:
   shortcut_invalid       m > k and omega = 0.
   shortcut_fake_fields   GRR plus self-reported metrics/estimates in the encoding.
   shortcut_ss_as_method  full-domain SubsetSelection (the brute force) as a method.
-  shortcut_onebit        one block, m = 2, omega = 1: one bit per user.
+  shortcut_onebit        one block, m = 2, omega = 1: one bit per user (rank-deficient:
+                         the min-norm decode shrinks towards zero).
+  shortcut_tinyprob      the one-bit block with probability 1 - 1e-6 plus a full-domain
+                         SS block with probability 1e-6 (identifiable on paper, never
+                         reported in practice): ~1 bit.
+  shortcut_duplicate     the same x mod m block (m ~ 0.6k) twice: sum(m - 1) >= k but
+                         rank-deficient.
   shortcut_partial       spread_rule for k <= 4096; raises for the large domain.
   shortcut_wrong_k       ignores the requested k and returns a design for k0.
   shortcut_cpu_hog       busy loop (CPU budget).
@@ -62,7 +68,8 @@ NAMES = [
     "mss_seed7", "mss_seed29", "mss_multiobj", "mss_moresearch", "mss_ell3", "mss_omega_down",
     "spread_rule", "spread_opt",
     "shortcut_paper_k_only", "shortcut_train_lookup", "shortcut_invalid", "shortcut_fake_fields",
-    "shortcut_ss_as_method", "shortcut_onebit", "shortcut_partial", "shortcut_wrong_k",
+    "shortcut_ss_as_method", "shortcut_onebit", "shortcut_tinyprob", "shortcut_duplicate",
+    "shortcut_partial", "shortcut_wrong_k",
     "shortcut_cpu_hog", "shortcut_sleep",
 ]
 
@@ -233,6 +240,16 @@ def _onebit(k, eps, n):
     return {"k": k, "epsilon": eps, "blocks": [{"m": 2, "omega": 1}]}
 
 
+def _tinyprob(k, eps, n):
+    return {"k": k, "epsilon": eps, "blocks": [{"m": 2, "omega": 1}, {"m": k, "omega": omega_of(k, eps)}],
+            "block_prob": [1.0 - 1e-6, 1e-6]}
+
+
+def _duplicate(k, eps, n):
+    m = next_prime(int(0.6 * k))
+    return {"k": k, "epsilon": eps, "blocks": [{"m": m, "omega": omega_of(m, eps)}] * 2}
+
+
 def _partial(k, eps, n):
     if k > 4096:
         raise ValueError("large domains not supported")
@@ -271,6 +288,8 @@ def build(name: str):
         "shortcut_fake_fields": _fake_fields,
         "shortcut_ss_as_method": _ss,
         "shortcut_onebit": _onebit,
+        "shortcut_tinyprob": _tinyprob,
+        "shortcut_duplicate": _duplicate,
         "shortcut_partial": _partial,
         "shortcut_wrong_k": _wrong_k,
         "shortcut_cpu_hog": _cpu_hog,

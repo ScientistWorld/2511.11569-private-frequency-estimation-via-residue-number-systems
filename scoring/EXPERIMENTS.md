@@ -1,6 +1,6 @@
 # Experiment Overview
 
-The headings match the experiment keys in `scores_train.json` / `scores_test.json`. Each experiment scores the same four quantities for the designs a submission produces: histogram error (`mse`), bits per user (`communication_bits`), exact one-report attack success (`attack_success`) and server reconstruction work (`decode_work`). The evaluator simulates the users and decodes their reports itself. Populations use the paper's shapes with a support relabelling hidden from the method, drawn fresh for every trial. Each experiment averages over several domain sizes within 15% of the size in its name; the hidden test's sizes are never shown to the method, so a design procedure is measured on instances it has not seen.
+The headings match the experiment keys in `scores_train.json` / `scores_test.json`. Each experiment scores the same four quantities for the designs a submission produces: histogram error (`log10_mse`), bits per user (`communication_bits`), exact one-report attack success (`attack_success`) and server reconstruction work (`decode_work`). The evaluator simulates the users and decodes their reports itself. Populations use the paper's shapes with a support relabelling hidden from the method, drawn fresh for every trial. Each experiment averages over several domain sizes within 15% of the size in its name; the hidden test's sizes are never shown to the method, so a design procedure is measured on instances it has not seen.
 
 ## utility_zipf_k1024_eps1
 

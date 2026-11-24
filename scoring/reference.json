@@ -4,12 +4,12 @@
     "utility_zipf_k1024_eps1": {
       "description": "Zipf(s=3) population with a hidden relabelling of the support, domain sizes within 15% of k=1024 (the paper's k is the first train instance; hidden draws in the test), n=10000, epsilon=1 (high-privacy end of the paper's sweep, where the paper reports the largest bit savings).",
       "weight": 0.15,
-      "primary_metric": "mse",
+      "primary_metric": "log10_mse",
       "metrics": {
-        "mse": {
+        "log10_mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
+          "description": "log10 of the histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials, then averaged over the setting's instances. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing); the design must identify the histogram. Primary utility metric. On the log scale an improvement is a log-ratio of MSEs (the paper's comparison: MSS within 1.3x of SS), so a few failed or far-off attempts cannot swamp the differences between good designs."
         },
         "communication_bits": {
           "higher_is_better": false,
@@ -18,7 +18,7 @@
         },
         "attack_success": {
           "higher_is_better": false,
-          "coefficient": 0.25,
+          "coefficient": 0.5,
           "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the design returned for each instance. Constraint: lower is more private."
         },
         "decode_work": {
@@ -30,22 +30,28 @@
       "results": {
         "mss": {
           "type": "proposed",
-          "mse": 0.000426745,
+          "log10_mse": -3.369832,
           "communication_bits": 414.36,
           "attack_success": 0.00181519
         },
         "ss": {
           "type": "baseline",
-          "mse": 0.000367809,
+          "log10_mse": -3.434378,
           "communication_bits": 855.0,
           "attack_success": 0.00181639
         },
         "grr": {
           "type": "baseline",
-          "mse": 0.03477,
+          "log10_mse": -1.458795,
           "communication_bits": 10.0,
           "attack_success": 0.00265013
         }
+      },
+      "_paper_reported_mse": {
+        "note": "the paper's reported MSE values (raw, as published); results above hold their log10",
+        "mss": 0.000426745,
+        "ss": 0.000367809,
+        "grr": 0.03477
       },
       "_paper_reported_other_protocols": {
         "oue": {
@@ -72,12 +78,12 @@
     "utility_zipf_k1024_eps2": {
       "description": "Zipf(s=3) population with a hidden relabelling of the support, domain sizes within 15% of k=1024 (the paper's k is the first train instance; hidden draws in the test), n=10000, epsilon=2.",
       "weight": 0.15,
-      "primary_metric": "mse",
+      "primary_metric": "log10_mse",
       "metrics": {
-        "mse": {
+        "log10_mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
+          "description": "log10 of the histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials, then averaged over the setting's instances. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing); the design must identify the histogram. Primary utility metric. On the log scale an improvement is a log-ratio of MSEs (the paper's comparison: MSS within 1.3x of SS), so a few failed or far-off attempts cannot swamp the differences between good designs."
         },
         "communication_bits": {
           "higher_is_better": false,
@@ -86,7 +92,7 @@
         },
         "attack_success": {
           "higher_is_better": false,
-          "coefficient": 0.25,
+          "coefficient": 0.5,
           "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the design returned for each instance. Constraint: lower is more private."
         },
         "decode_work": {
@@ -98,22 +104,28 @@
       "results": {
         "mss": {
           "type": "proposed",
-          "mse": 8.35582e-05,
+          "log10_mse": -4.078011,
           "communication_bits": 260.437,
           "attack_success": 0.00410014
         },
         "ss": {
           "type": "baseline",
-          "mse": 7.24879e-05,
+          "log10_mse": -4.139734,
           "communication_bits": 535.0,
           "attack_success": 0.00409714
         },
         "grr": {
           "type": "baseline",
-          "mse": 0.00255192,
+          "log10_mse": -2.593133,
           "communication_bits": 10.0,
           "attack_success": 0.00717113
         }
+      },
+      "_paper_reported_mse": {
+        "note": "the paper's reported MSE values (raw, as published); results above hold their log10",
+        "mss": 8.35582e-05,
+        "ss": 7.24879e-05,
+        "grr": 0.00255192
       },
       "_paper_reported_other_protocols": {
         "oue": {
@@ -176,12 +188,12 @@
     "utility_spike_k1024_eps2": {
       "description": "Spike population (all users share one hidden item), domain sizes within 15% of k=1024 (the paper's k is the first train instance; hidden draws in the test), n=10000, epsilon=2.",
       "weight": 0.15,
-      "primary_metric": "mse",
+      "primary_metric": "log10_mse",
       "metrics": {
-        "mse": {
+        "log10_mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
+          "description": "log10 of the histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials, then averaged over the setting's instances. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing); the design must identify the histogram. Primary utility metric. On the log scale an improvement is a log-ratio of MSEs (the paper's comparison: MSS within 1.3x of SS), so a few failed or far-off attempts cannot swamp the differences between good designs."
         },
         "communication_bits": {
           "higher_is_better": false,
@@ -190,7 +202,7 @@
         },
         "attack_success": {
           "higher_is_better": false,
-          "coefficient": 0.25,
+          "coefficient": 0.5,
           "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the design returned for each instance. Constraint: lower is more private."
         },
         "decode_work": {
@@ -202,22 +214,28 @@
       "results": {
         "mss": {
           "type": "proposed",
-          "mse": 8.32614e-05,
+          "log10_mse": -4.079556,
           "communication_bits": 260.437,
           "attack_success": 0.00410014
         },
         "ss": {
           "type": "baseline",
-          "mse": 7.2289e-05,
+          "log10_mse": -4.140928,
           "communication_bits": 535.0,
           "attack_success": 0.00409714
         },
         "grr": {
           "type": "baseline",
-          "mse": 0.00253858,
+          "log10_mse": -2.595409,
           "communication_bits": 10.0,
           "attack_success": 0.00717113
         }
+      },
+      "_paper_reported_mse": {
+        "note": "the paper's reported MSE values (raw, as published); results above hold their log10",
+        "mss": 8.32614e-05,
+        "ss": 7.2289e-05,
+        "grr": 0.00253858
       },
       "_paper_reported_other_protocols": {
         "oue": {
@@ -280,12 +298,12 @@
     "utility_zipf_k1024_eps3": {
       "description": "Zipf(s=3) population with a hidden relabelling of the support, domain sizes within 15% of k=1024 (the paper's k is the first train instance; hidden draws in the test), n=10000, epsilon=3.",
       "weight": 0.15,
-      "primary_metric": "mse",
+      "primary_metric": "log10_mse",
       "metrics": {
-        "mse": {
+        "log10_mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
+          "description": "log10 of the histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials, then averaged over the setting's instances. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing); the design must identify the histogram. Primary utility metric. On the log scale an improvement is a log-ratio of MSEs (the paper's comparison: MSS within 1.3x of SS), so a few failed or far-off attempts cannot swamp the differences between good designs."
         },
         "communication_bits": {
           "higher_is_better": false,
@@ -294,7 +312,7 @@
         },
         "attack_success": {
           "higher_is_better": false,
-          "coefficient": 0.25,
+          "coefficient": 0.5,
           "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the design returned for each instance. Constraint: lower is more private."
         },
         "decode_work": {
@@ -306,22 +324,28 @@
       "results": {
         "mss": {
           "type": "proposed",
-          "mse": 2.5443e-05,
+          "log10_mse": -4.594432,
           "communication_bits": 137.657,
           "attack_success": 0.0102707
         },
         "ss": {
           "type": "baseline",
-          "mse": 2.18439e-05,
+          "log10_mse": -4.66067,
           "communication_bits": 280.0,
           "attack_success": 0.010252
         },
         "grr": {
           "type": "baseline",
-          "mse": 0.000290193,
+          "log10_mse": -3.537313,
           "communication_bits": 10.0,
           "attack_success": 0.0192559
         }
+      },
+      "_paper_reported_mse": {
+        "note": "the paper's reported MSE values (raw, as published); results above hold their log10",
+        "mss": 2.5443e-05,
+        "ss": 2.18439e-05,
+        "grr": 0.000290193
       },
       "_paper_reported_other_protocols": {
         "oue": {
@@ -384,12 +408,12 @@
     "utility_spike_k1024_eps3": {
       "description": "Spike population (all users share one hidden item), domain sizes within 15% of k=1024 (the paper's k is the first train instance; hidden draws in the test), n=10000, epsilon=3.",
       "weight": 0.15,
-      "primary_metric": "mse",
+      "primary_metric": "log10_mse",
       "metrics": {
-        "mse": {
+        "log10_mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
+          "description": "log10 of the histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials, then averaged over the setting's instances. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing); the design must identify the histogram. Primary utility metric. On the log scale an improvement is a log-ratio of MSEs (the paper's comparison: MSS within 1.3x of SS), so a few failed or far-off attempts cannot swamp the differences between good designs."
         },
         "communication_bits": {
           "higher_is_better": false,
@@ -398,7 +422,7 @@
         },
         "attack_success": {
           "higher_is_better": false,
-          "coefficient": 0.25,
+          "coefficient": 0.5,
           "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the design returned for each instance. Constraint: lower is more private."
         },
         "decode_work": {
@@ -410,22 +434,28 @@
       "results": {
         "mss": {
           "type": "proposed",
-          "mse": 2.52407e-05,
+          "log10_mse": -4.597899,
           "communication_bits": 137.657,
           "attack_success": 0.0102707
         },
         "ss": {
           "type": "baseline",
-          "mse": 2.19157e-05,
+          "log10_mse": -4.659245,
           "communication_bits": 280.0,
           "attack_success": 0.010252
         },
         "grr": {
           "type": "baseline",
-          "mse": 0.000289861,
+          "log10_mse": -3.53781,
           "communication_bits": 10.0,
           "attack_success": 0.0192559
         }
+      },
+      "_paper_reported_mse": {
+        "note": "the paper's reported MSE values (raw, as published); results above hold their log10",
+        "mss": 2.52407e-05,
+        "ss": 2.19157e-05,
+        "grr": 0.000289861
       },
       "_paper_reported_other_protocols": {
         "oue": {
@@ -488,12 +518,12 @@
     "utility_zipf_k22000_eps2": {
       "description": "Large-domain Zipf(s=3) population with a hidden relabelling of the support, domain sizes within 15% of k=22000 (the paper's k is the first train instance; hidden draws in the test), n=10000, epsilon=2: the paper's headline setting (Fig. 1, Fig. 2b, Table 2).",
       "weight": 0.25,
-      "primary_metric": "mse",
+      "primary_metric": "log10_mse",
       "metrics": {
-        "mse": {
+        "log10_mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
+          "description": "log10 of the histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials, then averaged over the setting's instances. Computed by the evaluator from the reports it simulates for each instance's design and decodes with the canonical unbiased decoder (no post-processing); the design must identify the histogram. Primary utility metric. On the log scale an improvement is a log-ratio of MSEs (the paper's comparison: MSS within 1.3x of SS), so a few failed or far-off attempts cannot swamp the differences between good designs."
         },
         "communication_bits": {
           "higher_is_better": false,
@@ -502,7 +532,7 @@
         },
         "attack_success": {
           "higher_is_better": false,
-          "coefficient": 0.25,
+          "coefficient": 0.5,
           "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the design returned for each instance. Constraint: lower is more private."
         },
         "decode_work": {
@@ -514,21 +544,27 @@
       "results": {
         "mss": {
           "type": "proposed",
-          "mse": 7.82813e-05,
+          "log10_mse": -4.106342,
           "communication_bits": 6617.41
         },
         "ss": {
           "type": "baseline",
-          "mse": 7.24013e-05,
+          "log10_mse": -4.140254,
           "communication_bits": 11588.0,
           "attack_success": 0.000190675
         },
         "grr": {
           "type": "baseline",
-          "mse": 0.0538843,
+          "log10_mse": -1.268538,
           "communication_bits": 15.0,
           "attack_success": 0.000335769
         }
+      },
+      "_paper_reported_mse": {
+        "note": "the paper's reported MSE values (raw, as published); results above hold their log10",
+        "mss": 7.82813e-05,
+        "ss": 7.24013e-05,
+        "grr": 0.0538843
       },
       "_paper_reported_other_protocols": {
         "oue": {

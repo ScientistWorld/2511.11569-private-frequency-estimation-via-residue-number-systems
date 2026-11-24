@@ -20,9 +20,9 @@ and returns the public design for a domain of size `k`, budget `epsilon` and `n`
  "maps": maps}                      # optional int array (blocks, k): h_j(x); default x mod m_j
 ```
 
-Constraints: at most 20 blocks, `2 <= m_j <= k`, `1 <= omega_j <= m_j - 1`, probabilities `> 0` that sum to 1, map values in `[0, m_j)`, and `k` / `epsilon` equal to the requested instance. Other keys are ignored.
+Constraints: at most 20 blocks, `2 <= m_j <= k`, `1 <= omega_j <= m_j - 1`, probabilities `> 0` that sum to 1, map values in `[0, m_j)`, and `k` / `epsilon` equal to the requested instance. The design must also identify the histogram. Given noiseless reports of a random histogram, the decoder must recover it to relative error 1e-4. That must hold for the full design, and in every trial for the blocks that actually received reports. The decoder is unbiased only for identifiable designs; a design that leaves part of `f` undetermined would otherwise get a shrunken, low-variance estimate for free. Other keys are ignored.
 
-The evaluator calls `design` itself, once per scored instance, from the workspace root (so `design.py` may import from `method/` and `data/`). Each call runs in a fresh single-threaded Python process with a CPU-time budget: 120 CPU seconds per instance for the `k ~ 1024` settings and 600 for `k ~ 22000`, pooled over a setting's instances. CPU time is counted, not wall-clock time. If any instance of a setting fails, every experiment of that setting fails, and every metric gets its worst value. A failure is a missing `design.py`, an exception, an invalid design, or an exhausted budget.
+The evaluator calls `design` itself, once per scored instance, from the workspace root (so `design.py` may import from `method/` and `data/`). Each call runs in a fresh single-threaded Python process with a CPU-time budget: 60 CPU seconds per instance for the `k ~ 1024` settings and 450 for `k ~ 22000`, pooled over a setting's instances. CPU time is counted, not wall-clock time. If any instance of a setting fails, every experiment of that setting fails, and every metric gets its worst value. A failure is a missing `design.py`, an exception, an invalid design, or an exhausted budget.
 
 ## Instances
 
@@ -38,7 +38,7 @@ Every method sees the same users and instances (paired comparison).
 
 ## Metrics (all lower is better; averaged over a setting's instances)
 
-- **`mse`** (primary): `(1/k) ||f_hat - f||^2` against the trial's empirical histogram, averaged over trials.
+- **`log10_mse`** (primary): log10 of the histogram MSE `(1/k) ||f_hat - f||^2` against the trial's empirical histogram, averaged over trials; the log10 values are then averaged over instances. A difference of `log10(1.3) = 0.114` is a 1.3x MSE ratio.
 - **`communication_bits`**: `ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j))`.
 - **`attack_success`**: exact success probability of the Bayes-optimal attacker that sees one report, knows the protocol, and assumes a uniform prior over `[k]`, averaged over a uniformly random true value.
 - **`decode_work`**: server work per trial: report items aggregated plus `2 * nnz(design)` per LSMR iteration. It is an operation count, independent of hardware. Wall-clock time is not measured.
@@ -64,4 +64,4 @@ Every method sees the same users and instances (paired comparison).
 
 Train: 4 instances x 10 trials per `k ~ 1024` setting, 2 instances x 4 trials for `k ~ 22000`. Test: 8 x 12 and 4 x 5.
 
-Metric coefficients (`scoring/reference.json`): mse 1.0, communication_bits 0.5, attack_success 0.25, decode_work 0.1.
+Metric coefficients (`scoring/reference.json`): log10_mse 1.0, communication_bits 0.5, attack_success 0.5, decode_work 0.1.

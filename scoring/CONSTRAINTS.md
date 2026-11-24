@@ -4,15 +4,15 @@ These rules fix the problem so that a better score means a better protocol. The 
 
 ## Protocol family (enforced)
 
-A submission is a design procedure, `outputs/<method>/design.py` defining `design(k, epsilon, n) -> dict`. For the requested instance it returns a public design: at most 20 blocks, each with an alphabet size `2 <= m_j <= k`, a subset size `1 <= omega_j <= m_j - 1`, a public map `[k] -> [m_j]` (default `x mod m_j`) and a block probability. The evaluator itself runs the users' SubsetSelection randomizer, which is epsilon-LDP by construction. Designs outside the family (unary encodings, projective-geometry codes, many small hash blocks beyond the 20-block server budget) are out of scope: this evaluator cannot compute their privacy, bits or attack exposure.
+A submission is a design procedure, `outputs/<method>/design.py` defining `design(k, epsilon, n) -> dict`. For the requested instance it returns a public design: at most 20 blocks, each with an alphabet size `2 <= m_j <= k`, a subset size `1 <= omega_j <= m_j - 1`, a public map `[k] -> [m_j]` (default `x mod m_j`) and a block probability. The design must identify the histogram (the canonical decoder recovers noiseless reports of a random histogram to 1e-4, with the full design and, in every trial, with the blocks that received reports). The evaluator itself runs the users' SubsetSelection randomizer, which is epsilon-LDP by construction. Designs outside the family (unary encodings, projective-geometry codes, many small hash blocks beyond the 20-block server budget) are out of scope: this evaluator cannot compute their privacy, bits or attack exposure.
 
 ## Instances and compute (enforced)
 
-The evaluator calls `design` once per scored instance, in a fresh single-threaded process, with a pooled CPU-time budget per setting (120 CPU seconds per instance around `k = 1024`, 600 around `k = 22000`). The hidden test uses domain sizes the method has never seen. A failed or over-budget call fails every experiment of that setting.
+The evaluator calls `design` once per scored instance, in a fresh single-threaded process, with a pooled CPU-time budget per setting (60 CPU seconds per instance around `k = 1024`, 450 around `k = 22000`). The hidden test uses domain sizes the method has never seen. A failed or over-budget call fails every experiment of that setting.
 
 ## Decoder and post-processing (enforced)
 
-The server reconstruction is fixed: debiased per-block counts, variance-weighted least squares, LSMR. The method does not supply an estimate. At this scale (`n = 10000`), most of a histogram lies below the noise floor of any epsilon-LDP report. Shrinkage or projection would then measure how sparse the test populations are, not how good the protocol is. The fixed unbiased decoder keeps `mse` equal to the protocol's estimation variance, which is the paper's quantity.
+The server reconstruction is fixed: debiased per-block counts, variance-weighted least squares, LSMR. The method does not supply an estimate. At this scale (`n = 10000`), most of a histogram lies below the noise floor of any epsilon-LDP report. Shrinkage or projection would then measure how sparse the test populations are, not how good the protocol is. The fixed unbiased decoder, together with the identifiability requirement, keeps the MSE equal to the protocol's estimation variance, which is the paper's quantity.
 
 ## Data and settings (enforced)
 

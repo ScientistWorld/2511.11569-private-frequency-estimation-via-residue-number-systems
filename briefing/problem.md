@@ -6,7 +6,7 @@ The protocol family is fixed so that privacy, message length and attack exposure
 
 - the server publishes, before any data is seen, a list of at most 20 **blocks**; block `j` has an alphabet size `m_j` (2 <= m_j <= k), a public map `h_j: [k] -> [m_j]`, a subset size `omega_j` (1 <= omega_j <= m_j - 1) and a sampling probability;
 - each user draws a block `J` independently of their value and reports `(J, Z)`, where `Z` is a size-`omega_J` subset of `[m_J]` produced by SubsetSelection with budget epsilon around `h_J(x)` (the true value is in `Z` with the boosted probability, otherwise `Z` avoids it; all subsets of each kind are equally likely);
-- the server aggregates the reports and reconstructs `f` with a fixed unbiased weighted least-squares decoder.
+- the server aggregates the reports and reconstructs `f` with a fixed unbiased weighted least-squares decoder, so the design must make `f` identifiable from the reports.
 
 Every member of this family is epsilon-LDP. It includes full-domain SubsetSelection and randomized response (one block, identity map), and any multi-block design with arbitrary public maps, subset sizes and block probabilities. A solution is a design procedure: given a domain size `k`, a budget epsilon and the number of users `n`, it returns the public design. It is scored on domain sizes it has not seen, around the paper's `k = 1024` and `k = 22000`, under a CPU budget per instance.
 
