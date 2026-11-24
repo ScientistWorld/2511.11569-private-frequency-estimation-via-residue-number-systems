@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Hardening round 2 check from the final code: reference MSS end to end (train, standard, hidden test with identifiability check and log10_mse), validate, then the full audit of variants and shortcuts (incl. rank-deficient designs) on the hidden test."
+notes: "Hardened: design procedures scored on hidden domain sizes under a CPU budget, identifiability required, log10_mse primary, attack coef 0.5; reference rerun end to end; better variants score above it by 5-7 paired SE, weaker ones and all shortcuts below. See HARDENING.md."

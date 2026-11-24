@@ -11,15 +11,13 @@ The paper studies locally differentially private frequency estimation over a fin
 
 ## This Gym
 
-A submission is a public design (encoding) per `(k, epsilon)` setting, within a family that contains SS, GRR and MSS. The evaluator simulates users from the paper's Zipf and Spike populations with a hidden relabelling, runs the randomizer and a fixed unbiased decoder, and scores error, bits, exact attack success and decoding work. See `evaluation.md`.
+A submission is a design procedure, `design(k, epsilon, n)`, that returns a public design within a family that contains SS, GRR and MSS. The evaluator calls it on domain sizes around the paper's (hidden ones in the test), simulates users from the paper's Zipf and Spike populations with a hidden relabelling, runs the randomizer and a fixed unbiased decoder, and scores error, bits, exact attack success and decoding work. See `evaluation.md`.
 
 ## Key Results (paper)
 
 - At `k = 1024`, epsilon = 2: MSE 8.4e-5 for MSS vs 7.2e-5 for SS (1.15x) and 2.6e-3 for GRR. Bits: MSS 260 vs SS 535.
 - At `k = 22000`, epsilon = 2: MSS MSE 1.08x SS, bits 6617 vs 11588.
 - Worst-case MSE is bounded by `cond(A_w)` times SS's; the modulus search keeps `cond(A_w) <= 10`.
-
----
 
 # Problem Definition
 
@@ -29,9 +27,9 @@ The protocol family is fixed so that privacy, message length and attack exposure
 
 - the server publishes, before any data is seen, a list of at most 20 **blocks**; block `j` has an alphabet size `m_j` (2 <= m_j <= k), a public map `h_j: [k] -> [m_j]`, a subset size `omega_j` (1 <= omega_j <= m_j - 1) and a sampling probability;
 - each user draws a block `J` independently of their value and reports `(J, Z)`, where `Z` is a size-`omega_J` subset of `[m_J]` produced by SubsetSelection with budget epsilon around `h_J(x)` (the true value is in `Z` with the boosted probability, otherwise `Z` avoids it; all subsets of each kind are equally likely);
-- the server aggregates the reports and reconstructs `f` with a fixed unbiased weighted least-squares decoder.
+- the server aggregates the reports and reconstructs `f` with a fixed unbiased weighted least-squares decoder, so the design must make `f` identifiable from the reports.
 
-Every member of this family is epsilon-LDP. It includes full-domain SubsetSelection and randomized response (one block, identity map), and any multi-block design with arbitrary public maps, subset sizes and block probabilities. What a solution chooses is the public design (the encoding) for each `(k, epsilon)` setting.
+Every member of this family is epsilon-LDP. It includes full-domain SubsetSelection and randomized response (one block, identity map), and any multi-block design with arbitrary public maps, subset sizes and block probabilities. A solution is a design procedure: given a domain size `k`, a budget epsilon and the number of users `n`, it returns the public design. It is scored on domain sizes it has not seen, around the paper's `k = 1024` and `k = 22000`, under a CPU budget per instance.
 
 Do not assume any particular choice of maps here. A future scientist should be able to propose any design in the family.
 
@@ -52,8 +50,6 @@ A successful design should:
 - keep the exact single-report attack success low;
 - keep the server's reconstruction work practical.
 
----
-
 # Paper's Method
 
 ## Key Contribution
@@ -66,7 +62,7 @@ MSS represents each value `x` by its residues modulo pairwise-coprime primes `m_
 
 The moduli are chosen offline (paper Appendix A). For each `l = 2..20`, the procedure draws random primes from a band around `k/l` and bumps them until coverage and rank hold. It keeps the first tuple whose weighted design has condition number at most 10, and finally picks the `l` with the smallest analytical MSE (Eq. 3).
 
-In this gym the randomizer and the decoder run inside the evaluator. `method/mss.py` implements the selection procedure with the paper's defaults (`l_max = 20`, `kappa_max = 10`, `beta = 20`, 1000 trials, seed 42) and writes the resulting public encodings (`outputs/mss/encoding_k*_eps*.json`).
+In this gym the randomizer and the decoder run inside the evaluator. `method/mss.py` implements the selection procedure with the paper's defaults (`l_max = 20`, `kappa_max = 10`, `beta = 20`, 1000 trials, seed 42) as `design(k, epsilon, n)`. `scripts/method.sh` installs it as `outputs/mss/design.py`, and the evaluators call it on every instance they score. It uses the paper's stated criterion, the true condition number of the weighted design. The authors' released code screens tuples with the ratio of the two largest singular values, which accepts almost any tuple.
 
 ## Main Claims
 
@@ -75,26 +71,35 @@ In this gym the randomizer and the decoder run inside the evaluator. `method/mss
 - **Constraint:** low single-report reconstruction attack success; the paper claims the lowest among the evaluated protocols.
 - **Secondary:** decoding much faster than PGR, with a well-conditioned design (`cond(A_w) <= 10`).
 
----
-
 # Evaluation
 
 The evaluation is method-agnostic within the protocol family of `problem.md`. The evaluator plays both the users and the server, so every scored number is computed from reports it generates itself.
 
 ## What a submission provides
 
-A submission is a directory `outputs/<method>/` with one JSON file per setting, `encoding_k<K>_eps<E>.json`. The settings are `k1024_eps1`, `k1024_eps2`, `k1024_eps3` and `k22000_eps2`. Each file contains:
+A submission is a directory `outputs/<method>/` holding `design.py`, a Python file that defines
 
-```json
-{"k": 1024, "epsilon": 2.0,
- "blocks": [{"m": 541, "omega": 64}, {"m": 631, "omega": 75}],
- "block_prob": [0.5, 0.5],
- "maps_file": "maps_k1024_eps2.npy"}
+```python
+def design(k: int, epsilon: float, n: int) -> dict:
+    ...
 ```
 
-`block_prob` is optional (default uniform). `maps_file` is optional: an integer `.npy` array of shape `(blocks, k)` inside the submission directory, giving `h_j(x)`. Without it, `h_j(x) = x mod m_j`. Constraints: at most 20 blocks, `2 <= m_j <= k`, `1 <= omega_j <= m_j - 1`, probabilities `> 0` that sum to 1, map values in `[0, m_j)`, and `k` / `epsilon` equal to the setting. Other keys are ignored. A missing file or a violated constraint fails that experiment: every metric gets its worst value.
+and returns the public design for a domain of size `k`, budget `epsilon` and `n` users:
 
-Every subdirectory of `outputs/` is scored. The names `ss` and `grr` are reserved for the built-in baselines.
+```python
+{"k": k, "epsilon": epsilon,
+ "blocks": [{"m": 541, "omega": 64}, {"m": 631, "omega": 75}],
+ "block_prob": [0.5, 0.5],          # optional, default uniform
+ "maps": maps}                      # optional int array (blocks, k): h_j(x); default x mod m_j
+```
+
+Constraints: at most 20 blocks, `2 <= m_j <= k`, `1 <= omega_j <= m_j - 1`, probabilities `> 0` that sum to 1, map values in `[0, m_j)`, and `k` / `epsilon` equal to the requested instance. The design must also identify the histogram. Given noiseless reports of a random histogram, the decoder must recover it to relative error 1e-4. That must hold for the full design, and in every trial for the blocks that actually received reports. The decoder is unbiased only for identifiable designs; a design that leaves part of `f` undetermined would otherwise get a shrunken, low-variance estimate for free. Other keys are ignored.
+
+The evaluator calls `design` itself, once per scored instance, from the workspace root (so `design.py` may import from `method/` and `data/`). Each call runs in a fresh single-threaded Python process with a CPU-time budget: 60 CPU seconds per instance for the `k ~ 1024` settings and 450 for `k ~ 22000`, pooled over a setting's instances. CPU time is counted, not wall-clock time. If any instance of a setting fails, every experiment of that setting fails, and every metric gets its worst value. A failure is a missing `design.py`, an exception, an invalid design, or an exhausted budget.
+
+## Instances
+
+Each `(k, epsilon)` setting is scored on several domain sizes drawn from `[0.85 k0, 1.15 k0]` around the paper's `k0` (1024 or 22000). On the train slice the first instance is `k0` itself and the rest are public draws. The hidden test uses its own draws, which a method never sees, so a design procedure must work for any `k`, not only for the listed ones.
 
 ## What the evaluator does per trial
 
@@ -102,24 +107,26 @@ Every subdirectory of `outputs/` is scored. The names `ss` and `grr` are reserve
 2. For each user: samples the block, applies the block map and runs SubsetSelection with the setting's epsilon.
 3. Aggregates the reports per block, debiases them, and reconstructs `f_hat` by variance-weighted least squares (LSMR, tolerance 1e-8, at most 2000 iterations). No post-processing.
 
-## Metrics (all lower is better)
+Every method sees the same users and instances (paired comparison).
 
-- **`mse`** (primary): `(1/k) ||f_hat - f||^2` against the trial's empirical histogram, averaged over trials.
+## Metrics (all lower is better; averaged over a setting's instances)
+
+- **`log10_mse`** (primary): log10 of the histogram MSE `(1/k) ||f_hat - f||^2` against the trial's empirical histogram, averaged over trials; the log10 values are then averaged over instances. A difference of `log10(1.3) = 0.114` is a 1.3x MSE ratio.
 - **`communication_bits`**: `ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j))`.
 - **`attack_success`**: exact success probability of the Bayes-optimal attacker that sees one report, knows the protocol, and assumes a uniform prior over `[k]`, averaged over a uniformly random true value.
 - **`decode_work`**: server work per trial: report items aggregated plus `2 * nnz(design)` per LSMR iteration. It is an operation count, independent of hardware. Wall-clock time is not measured.
 
 ## Baselines
 
-`ss` (SubsetSelection over the whole domain, `omega = round(k / (e^eps + 1))`) and `grr` (randomized response, `omega = 1`) are scored in every run from encodings fixed inside `eval/`.
+`ss` (SubsetSelection over the whole domain, `omega = round(k / (e^eps + 1))`) and `grr` (randomized response, `omega = 1`) are scored in every run from designs fixed inside `eval/`. `scripts/baseline.sh` writes them as `design.py` templates.
 
 ## Slices
 
-`scripts/evaluate_train.sh` (and `scripts/evaluate.sh`) score on public populations; `scripts/evaluate_test.sh` scores on hidden ones, with more trials. The hidden test runs only the evaluator; it never runs method code. An honest design scores alike on both. A design tuned to the particular public populations does not transfer.
+`scripts/evaluate_train.sh` (and `scripts/evaluate.sh`) score on the public instances and populations. `scripts/evaluate_test.sh` scores on hidden instances, populations and users, with more instances and trials; it only runs the evaluator, which calls each submission's `design`. An honest design procedure scores alike on both. A procedure that only handles the public instances fails the hidden ones.
 
 ## Experiments and weights
 
-| experiment | population | k | epsilon | weight |
+| experiment | population | k (instances around) | epsilon | weight |
 |---|---|---|---|---|
 | `utility_zipf_k1024_eps1` | Zipf s=3 | 1024 | 1 | 0.15 |
 | `utility_zipf_k1024_eps2` | Zipf s=3 | 1024 | 2 | 0.15 |
@@ -128,9 +135,9 @@ Every subdirectory of `outputs/` is scored. The names `ss` and `grr` are reserve
 | `utility_spike_k1024_eps3` | Spike | 1024 | 3 | 0.15 |
 | `utility_zipf_k22000_eps2` | Zipf s=3 | 22000 | 2 | 0.25 |
 
-Metric coefficients (`scoring/reference.json`): mse 1.0, communication_bits 0.5, attack_success 0.25, decode_work 0.1.
+Train: 4 instances x 10 trials per `k ~ 1024` setting, 2 instances x 4 trials for `k ~ 22000`. Test: 8 x 12 and 4 x 5.
 
----
+Metric coefficients (`scoring/reference.json`): log10_mse 1.0, communication_bits 0.5, attack_success 0.5, decode_work 0.1.
 
 # Reproduction Log
 

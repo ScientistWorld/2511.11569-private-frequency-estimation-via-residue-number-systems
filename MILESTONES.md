@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-11-24 12:00] - secondary_claims
+- Hardening (final iteration): submissions are design procedures `design(k, epsilon, n)` scored on hidden domain sizes (±15% around k = 1024 / 22000) under a pooled CPU budget; the reference is the paper's App. A selection run per instance.
+- The evaluator requires identifiable designs and scores `log10_mse`; the attack_success coefficient is 0.5. Reference rerun end to end from the final code (job `ffd5fc58-521`): MSS within 1.09–1.13x of SS's MSE at 0.55–0.57x of SS's bits on the hidden test; validate.py passes.
+- Better variants (multi-objective selection, structured spread designs) score above the reference by 5–7 paired SE; the weaker l = 3 variant, SS and GRR score below; every shortcut scores worst values. Details in HARDENING.md.
+
 ### [2026-06-01 10:51] - method_runs
 - Audited the existing reproduction after completed jobs and confirmed the code implements a real MSS-style pipeline rather than a surrogate.
 - Fixed the modulus-selection implementation to use the weighted design matrix condition number used by the paper's decoder.
