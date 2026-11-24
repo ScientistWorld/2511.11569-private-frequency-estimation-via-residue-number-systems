@@ -1,23 +1,30 @@
 # Problem Definition
 
-This benchmark is about locally differentially private frequency estimation. There are `n` users, each holding one private categorical value in a finite domain `[k]`. Each user must send an epsilon-LDP randomized report to an untrusted server, and the server must estimate the full population histogram.
+This benchmark is about locally differentially private (LDP) frequency estimation. There are `n` users, each holding one private categorical value in a finite domain `[k] = {0, ..., k-1}`. Each user sends a single epsilon-LDP randomized report to an untrusted server, and the server must estimate the full histogram `f`, where `f_v` is the fraction of users holding `v`.
 
-Do not assume any particular encoding, algebraic construction, or decoder here. A future scientist should be able to solve the same problem with a different valid LDP frequency-oracle design.
+The protocol family is fixed so that privacy, message length and attack exposure can be computed exactly for any submission:
+
+- the server publishes, before any data is seen, a list of at most 20 **blocks**; block `j` has an alphabet size `m_j` (2 <= m_j <= k), a public map `h_j: [k] -> [m_j]`, a subset size `omega_j` (1 <= omega_j <= m_j - 1) and a sampling probability;
+- each user draws a block `J` independently of their value and reports `(J, Z)`, where `Z` is a size-`omega_J` subset of `[m_J]` produced by SubsetSelection with budget epsilon around `h_J(x)` (the true value is in `Z` with the boosted probability, otherwise `Z` avoids it; all subsets of each kind are equally likely);
+- the server aggregates the reports and reconstructs `f` with a fixed unbiased weighted least-squares decoder.
+
+Every member of this family is epsilon-LDP. It includes full-domain SubsetSelection and randomized response (one block, identity map), and any multi-block design with arbitrary public maps, subset sizes and block probabilities. What a solution chooses is the public design (the encoding) for each `(k, epsilon)` setting.
+
+Do not assume any particular choice of maps here. A future scientist should be able to propose any design in the family.
 
 ## Research Question
 
-Can a single-message local-DP frequency oracle estimate large-domain histograms accurately while keeping client communication small, server decoding practical, and single-report reconstruction risk low?
+Which public designs give accurate histogram estimates while keeping each user's message short, the server's reconstruction work small, and a one-report reconstruction attack unlikely to succeed?
 
 ## Why It Matters
 
-Federated telemetry and analytics often need population statistics without collecting raw user values. A useful solution must be accurate, bandwidth-efficient on clients, scalable on the server, and resistant to inference from any one user's randomized report.
+Federated telemetry and analytics need population statistics without collecting raw values. A useful protocol must be accurate, cheap to send from clients, cheap to decode on the server, and resistant to inference from any single report. These goals pull against each other.
 
 ## Success Criteria
 
-A successful system should:
+A successful design should:
 
-- satisfy the requested epsilon-LDP guarantee for every user report;
-- achieve low histogram mean squared error across privacy levels, domain sizes, and non-uniform input distributions;
-- use fewer client communication bits than high-utility subset-based baselines where possible;
-- avoid excessive server decoding time for large domains;
-- keep Bayesian single-message data reconstruction attack success low.
+- reach low histogram mean squared error at the paper's privacy levels, domain sizes and population shapes;
+- use fewer bits per user than full-domain SubsetSelection;
+- keep the exact single-report attack success low;
+- keep the server's reconstruction work practical.

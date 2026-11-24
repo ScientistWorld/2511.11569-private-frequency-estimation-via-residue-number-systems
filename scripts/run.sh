@@ -1,43 +1,29 @@
 #!/bin/bash
-# Regenerate the reduced-scope benchmark artifacts and validate scoring.
+# Hardening job: smoke check, reference end to end, then the hardening audit.
+# (After this job, run.sh returns to the reference pipeline only.)
 
 set -euo pipefail
-
 cd /home/user
+stamp() { echo "[run] $(date +%T) $*"; }
 
-rm -rf outputs
-mkdir -p outputs
+stamp "smoke: compile and a tiny end-to-end pass"
+python -m py_compile method/mss.py eval/train/evaluate.py eval/test/evaluate.py baseline/baselines.py \
+  redteam/hardening/variants.py redteam/hardening/shortcuts.py redteam/hardening/rank.py
+rm -rf tmp/smoke && mkdir -p tmp/smoke/out
+python -m method.mss --settings k1024_eps2 --trials 50 --out-dir tmp/smoke/out/mss_smoke
+python -m eval.train.evaluate --outputs-dir tmp/smoke/out --output tmp/smoke/scores.json \
+  --trials-scale 0.05 --experiments utility_zipf_k1024_eps2 utility_spike_k1024_eps2
+
+stamp "reference: MSS moduli selection (paper defaults)"
 rm -f scoring/scores.json scoring/scores_train.json scoring/scores_test.json
+bash scripts/method.sh
+stamp "reference: train / standard scoring"
+bash scripts/evaluate_train.sh
+bash scripts/evaluate.sh
+stamp "reference: hidden test"
+bash scripts/evaluate_test.sh
+python validate.py --compare || stamp "validate.py reported problems"
 
-export N=10000
-export TRIALS=5
-export ELL_MAX=12
-export MODULI_TRIALS=30
-export MAX_LSMR_ITER=200
-
-for epsilon in 2.0 3.0; do
-  for dist in zipf spike; do
-    export K=1024
-    bash scripts/baseline.sh grr "$dist" "$epsilon"
-    bash scripts/baseline.sh ss "$dist" "$epsilon"
-    bash scripts/baseline.sh oue "$dist" "$epsilon"
-    bash scripts/method.sh "$dist" "$epsilon"
-  done
-done
-
-export K=22000
-export TRIALS=3
-export ELL_MAX=16
-export MODULI_TRIALS=15
-export MAX_LSMR_ITER=250
-
-bash scripts/baseline.sh grr zipf 2.0
-bash scripts/baseline.sh ss zipf 2.0
-bash scripts/baseline.sh oue zipf 2.0
-bash scripts/method.sh zipf 2.0
-
-bash scripts/evaluate.sh outputs/*.json
-bash scripts/evaluate_train.sh outputs/*.json
-bash scripts/evaluate_test.sh outputs/*.json
-python validate.py --compare
-python validate.py
+stamp "hardening audit"
+bash redteam/hardening/run_hardening.sh || stamp "hardening audit exited non-zero"
+stamp "done"

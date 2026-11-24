@@ -19,6 +19,7 @@ set -e
 
 cd /home/user
 
-# The paper's benchmark data are synthetic Zipf and Spike populations generated
-# by data/distributions.py. No external datasets or pretrained models are used.
+# The paper's benchmark data are synthetic Zipf (s=3) and Spike populations that
+# the evaluators generate themselves (eval/train, eval/test). No external
+# datasets or pretrained models are used, so there is nothing to fetch.
 mkdir -p data/downloads

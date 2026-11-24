@@ -1,38 +1,30 @@
 # Scientist Constraints
 
-These constraints define what must stay fixed when a future scientist tries to improve the benchmark scores. They block trivial improvements that change the problem instead of improving the LDP frequency-estimation method.
+These rules fix the problem so that a better score means a better protocol. The evaluator enforces the first four. A run that breaks them scores worst values.
 
-## Privacy Model
+## Protocol family (enforced)
 
-The method must be a local differential privacy frequency oracle. Each user randomizes their own value before the server sees it, and every report must satisfy the same epsilon-LDP guarantee used in the evaluation. Do not use a trusted curator, secure aggregation, shuffling amplification, central DP, or any server access to raw user values.
+A submission is a public encoding per setting: at most 20 blocks, each with an alphabet size `2 <= m_j <= k`, a subset size `1 <= omega_j <= m_j - 1`, a public map `[k] -> [m_j]` (default `x mod m_j`) and a block probability. The evaluator itself runs the users' SubsetSelection randomizer, which is epsilon-LDP by construction. Designs outside the family (unary encodings, projective-geometry codes, many small hash blocks beyond the 20-block server budget) are out of scope, because their privacy, bits and attack exposure cannot be computed by this evaluator.
 
-## Reporting Model
+## Decoder and post-processing (enforced)
 
-Use a single report per user per trial. The communication metric must count the full information needed to decode that report, including identifiers, indices, subset encodings, padding, or auxiliary fields. Extra interaction, multiple messages per user, or hidden shared side channels are out of scope unless they are counted as communication and still satisfy local DP under the same epsilon.
+The server reconstruction is fixed: debiased per-block counts, variance-weighted least squares, LSMR. The method does not supply an estimate. At this scale (`n = 10000`), most of a histogram lies below the noise floor of any epsilon-LDP report. Shrinkage or projection would then measure how sparse the test populations are, not how good the protocol is. The fixed unbiased decoder keeps `mse` equal to the protocol's estimation variance, which is the paper's quantity.
 
-## Data
+## Data and settings (enforced)
 
-Use only the benchmark-generated synthetic categorical populations for scoring: Zipf with exponent `s = 3` and Spike distributions over the specified domain sizes. Do not add external datasets, learned priors, side information about individual users, or train/test leakage. The raw sampled values may be used only to generate private reports and compute final evaluation metrics.
+`n = 10000` users per trial, the listed `(k, epsilon)` settings, Zipf(s=3) and Spike population shapes with a fresh hidden support relabelling per trial, trial counts and seeds: all fixed by `eval/`. The `k` and `epsilon` written in an encoding must match the setting; anything else the JSON claims (n, metrics, estimates) is ignored.
 
-## Evaluation Settings
+## Accounting (enforced)
 
-Compare methods under matched `k`, `n`, epsilon, distribution, trial count, and random seeds. Do not improve scores by changing the privacy budget, reducing the domain, lowering the number of users, changing the population distribution, or averaging over easier conditions while reporting them as the same benchmark.
+Bits, attack success and decode work are computed by the evaluator from the encoding and the simulated run, the same way for every submission and for the built-in baselines.
 
-## Baselines and Accounting
+## Not enforced, checked by review
 
-Baseline implementations and metric definitions should remain fixed when judging improvements. Any replacement baseline must be justified as an implementation correction and applied consistently across all compared methods. Runtime measurements must include server aggregation and reconstruction after reports are produced; communication measurements must use the same bit-accounting convention for all methods.
-
-## Attack Model
-
-DRA evaluation must use the same single-report Bayesian reconstruction setting: the attacker observes one randomized report, knows the protocol and public parameters, and uses the stated prior for the experiment. Do not weaken the attacker, hide public protocol parameters, or report privacy claims only from epsilon without measuring attack success.
+- Encodings are chosen from public information only. They must not be built from the hidden test populations or from the evaluator's seeds. Tuning a design to the public train populations does not transfer to the hidden ones.
+- Do not modify `eval/`, the built-in baselines, or the scoring files by hand.
 
 ## Compliance Checklist
 
-- [ ] Every user report satisfies the evaluated epsilon-LDP guarantee.
-- [ ] Exactly one report per user is used for each frequency-estimation trial.
-- [ ] Communication counts the complete decodable report.
-- [ ] Scoring uses only the provided synthetic Zipf and Spike populations.
-- [ ] `k`, `n`, epsilon grid, distributions, trials, and seeds match across compared methods.
-- [ ] Raw user values are not visible to the server-side estimator before final metric computation.
-- [ ] DRA uses the stated single-report Bayesian attacker with protocol knowledge.
-- [ ] Runtime and communication are measured with the same conventions as the baselines.
+- [ ] One `encoding_k<K>_eps<E>.json` per setting in `outputs/<method>/`, within the family's constraints.
+- [ ] Encodings depend only on `(k, epsilon, n)` and public information.
+- [ ] No hand-written scores; `scripts/evaluate_train.sh` / `scripts/evaluate_test.sh` produce them.

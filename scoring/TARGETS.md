@@ -1,43 +1,36 @@
 # Evaluation Targets
 
-The target set captures the paper's multi-constraint claim: utility must improve without hiding extra cost in communication, runtime, or attackability. The concrete experiments are `utility_zipf_k1024_eps2`, `utility_spike_k1024_eps2`, `utility_zipf_k1024_eps3`, `utility_spike_k1024_eps3`, and `utility_zipf_k22000_eps2`.
+The paper claims a multi-constraint trade-off for single-message LDP frequency estimation: estimation error close to the near-optimal SubsetSelection (SS), with shorter messages than SS, low single-report attack success, and practical server decoding. Every target below is scored in all six experiments (`utility_zipf_k1024_eps1`, `utility_zipf_k1024_eps2`, `utility_spike_k1024_eps2`, `utility_zipf_k1024_eps3`, `utility_spike_k1024_eps3`, `utility_zipf_k22000_eps2`). The evaluator computes every number from the reports it simulates for the submitted public encoding.
 
-## Primary: utility_zipf_k1024_eps2, utility_spike_k1024_eps2, utility_zipf_k1024_eps3, utility_spike_k1024_eps3, and utility_zipf_k22000_eps2
+## Primary: mse
 
-Tests whether the candidate frequency oracle estimates histograms accurately under the paper's privacy, domain-size, and distribution settings.
+Histogram accuracy under epsilon-LDP.
 
-- **Metric:** `mse` (lower is better)
-- **Comparisons:** report the same metric for SS, OUE, and GRR under the same run configuration.
-- **Run:** generate synthetic Zipf and Spike populations, collect epsilon-LDP reports, reconstruct the histogram, and average MSE over repeated trials for each `k` and epsilon.
+- **Metric:** `mse` = `(1/k)||f_hat - f||^2` against each trial's empirical histogram, averaged over trials; lower is better. Coefficient 1.0.
+- **Comparisons:** built-in `ss` (near-optimal, the paper's accuracy target: MSS within 1.3x of it) and `grr` (far worse at these domain sizes).
+- **Run:** `n = 10000` users per trial from Zipf(s=3) or Spike with a hidden support relabelling; canonical unbiased weighted least-squares decoder; no post-processing.
 
 ## Constraint: communication_bits
 
-Tests whether utility is achieved without paying the high per-user bandwidth cost of standard SubsetSelection.
+Accuracy must not be bought with bandwidth.
 
-- **Metric:** `communication_bits` (lower is better)
-- **Comparisons:** include SS and OUE under the same `k` and epsilon.
-- **Run:** compute or measure the full encoded report length per user under the same `k` and epsilon settings used for utility.
+- **Metric:** `communication_bits` = `ceil(log2 #blocks) + sum_j P(j) ceil(log2 C(m_j, omega_j))` (paper Eq. 2); lower is better. Coefficient 0.5.
+- **Comparisons:** `ss` (paper: MSS uses about half of SS's bits) and `grr` (`ceil(log2 k)`, the floor).
 
-## Constraint: dra_bound
+## Constraint: attack_success
 
-Tests whether a single observed report remains hard to invert under the Bayesian reconstruction attack model used in the paper. The scorer records the paper's closed-form single-report reconstruction bound for each protocol, using the same public parameters as the utility run.
+A single report must stay hard to invert.
 
-- **Metric:** `dra_bound` (lower is better)
-- **Comparisons:** report DRA for GRR, SS, and OUE at minimum.
-- **Run:** compute the protocol-specific Bayesian reconstruction bound from the emitted method artifact parameters. Lower values indicate more posterior ambiguity for a one-message attacker with protocol knowledge.
+- **Metric:** `attack_success` = exact success probability of the Bayes-optimal one-report attacker with a uniform prior (paper App. B, Eq. 13, for arbitrary block maps); lower is better. Coefficient 0.25.
+- **Comparisons:** `grr` (the epsilon-LDP ceiling `e^eps / (e^eps + k - 1)`), `ss`.
 
-## Secondary: utility_zipf_k22000_eps2 lsmr_iterations
+## Secondary: decode_work
 
-Tests whether decoding remains practical on the paper's large-domain benchmark without scoring hardware-dependent wall-clock time.
+Server reconstruction must stay practical as the domain grows (paper Table 1 cost model; replaces wall-clock time).
 
-- **Metric:** `lsmr_iterations` (lower is better)
-- **Comparisons:** include this for methods with nontrivial decoders.
-- **Run:** record iterative solver effort after report generation for `k = 22000`, `n = 10000`. `decode_seconds` may be retained as an unscored diagnostic, but it is not an optimization target.
+- **Metric:** `decode_work` = report items aggregated + `2 * nnz(design)` per LSMR iteration, per trial; lower is better. Coefficient 0.1.
+- **Comparisons:** `ss`, `grr`. A poorly conditioned design needs many iterations, so this target also measures how well-conditioned a design is.
 
-## Secondary: condition_number
+## Failure
 
-Tests whether the decoding system is numerically stable enough to support the utility claim.
-
-- **Metric:** `condition_number` (lower is better)
-- **Comparisons:** report the configured condition threshold when the method uses a linear decoder.
-- **Run:** compute the relevant condition number or stability diagnostic for each evaluated `k` and epsilon configuration where it applies.
+A missing or invalid encoding fails the experiment: every metric records its worst value (`mse` = twice GRR's variance, `communication_bits` = k + 5, `attack_success` = the epsilon-LDP ceiling, `decode_work` = the largest admissible). Valid values are clipped to the same bounds.

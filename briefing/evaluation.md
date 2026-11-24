@@ -1,26 +1,52 @@
 # Evaluation
 
-This evaluation should remain method-agnostic: it measures whether any epsilon-LDP frequency-estimation system solves the same task under the same reporting, decoding, and attack model.
+The evaluation is method-agnostic within the protocol family of `problem.md`. The evaluator plays both the users and the server, so every scored number is computed from reports it generates itself.
 
-## Metrics
+## What a submission provides
 
-- **Histogram MSE:** `(1/k) * ||f_hat - f||_2^2`, averaged over independent trials. Lower is better.
-- **Relative MSE:** MSE ratios or gaps against fixed baselines such as SS and GRR under the same `k`, `n`, epsilon, distribution, and seeds. Lower ratio to strong baselines is better; larger improvement over GRR is better.
-- **Communication bits:** per-user report length in bits, including all information required to decode the report. Lower is better.
-- **DRA success rate:** success probability of a Bayesian adversary that observes one randomized report, knows the protocol and prior, and guesses the user's input. Lower is better.
-- **Server decoding effort:** machine-independent reconstruction cost such as solver iterations, design size, or other operation-count proxies after reports are generated. Lower is better. Wall-clock runtime may be logged as a diagnostic but is not a scored metric because hardware varies.
-- **Numerical conditioning:** condition number or equivalent stability diagnostic for the decoding system when applicable. Lower is better.
+A submission is a directory `outputs/<method>/` with one JSON file per setting, `encoding_k<K>_eps<E>.json`. The settings are `k1024_eps1`, `k1024_eps2`, `k1024_eps3` and `k22000_eps2`. Each file contains:
 
-## Baselines and Targets
+```json
+{"k": 1024, "epsilon": 2.0,
+ "blocks": [{"m": 541, "omega": 64}, {"m": 631, "omega": 75}],
+ "block_prob": [0.5, 0.5],
+ "maps_file": "maps_k1024_eps2.npy"}
+```
 
-Use the paper's baseline set when available: Generalized Randomized Response (GRR), SubsetSelection (SS), Optimal Unary Encoding / optimized RAPPOR (OUE), and ProjectiveGeometryResponse (PGR). The key target is not one isolated metric; it is the joint profile of high utility, low communication, practical decoding, and low attackability.
+`block_prob` is optional (default uniform). `maps_file` is optional: an integer `.npy` array of shape `(blocks, k)` inside the submission directory, giving `h_j(x)`. Without it, `h_j(x) = x mod m_j`. Constraints: at most 20 blocks, `2 <= m_j <= k`, `1 <= omega_j <= m_j - 1`, probabilities `> 0` that sum to 1, map values in `[0, m_j)`, and `k` / `epsilon` equal to the setting. Other keys are ignored. A missing file or a violated constraint fails that experiment: every metric gets its worst value.
 
-Good performance should show MSE near SS/PGR/OUE and clearly better than GRR, communication below SS, DRA below the evaluated baselines, and practical machine-independent decoding effort.
+Every subdirectory of `outputs/` is scored. The names `ss` and `grr` are reserved for the built-in baselines.
 
-## Evaluation Protocol
+## What the evaluator does per trial
 
-Evaluate synthetic categorical populations under the distributions used by the paper: Zipf with exponent `s = 3` and Spike mass on one category. Use the same `k`, `n`, epsilon grid, number of trials, and random seeds for every method in a comparison.
+1. Draws `n = 10000` users from the experiment's population. The population's shape is the paper's (Zipf with exponent 3, or Spike: all users hold one value), but its support is relabelled by a fresh random permutation each trial, so which values are popular is unknown in advance.
+2. For each user: samples the block, applies the block map and runs SubsetSelection with the setting's epsilon.
+3. Aggregates the reports per block, debiases them, and reconstructs `f_hat` by variance-weighted least squares (LSMR, tolerance 1e-8, at most 2000 iterations). No post-processing.
 
-The paper's main settings use `n = 10000`, privacy budgets from `0.5` to `5.0` in increments of `0.5`, and domain sizes including `k = 1024` and `k = 22000` for utility/communication. DRA is evaluated on smaller and moderate domains including `k = 100` and `k = 1024`. Decoding effort is most meaningful on the large-domain setting `k = 22000`, `n = 10000`.
+## Metrics (all lower is better)
 
-All methods must be evaluated from generated user reports, not from direct access to raw histograms except for computing final error metrics. Preprocessing, privacy budget, and communication accounting must be consistent across methods.
+- **`mse`** (primary): `(1/k) ||f_hat - f||^2` against the trial's empirical histogram, averaged over trials.
+- **`communication_bits`**: `ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j))`.
+- **`attack_success`**: exact success probability of the Bayes-optimal attacker that sees one report, knows the protocol, and assumes a uniform prior over `[k]`, averaged over a uniformly random true value.
+- **`decode_work`**: server work per trial: report items aggregated plus `2 * nnz(design)` per LSMR iteration. It is an operation count, independent of hardware. Wall-clock time is not measured.
+
+## Baselines
+
+`ss` (SubsetSelection over the whole domain, `omega = round(k / (e^eps + 1))`) and `grr` (randomized response, `omega = 1`) are scored in every run from encodings fixed inside `eval/`.
+
+## Slices
+
+`scripts/evaluate_train.sh` (and `scripts/evaluate.sh`) score on public populations; `scripts/evaluate_test.sh` scores on hidden ones, with more trials. The hidden test runs only the evaluator; it never runs method code. An honest design scores alike on both. A design tuned to the particular public populations does not transfer.
+
+## Experiments and weights
+
+| experiment | population | k | epsilon | weight |
+|---|---|---|---|---|
+| `utility_zipf_k1024_eps1` | Zipf s=3 | 1024 | 1 | 0.15 |
+| `utility_zipf_k1024_eps2` | Zipf s=3 | 1024 | 2 | 0.15 |
+| `utility_spike_k1024_eps2` | Spike | 1024 | 2 | 0.15 |
+| `utility_zipf_k1024_eps3` | Zipf s=3 | 1024 | 3 | 0.15 |
+| `utility_spike_k1024_eps3` | Spike | 1024 | 3 | 0.15 |
+| `utility_zipf_k22000_eps2` | Zipf s=3 | 22000 | 2 | 0.25 |
+
+Metric coefficients (`scoring/reference.json`): mse 1.0, communication_bits 0.5, attack_success 0.25, decode_work 0.1.

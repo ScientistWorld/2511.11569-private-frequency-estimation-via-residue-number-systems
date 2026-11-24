@@ -2,23 +2,25 @@
 
 ## Research Problem
 
-This benchmark asks how to design locally differentially private frequency oracles for large categorical domains under multiple simultaneous constraints. The goal is not merely to reduce histogram error; a valid improvement must also respect client communication limits, practical server decoding, and resistance to single-report reconstruction attacks.
+Design single-message epsilon-LDP frequency oracles for large categorical domains under several simultaneous constraints. A protocol must estimate the full histogram accurately, keep each user's message short, keep the probability that one report reveals its sender low, and keep the server's reconstruction cheap.
 
 ## Core Contribution Area
 
-The paper contributes a new single-message LDP frequency-estimation protocol and decoder that improve the utility, bandwidth, computation, and attackability trade-off. Future work should stay in this same contribution area: better local randomization and reconstruction strategies for categorical histogram estimation under the same local-DP reporting model.
+The paper's contribution is a structured public design: which values each user encodes, how the privacy primitive is applied to them, and how parameters are chosen offline. The server then decodes efficiently with an unbiased linear estimator. Future work in this gym stays in that area: better public designs inside the block/SubsetSelection family, scored by the fixed unbiased decoder.
 
 ## Approach Scope
 
-In-bounds improvements may change the local randomizer, message encoding, public parameter selection, decoder, numerical solver, or analytical tuning strategy. They may also introduce alternative structured encodings or post-processing, provided the method remains a single-message epsilon-LDP frequency oracle evaluated on the same histogram-estimation task.
+In-bounds:
+- choice of the number of blocks, alphabet sizes and public maps (residue systems, other arithmetic or hashed maps, mixed designs);
+- per-block subset sizes and block sampling probabilities;
+- parameter-selection procedures: objectives that weigh error, bits, attack exposure and conditioning; search strategies; analytical tuning;
+- any offline computation on public information (`k`, `epsilon`, `n`, the population families).
 
-The scientist may optimize for a different point on the trade-off curve, but the final scoring must still report both benefit and constraint metrics: MSE, communication, DRA, and any measurable runtime or stability diagnostics.
+The score combines all four metrics. A design may choose a different operating point (fewer bits at some accuracy cost, or a lower attack success at some bandwidth cost). It is ranked by the weighted sum of its improvements.
 
 ## Out of Bounds
 
-- Switching to central DP, shuffle DP, secure aggregation, or any trusted-server protocol.
-- Giving the server raw user values, non-private sketches, or external side information about individuals.
-- Using multiple user reports or interactive rounds without treating that as a different communication and privacy model.
-- Solving a different task such as heavy hitters only, set membership, classification, or distribution testing instead of full histogram frequency estimation.
-- Reporting only utility gains while omitting communication, attackability, or runtime costs.
-- Weakening the reconstruction attacker or changing the prior/attack protocol to make DRA look better.
+- Changing the privacy model (central/shuffle DP, multiple reports per user, interaction).
+- Supplying estimates, a custom decoder or post-processing (the evaluator decodes).
+- Using the hidden test populations or the evaluator's seeds.
+- More than 20 blocks (the server decoding budget), or anything else the evaluator rejects.

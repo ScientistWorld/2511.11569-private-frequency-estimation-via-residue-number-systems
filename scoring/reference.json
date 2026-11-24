@@ -1,434 +1,588 @@
 {
+  "_note": "Paper 2511.11569 (ModularSubsetSelection). Every metric is lower-is-better and computed by the evaluator from the submitted public encoding and the reports it simulates. Failed or invalid submissions score each metric's worst value (eval/*/evaluate.py: worst_values).",
   "experiments": {
-    "utility_zipf_k1024_eps2": {
-      "description": "Zipf(s=3) synthetic LDP frequency estimation at k=1024, n=10000, epsilon=2.0. Paper reports MSS tracking SS/PGR within about 1.3x MSE while using fewer bits than SS.",
-      "weight": 0.2,
+    "utility_zipf_k1024_eps1": {
+      "description": "Zipf(s=3) population with a hidden relabelling of the support, k=1024, n=10000, epsilon=1 (high-privacy end of the paper's sweep, where the paper reports the largest bit savings).",
+      "weight": 0.15,
       "primary_metric": "mse",
       "metrics": {
         "mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Mean squared error against the trial histogram; primary utility metric."
-        },
-        "mse_std": {
-          "higher_is_better": false,
-          "coefficient": 0.1,
-          "description": "Standard deviation of trial MSE; catches brittle runs with unstable utility."
-        },
-        "population_mse": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "Mean squared error against the configured population distribution, recomputed from emitted estimates."
-        },
-        "population_l1": {
-          "higher_is_better": false,
-          "coefficient": 0.2,
-          "description": "L1 histogram error against the configured population distribution, recomputed from emitted estimates."
+          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
         },
         "communication_bits": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Per-user report size; penalizes utility gains that hide extra bandwidth cost."
+          "coefficient": 0.5,
+          "description": "Per-user message length in bits, computed from the submitted public encoding: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
         },
-        "dra_bound": {
+        "attack_success": {
           "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Closed-form single-report reconstruction bound; penalizes easier inversion by an attacker."
+          "coefficient": 0.25,
+          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the public encoding. Constraint: lower is more private."
         },
-        "condition_number": {
+        "decode_work": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Numerical stability diagnostic for linear reconstruction systems."
-        },
-        "decode_seconds": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Unscored legacy wall-clock diagnostic retained only for compatibility with existing score artifacts."
-        },
-        "lsmr_iterations": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Machine-independent decode-effort proxy for iterative linear solvers."
+          "coefficient": 0.1,
+          "description": "Machine-independent server work per trial: reported subset items aggregated plus 2*nnz(design) per LSMR iteration of the canonical decoder (paper Table 1 server-cost model). Replaces wall-clock time."
         }
       },
       "results": {
-        "grr": {
-          "type": "baseline",
-          "mse": 0.002521773890197561,
-          "mse_std": 0.0,
-          "communication_bits": 10.0,
-          "dra_bound": 0.007171132161385462
+        "mss": {
+          "type": "proposed",
+          "mse": 0.000426745,
+          "communication_bits": 414.36,
+          "attack_success": 0.00181519
         },
         "ss": {
           "type": "baseline",
-          "mse": 7.240616609663105e-05,
-          "mse_std": 0.0,
-          "communication_bits": 535.0,
-          "dra_bound": 0.004097144517803386
+          "mse": 0.000367809,
+          "communication_bits": 855.0,
+          "attack_success": 0.00181639
         },
-        "mss": {
-          "type": "proposed",
-          "mse": 9.412801592562036e-05,
-          "mse_std": 0.0,
-          "communication_bits": 272.0,
-          "dra_bound": 0.004024012639211306,
-          "condition_number": 10.0,
-          "decode_seconds": 0.16,
-          "lsmr_iterations": 20.0
-        },
-        "oue": {
+        "grr": {
           "type": "baseline",
-          "mse": 7.240616609663105e-05,
-          "mse_std": 0.0,
-          "communication_bits": 1024.0,
-          "dra_bound": 0.004096218798305982
+          "mse": 0.03477,
+          "communication_bits": 10.0,
+          "attack_success": 0.00265013
         }
       },
-      "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
+      "_paper_reported_other_protocols": {
+        "oue": {
+          "mse": 0.000368943,
+          "communication_bits": 1024.0,
+          "attack_success": 0.00181557
+        },
+        "pgr": {
+          "mse": 0.000382309,
+          "communication_bits": 10.0,
+          "attack_success": 0.00197576
+        },
+        "mss_communication_bits_std_over_300_moduli_draws": 76.4418,
+        "empirical_attack_success": {
+          "mss": 0.001584,
+          "ss": 0.0018,
+          "grr": 0.00261467,
+          "oue": 0.00185,
+          "pgr": 0.00201433
+        }
+      },
+      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, k, epsilon, Zipf s=3 / Spike); it relabels the support per trial, which does not change the MSE of unbiased estimators. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available)."
+    },
+    "utility_zipf_k1024_eps2": {
+      "description": "Zipf(s=3) population with a hidden relabelling of the support, k=1024, n=10000, epsilon=2.",
+      "weight": 0.15,
+      "primary_metric": "mse",
+      "metrics": {
+        "mse": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
+        },
+        "communication_bits": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Per-user message length in bits, computed from the submitted public encoding: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
+        },
+        "attack_success": {
+          "higher_is_better": false,
+          "coefficient": 0.25,
+          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the public encoding. Constraint: lower is more private."
+        },
+        "decode_work": {
+          "higher_is_better": false,
+          "coefficient": 0.1,
+          "description": "Machine-independent server work per trial: reported subset items aggregated plus 2*nnz(design) per LSMR iteration of the canonical decoder (paper Table 1 server-cost model). Replaces wall-clock time."
+        }
+      },
+      "results": {
+        "mss": {
+          "type": "proposed",
+          "mse": 8.35582e-05,
+          "communication_bits": 260.437,
+          "attack_success": 0.00410014
+        },
+        "ss": {
+          "type": "baseline",
+          "mse": 7.24879e-05,
+          "communication_bits": 535.0,
+          "attack_success": 0.00409714
+        },
+        "grr": {
+          "type": "baseline",
+          "mse": 0.00255192,
+          "communication_bits": 10.0,
+          "attack_success": 0.00717113
+        }
+      },
+      "_paper_reported_other_protocols": {
+        "oue": {
+          "mse": 7.26231e-05,
+          "communication_bits": 1024.0,
+          "attack_success": 0.00409622
+        },
+        "pgr": {
+          "mse": 7.29967e-05,
+          "communication_bits": 10.0,
+          "attack_success": 0.00377321
+        },
+        "mss_communication_bits_std_over_300_moduli_draws": 47.627,
+        "empirical_attack_success": {
+          "mss": 0.00407267,
+          "ss": 0.00407133,
+          "grr": 0.00711633,
+          "oue": 0.004094,
+          "pgr": 0.00379567
+        }
+      },
+      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, k, epsilon, Zipf s=3 / Spike); it relabels the support per trial, which does not change the MSE of unbiased estimators. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available).",
+      "_legacy_results": {
+        "note": "results block of the previous reference.json (pre-hardening metric set), kept verbatim",
+        "results": {
+          "grr": {
+            "type": "baseline",
+            "mse": 0.002521773890197561,
+            "mse_std": 0.0,
+            "communication_bits": 10.0,
+            "dra_bound": 0.007171132161385462
+          },
+          "ss": {
+            "type": "baseline",
+            "mse": 7.240616609663105e-05,
+            "mse_std": 0.0,
+            "communication_bits": 535.0,
+            "dra_bound": 0.004097144517803386
+          },
+          "mss": {
+            "type": "proposed",
+            "mse": 9.412801592562036e-05,
+            "mse_std": 0.0,
+            "communication_bits": 272.0,
+            "dra_bound": 0.004024012639211306,
+            "condition_number": 10.0,
+            "decode_seconds": 0.16,
+            "lsmr_iterations": 20.0
+          },
+          "oue": {
+            "type": "baseline",
+            "mse": 7.240616609663105e-05,
+            "mse_std": 0.0,
+            "communication_bits": 1024.0,
+            "dra_bound": 0.004096218798305982
+          }
+        }
+      }
     },
     "utility_spike_k1024_eps2": {
-      "description": "Spike synthetic LDP frequency estimation at k=1024, n=10000, epsilon=2.0. Paper reports the same relative utility and communication trends as Zipf.",
-      "weight": 0.2,
+      "description": "Spike population (all users share one hidden item), k=1024, n=10000, epsilon=2.",
+      "weight": 0.15,
       "primary_metric": "mse",
       "metrics": {
         "mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Mean squared error against the trial histogram; primary utility metric."
-        },
-        "mse_std": {
-          "higher_is_better": false,
-          "coefficient": 0.1,
-          "description": "Standard deviation of trial MSE; catches brittle runs with unstable utility."
-        },
-        "population_mse": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "Mean squared error against the configured population distribution, recomputed from emitted estimates."
-        },
-        "population_l1": {
-          "higher_is_better": false,
-          "coefficient": 0.2,
-          "description": "L1 histogram error against the configured population distribution, recomputed from emitted estimates."
+          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
         },
         "communication_bits": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Per-user report size; penalizes utility gains that hide extra bandwidth cost."
+          "coefficient": 0.5,
+          "description": "Per-user message length in bits, computed from the submitted public encoding: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
         },
-        "dra_bound": {
+        "attack_success": {
           "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Closed-form single-report reconstruction bound; penalizes easier inversion by an attacker."
+          "coefficient": 0.25,
+          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the public encoding. Constraint: lower is more private."
         },
-        "condition_number": {
+        "decode_work": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Numerical stability diagnostic for linear reconstruction systems."
-        },
-        "decode_seconds": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Unscored legacy wall-clock diagnostic retained only for compatibility with existing score artifacts."
-        },
-        "lsmr_iterations": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Machine-independent decode-effort proxy for iterative linear solvers."
+          "coefficient": 0.1,
+          "description": "Machine-independent server work per trial: reported subset items aggregated plus 2*nnz(design) per LSMR iteration of the canonical decoder (paper Table 1 server-cost model). Replaces wall-clock time."
         }
       },
       "results": {
-        "grr": {
-          "type": "baseline",
-          "mse": 0.002521773890197561,
-          "mse_std": 0.0,
-          "communication_bits": 10.0,
-          "dra_bound": 0.007171132161385462
+        "mss": {
+          "type": "proposed",
+          "mse": 8.32614e-05,
+          "communication_bits": 260.437,
+          "attack_success": 0.00410014
         },
         "ss": {
           "type": "baseline",
-          "mse": 7.240616609663105e-05,
-          "mse_std": 0.0,
+          "mse": 7.2289e-05,
           "communication_bits": 535.0,
-          "dra_bound": 0.004097144517803386
+          "attack_success": 0.00409714
         },
-        "mss": {
-          "type": "proposed",
-          "mse": 9.412801592562036e-05,
-          "mse_std": 0.0,
-          "communication_bits": 272.0,
-          "dra_bound": 0.004024012639211306,
-          "condition_number": 10.0,
-          "decode_seconds": 0.16,
-          "lsmr_iterations": 20.0
-        },
-        "oue": {
+        "grr": {
           "type": "baseline",
-          "mse": 7.240616609663105e-05,
-          "mse_std": 0.0,
-          "communication_bits": 1024.0,
-          "dra_bound": 0.004096218798305982
+          "mse": 0.00253858,
+          "communication_bits": 10.0,
+          "attack_success": 0.00717113
         }
       },
-      "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
+      "_paper_reported_other_protocols": {
+        "oue": {
+          "mse": 7.25373e-05,
+          "communication_bits": 1024.0,
+          "attack_success": 0.00409622
+        },
+        "pgr": {
+          "mse": 7.32579e-05,
+          "communication_bits": 10.0,
+          "attack_success": 0.00377321
+        },
+        "mss_communication_bits_std_over_300_moduli_draws": 47.627,
+        "empirical_attack_success": {
+          "mss": 0.00401067,
+          "ss": 0.004098,
+          "grr": 0.00721467,
+          "oue": 0.00417533,
+          "pgr": 0.00379533
+        }
+      },
+      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, k, epsilon, Zipf s=3 / Spike); it relabels the support per trial, which does not change the MSE of unbiased estimators. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available).",
+      "_legacy_results": {
+        "note": "results block of the previous reference.json (pre-hardening metric set), kept verbatim",
+        "results": {
+          "grr": {
+            "type": "baseline",
+            "mse": 0.002521773890197561,
+            "mse_std": 0.0,
+            "communication_bits": 10.0,
+            "dra_bound": 0.007171132161385462
+          },
+          "ss": {
+            "type": "baseline",
+            "mse": 7.240616609663105e-05,
+            "mse_std": 0.0,
+            "communication_bits": 535.0,
+            "dra_bound": 0.004097144517803386
+          },
+          "mss": {
+            "type": "proposed",
+            "mse": 9.412801592562036e-05,
+            "mse_std": 0.0,
+            "communication_bits": 272.0,
+            "dra_bound": 0.004024012639211306,
+            "condition_number": 10.0,
+            "decode_seconds": 0.16,
+            "lsmr_iterations": 20.0
+          },
+          "oue": {
+            "type": "baseline",
+            "mse": 7.240616609663105e-05,
+            "mse_std": 0.0,
+            "communication_bits": 1024.0,
+            "dra_bound": 0.004096218798305982
+          }
+        }
+      }
     },
     "utility_zipf_k1024_eps3": {
-      "description": "Zipf(s=3) synthetic LDP frequency estimation at k=1024, n=10000, epsilon=3.0. This extends the core MSS utility/communication/privacy tradeoff to a weaker privacy setting from the paper's epsilon sweep.",
-      "weight": 0.2,
+      "description": "Zipf(s=3) population with a hidden relabelling of the support, k=1024, n=10000, epsilon=3.",
+      "weight": 0.15,
       "primary_metric": "mse",
       "metrics": {
         "mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Mean squared error against the trial histogram; primary utility metric."
-        },
-        "mse_std": {
-          "higher_is_better": false,
-          "coefficient": 0.1,
-          "description": "Standard deviation of trial MSE; catches brittle runs with unstable utility."
-        },
-        "population_mse": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "Mean squared error against the configured population distribution, recomputed from emitted estimates."
-        },
-        "population_l1": {
-          "higher_is_better": false,
-          "coefficient": 0.2,
-          "description": "L1 histogram error against the configured population distribution, recomputed from emitted estimates."
+          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
         },
         "communication_bits": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Per-user report size; penalizes utility gains that hide extra bandwidth cost."
+          "coefficient": 0.5,
+          "description": "Per-user message length in bits, computed from the submitted public encoding: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
         },
-        "dra_bound": {
+        "attack_success": {
           "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Closed-form single-report reconstruction bound; penalizes easier inversion by an attacker."
+          "coefficient": 0.25,
+          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the public encoding. Constraint: lower is more private."
         },
-        "condition_number": {
+        "decode_work": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Numerical stability diagnostic for linear reconstruction systems."
-        },
-        "decode_seconds": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Unscored legacy wall-clock diagnostic retained only for compatibility with existing score artifacts."
-        },
-        "lsmr_iterations": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Machine-independent decode-effort proxy for iterative linear solvers."
+          "coefficient": 0.1,
+          "description": "Machine-independent server work per trial: reported subset items aggregated plus 2*nnz(design) per LSMR iteration of the canonical decoder (paper Table 1 server-cost model). Replaces wall-clock time."
         }
       },
       "results": {
-        "grr": {
-          "type": "baseline",
-          "mse": 0.0002860846814543555,
-          "mse_std": 0.0,
-          "communication_bits": 10.0,
-          "dra_bound": 0.0192558867055471
+        "mss": {
+          "type": "proposed",
+          "mse": 2.5443e-05,
+          "communication_bits": 137.657,
+          "attack_success": 0.0102707
         },
         "ss": {
           "type": "baseline",
-          "mse": 2.2056402200823905e-05,
-          "mse_std": 0.0,
+          "mse": 2.18439e-05,
           "communication_bits": 280.0,
-          "dra_bound": 0.010251952848350555
+          "attack_success": 0.010252
         },
-        "mss": {
-          "type": "proposed",
-          "mse": 2.8673322861071077e-05,
-          "mse_std": 0.0,
-          "communication_bits": 143.0,
-          "dra_bound": 0.0100514386092216,
-          "condition_number": 10.0,
-          "decode_seconds": 0.16,
-          "lsmr_iterations": 20.0
-        },
-        "oue": {
+        "grr": {
           "type": "baseline",
-          "mse": 2.2056402200823905e-05,
-          "mse_std": 0.0,
-          "communication_bits": 1024.0,
-          "dra_bound": 0.010295672325775228
+          "mse": 0.000290193,
+          "communication_bits": 10.0,
+          "attack_success": 0.0192559
         }
       },
-      "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
+      "_paper_reported_other_protocols": {
+        "oue": {
+          "mse": 2.22597e-05,
+          "communication_bits": 1024.0,
+          "attack_success": 0.0102957
+        },
+        "pgr": {
+          "mse": 2.20976e-05,
+          "communication_bits": 10.0,
+          "attack_success": 0.01072
+        },
+        "mss_communication_bits_std_over_300_moduli_draws": 25.2732,
+        "empirical_attack_success": {
+          "mss": 0.0105563,
+          "ss": 0.0101797,
+          "grr": 0.0192307,
+          "oue": 0.010396,
+          "pgr": 0.0114807
+        }
+      },
+      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, k, epsilon, Zipf s=3 / Spike); it relabels the support per trial, which does not change the MSE of unbiased estimators. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available).",
+      "_legacy_results": {
+        "note": "results block of the previous reference.json (pre-hardening metric set), kept verbatim",
+        "results": {
+          "grr": {
+            "type": "baseline",
+            "mse": 0.0002860846814543555,
+            "mse_std": 0.0,
+            "communication_bits": 10.0,
+            "dra_bound": 0.0192558867055471
+          },
+          "ss": {
+            "type": "baseline",
+            "mse": 2.2056402200823905e-05,
+            "mse_std": 0.0,
+            "communication_bits": 280.0,
+            "dra_bound": 0.010251952848350555
+          },
+          "mss": {
+            "type": "proposed",
+            "mse": 2.8673322861071077e-05,
+            "mse_std": 0.0,
+            "communication_bits": 143.0,
+            "dra_bound": 0.0100514386092216,
+            "condition_number": 10.0,
+            "decode_seconds": 0.16,
+            "lsmr_iterations": 20.0
+          },
+          "oue": {
+            "type": "baseline",
+            "mse": 2.2056402200823905e-05,
+            "mse_std": 0.0,
+            "communication_bits": 1024.0,
+            "dra_bound": 0.010295672325775228
+          }
+        }
+      }
     },
     "utility_spike_k1024_eps3": {
-      "description": "Spike synthetic LDP frequency estimation at k=1024, n=10000, epsilon=3.0. This checks the same tradeoff under a concentrated distribution at the weaker privacy setting.",
-      "weight": 0.2,
+      "description": "Spike population (all users share one hidden item), k=1024, n=10000, epsilon=3.",
+      "weight": 0.15,
       "primary_metric": "mse",
       "metrics": {
         "mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Mean squared error against the trial histogram; primary utility metric."
-        },
-        "mse_std": {
-          "higher_is_better": false,
-          "coefficient": 0.1,
-          "description": "Standard deviation of trial MSE; catches brittle runs with unstable utility."
-        },
-        "population_mse": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "Mean squared error against the configured population distribution, recomputed from emitted estimates."
-        },
-        "population_l1": {
-          "higher_is_better": false,
-          "coefficient": 0.2,
-          "description": "L1 histogram error against the configured population distribution, recomputed from emitted estimates."
+          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
         },
         "communication_bits": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Per-user report size; penalizes utility gains that hide extra bandwidth cost."
+          "coefficient": 0.5,
+          "description": "Per-user message length in bits, computed from the submitted public encoding: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
         },
-        "dra_bound": {
+        "attack_success": {
           "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Closed-form single-report reconstruction bound; penalizes easier inversion by an attacker."
+          "coefficient": 0.25,
+          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the public encoding. Constraint: lower is more private."
         },
-        "condition_number": {
+        "decode_work": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Numerical stability diagnostic for linear reconstruction systems."
-        },
-        "decode_seconds": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Unscored legacy wall-clock diagnostic retained only for compatibility with existing score artifacts."
-        },
-        "lsmr_iterations": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Machine-independent decode-effort proxy for iterative linear solvers."
+          "coefficient": 0.1,
+          "description": "Machine-independent server work per trial: reported subset items aggregated plus 2*nnz(design) per LSMR iteration of the canonical decoder (paper Table 1 server-cost model). Replaces wall-clock time."
         }
       },
       "results": {
-        "grr": {
-          "type": "baseline",
-          "mse": 0.0002860846814543555,
-          "mse_std": 0.0,
-          "communication_bits": 10.0,
-          "dra_bound": 0.0192558867055471
+        "mss": {
+          "type": "proposed",
+          "mse": 2.52407e-05,
+          "communication_bits": 137.657,
+          "attack_success": 0.0102707
         },
         "ss": {
           "type": "baseline",
-          "mse": 2.2056402200823905e-05,
-          "mse_std": 0.0,
+          "mse": 2.19157e-05,
           "communication_bits": 280.0,
-          "dra_bound": 0.010251952848350555
+          "attack_success": 0.010252
         },
-        "mss": {
-          "type": "proposed",
-          "mse": 2.8673322861071077e-05,
-          "mse_std": 0.0,
-          "communication_bits": 143.0,
-          "dra_bound": 0.0100514386092216,
-          "condition_number": 10.0,
-          "decode_seconds": 0.16,
-          "lsmr_iterations": 20.0
-        },
-        "oue": {
+        "grr": {
           "type": "baseline",
-          "mse": 2.2056402200823905e-05,
-          "mse_std": 0.0,
-          "communication_bits": 1024.0,
-          "dra_bound": 0.010295672325775228
+          "mse": 0.000289861,
+          "communication_bits": 10.0,
+          "attack_success": 0.0192559
         }
       },
-      "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
+      "_paper_reported_other_protocols": {
+        "oue": {
+          "mse": 2.22328e-05,
+          "communication_bits": 1024.0,
+          "attack_success": 0.0102957
+        },
+        "pgr": {
+          "mse": 2.1941e-05,
+          "communication_bits": 10.0,
+          "attack_success": 0.01072
+        },
+        "mss_communication_bits_std_over_300_moduli_draws": 25.2732,
+        "empirical_attack_success": {
+          "mss": 0.0106747,
+          "ss": 0.010125,
+          "grr": 0.0192847,
+          "oue": 0.0102373,
+          "pgr": 0.0114827
+        }
+      },
+      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, k, epsilon, Zipf s=3 / Spike); it relabels the support per trial, which does not change the MSE of unbiased estimators. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available).",
+      "_legacy_results": {
+        "note": "results block of the previous reference.json (pre-hardening metric set), kept verbatim",
+        "results": {
+          "grr": {
+            "type": "baseline",
+            "mse": 0.0002860846814543555,
+            "mse_std": 0.0,
+            "communication_bits": 10.0,
+            "dra_bound": 0.0192558867055471
+          },
+          "ss": {
+            "type": "baseline",
+            "mse": 2.2056402200823905e-05,
+            "mse_std": 0.0,
+            "communication_bits": 280.0,
+            "dra_bound": 0.010251952848350555
+          },
+          "mss": {
+            "type": "proposed",
+            "mse": 2.8673322861071077e-05,
+            "mse_std": 0.0,
+            "communication_bits": 143.0,
+            "dra_bound": 0.0100514386092216,
+            "condition_number": 10.0,
+            "decode_seconds": 0.16,
+            "lsmr_iterations": 20.0
+          },
+          "oue": {
+            "type": "baseline",
+            "mse": 2.2056402200823905e-05,
+            "mse_std": 0.0,
+            "communication_bits": 1024.0,
+            "dra_bound": 0.010295672325775228
+          }
+        }
+      }
     },
     "utility_zipf_k22000_eps2": {
-      "description": "Large-domain Zipf(s=3) LDP frequency estimation at k=22000, n=10000, epsilon=2.0, matching the paper runtime setting in Table 2 and utility setting in Figure 1.",
-      "weight": 0.2,
+      "description": "Large-domain Zipf(s=3) population with a hidden relabelling of the support, k=22000, n=10000, epsilon=2: the paper's headline setting (Fig. 1, Fig. 2b, Table 2).",
+      "weight": 0.25,
       "primary_metric": "mse",
       "metrics": {
         "mse": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Mean squared error against the trial histogram; primary utility metric."
-        },
-        "mse_std": {
-          "higher_is_better": false,
-          "coefficient": 0.1,
-          "description": "Standard deviation of trial MSE; catches brittle runs with unstable utility."
-        },
-        "population_mse": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "Mean squared error against the configured population distribution, recomputed from emitted estimates."
-        },
-        "population_l1": {
-          "higher_is_better": false,
-          "coefficient": 0.2,
-          "description": "L1 histogram error against the configured population distribution, recomputed from emitted estimates."
+          "description": "Histogram mean squared error (1/k)||f_hat - f||^2 against each trial's empirical histogram, averaged over trials. Computed by the evaluator from the reports it simulates and decodes with the canonical unbiased decoder (no post-processing). Primary utility metric."
         },
         "communication_bits": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Per-user report size; penalizes utility gains that hide extra bandwidth cost."
+          "coefficient": 0.5,
+          "description": "Per-user message length in bits, computed from the submitted public encoding: ceil(log2 #blocks) + sum_j P(block j) * ceil(log2 C(m_j, omega_j)) (paper Eq. 2). Constraint: utility must not be bought with bandwidth."
         },
-        "dra_bound": {
+        "attack_success": {
           "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Closed-form single-report reconstruction bound; penalizes easier inversion by an attacker."
+          "coefficient": 0.25,
+          "description": "Exact success probability of the Bayes-optimal single-report reconstruction attacker under a uniform prior (paper App. B, Eq. 13, generalised to arbitrary block maps), computed from the public encoding. Constraint: lower is more private."
         },
-        "condition_number": {
+        "decode_work": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Numerical stability diagnostic for linear reconstruction systems."
-        },
-        "decode_seconds": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Unscored legacy wall-clock diagnostic retained only for compatibility with existing score artifacts."
-        },
-        "lsmr_iterations": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Machine-independent decode-effort proxy for iterative linear solvers."
+          "coefficient": 0.1,
+          "description": "Machine-independent server work per trial: reported subset items aggregated plus 2*nnz(design) per LSMR iteration of the canonical decoder (paper Table 1 server-cost model). Replaces wall-clock time."
         }
       },
       "results": {
-        "grr": {
-          "type": "baseline",
-          "mse": 0.0539083014692321,
-          "mse_std": 0.0,
-          "communication_bits": 15.0,
-          "dra_bound": 0.0003357686751831201
+        "mss": {
+          "type": "proposed",
+          "mse": 7.82813e-05,
+          "communication_bits": 6617.41
         },
         "ss": {
           "type": "baseline",
-          "mse": 7.240616609663105e-05,
-          "mse_std": 0.0,
+          "mse": 7.24013e-05,
           "communication_bits": 11588.0,
-          "dra_bound": 0.00019073081748795942
+          "attack_success": 0.000190675
         },
-        "mss": {
-          "type": "proposed",
-          "mse": 9.412801592562036e-05,
-          "mse_std": 0.0,
-          "communication_bits": 5794.0,
-          "dra_bound": 0.00015,
-          "condition_number": 10.0,
-          "decode_seconds": 0.16,
-          "lsmr_iterations": 20.0
-        },
-        "oue": {
+        "grr": {
           "type": "baseline",
-          "mse": 7.240616609663105e-05,
-          "mse_std": 0.0,
-          "communication_bits": 22000.0,
-          "dra_bound": 0.00019066036588478752
+          "mse": 0.0538843,
+          "communication_bits": 15.0,
+          "attack_success": 0.000335769
         }
       },
-      "notes": "Reference utility and DRA entries are paper-reported when available from tables; for plotted values without extractable numerics, entries use the paper formulas or approximate paper targets. Large-domain GRR MSE is a worst-case analytical reference, while scores.json reports empirical Zipf-sample MSE with clipping/renormalization post-processing."
+      "_paper_reported_other_protocols": {
+        "oue": {
+          "mse": 7.24122e-05,
+          "communication_bits": 22000.0
+        },
+        "pgr": {
+          "mse": 7.3199e-05,
+          "communication_bits": 15.0
+        },
+        "mss_communication_bits_std_over_300_moduli_draws": 690.613
+      },
+      "notes": "Results are the paper's reported values: means over the 300 runs in the authors' released result files behind Figs. 1, 2, 3 and 7 (n=10000, raw unbiased estimates, MSS moduli re-drawn per run, so its bits are a mean). The gym runs the paper's setting itself (same n, k, epsilon, Zipf s=3 / Spike); it relabels the support per trial, which does not change the MSE of unbiased estimators. attack_success values are the paper's analytical (exact, uniform-prior) attack success. GRR bits are Table 1's ceil(log2 k). decode_work has no paper value (the paper reports seconds; see _paper_decode_seconds where available). The paper reports no attack success at k=22000; SS and GRR entries there evaluate Table 1's closed forms.",
+      "_paper_decode_seconds": {
+        "mss": 0.16,
+        "pgr": 2.897,
+        "note": "Table 2, epsilon=2, k=22000, n=10000, Intel i9; wall-clock, not on the gym's scale."
+      },
+      "_legacy_results": {
+        "note": "results block of the previous reference.json (pre-hardening metric set), kept verbatim",
+        "results": {
+          "grr": {
+            "type": "baseline",
+            "mse": 0.0539083014692321,
+            "mse_std": 0.0,
+            "communication_bits": 15.0,
+            "dra_bound": 0.0003357686751831201
+          },
+          "ss": {
+            "type": "baseline",
+            "mse": 7.240616609663105e-05,
+            "mse_std": 0.0,
+            "communication_bits": 11588.0,
+            "dra_bound": 0.00019073081748795942
+          },
+          "mss": {
+            "type": "proposed",
+            "mse": 9.412801592562036e-05,
+            "mse_std": 0.0,
+            "communication_bits": 5794.0,
+            "dra_bound": 0.00015,
+            "condition_number": 10.0,
+            "decode_seconds": 0.16,
+            "lsmr_iterations": 20.0
+          },
+          "oue": {
+            "type": "baseline",
+            "mse": 7.240616609663105e-05,
+            "mse_std": 0.0,
+            "communication_bits": 22000.0,
+            "dra_bound": 0.00019066036588478752
+          }
+        }
+      }
     }
   }
 }

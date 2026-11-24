@@ -2,18 +2,19 @@
 
 ## Key Contribution
 
-The paper introduces ModularSubsetSelection (MSS), a single-message epsilon-LDP frequency oracle for estimating histograms over arbitrary finite domains. The contribution is a modular divide-and-conquer protocol that trades a small constant-factor utility cost for lower client communication, efficient sparse decoding, and reduced single-report attackability.
+ModularSubsetSelection (MSS) is a single-message epsilon-LDP frequency oracle for arbitrary finite domains. Its design is modular: residue-number encoding on the user side, a sparse weighted least-squares reconstruction on the server. The goal is a small constant-factor loss in error in exchange for shorter messages and efficient sparse decoding.
 
 ## Approach
 
-MSS represents each domain value by residues under a tuple of pairwise-coprime moduli. Each user samples one modulus index uniformly, computes the corresponding residue, and applies SubsetSelection over that smaller residue domain using the full privacy budget. The report contains the sampled modulus index and the noisy subset.
+MSS represents each value `x` by its residues modulo pairwise-coprime primes `m_0..m_{l-1}`, with `prod m_j >= k` (CRT injectivity) and `sum (m_j - 1) >= k` (full rank). Each user samples one modulus index uniformly and reports SubsetSelection over `[m_J]` around `x mod m_J`, with `omega_j = round(m_j / (e^eps + 1))` and the full budget epsilon. The server debiases each block's counts, stacks the CRT design matrix with variance-optimal row weights, and solves the least-squares problem with LSMR.
 
-The server aggregates noisy subset counts per modulus, debiases each residue histogram with the SubsetSelection inclusion probabilities, builds a CRT-derived sparse design matrix, and solves a variance-weighted least-squares problem, typically with LSMR and optional ridge regularization. Moduli are selected offline to satisfy CRT coverage, full-rank requirements, and a target condition number for the weighted design matrix.
+The moduli are chosen offline (paper Appendix A). For each `l = 2..20`, the procedure draws random primes from a band around `k/l` and bumps them until coverage and rank hold. It keeps the first tuple whose weighted design has condition number at most 10, and finally picks the `l` with the smallest analytical MSE (Eq. 3).
+
+In this gym the randomizer and the decoder run inside the evaluator. `method/mss.py` implements the selection procedure with the paper's defaults (`l_max = 20`, `kappa_max = 10`, `beta = 20`, 1000 trials, seed 42) and writes the resulting public encodings (`outputs/mss/encoding_k*_eps*.json`).
 
 ## Main Claims
 
-- **Primary:** MSS achieves histogram MSE close to near-optimal frequency oracles such as SS/PGR/OUE and far below GRR in the evaluated regimes.
-- **Primary constraint:** MSS uses fewer per-user communication bits than standard SS.
-- **Primary constraint:** MSS has lower empirical Bayesian data reconstruction attack success than the evaluated LDP protocols.
-- **Secondary:** MSS decodes faster than PGR in the paper's large-domain runtime comparison.
-- **Secondary:** The modulus-selection procedure keeps the weighted design matrix sufficiently well conditioned, supporting the theoretical MSE bound.
+- **Primary:** MSE close to SS/PGR/OUE (within 1.3x) and far below GRR.
+- **Primary constraint:** fewer bits per user than SS (about half).
+- **Constraint:** low single-report reconstruction attack success; the paper claims the lowest among the evaluated protocols.
+- **Secondary:** decoding much faster than PGR, with a well-conditioned design (`cond(A_w) <= 10`).

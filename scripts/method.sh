@@ -1,32 +1,11 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method: ModularSubsetSelection public-parameter selection
+# (paper Appendix A, Algorithms 2 and 3, paper defaults). Writes one public
+# encoding per setting to outputs/mss/; the evaluators run the protocol.
 #
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh [distribution] [epsilon]
+# Usage: bash scripts/method.sh [extra args for python -m method.mss]
 
-set -e
-
+set -euo pipefail
 cd /home/user
-
-distribution="${1:-zipf}"
-epsilon="${2:-2.0}"
-k="${K:-1024}"
-n="${N:-10000}"
-eps_label="${epsilon%.0}"
-eps_label="${eps_label//./p}"
-
-python -m method.mss \
-  --output "outputs/mss_${distribution}_k${k}_eps${eps_label}.json" \
-  --k "$k" \
-  --n "$n" \
-  --epsilon "$epsilon" \
-  --distribution "$distribution" \
-  --trials "${TRIALS:-20}" \
-  --ell-max "${ELL_MAX:-12}" \
-  --moduli-trials "${MODULI_TRIALS:-30}" \
-  --max-lsmr-iter "${MAX_LSMR_ITER:-200}" \
-  --seed 13
-
-bash scripts/evaluate.sh outputs/*.json
+rm -rf outputs/mss
+python -m method.mss --out-dir outputs/mss "$@"

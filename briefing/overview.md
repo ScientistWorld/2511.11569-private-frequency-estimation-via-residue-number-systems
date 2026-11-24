@@ -3,14 +3,18 @@
 - **Paper ID:** 2511.11569
 - **Title:** Private Frequency Estimation Via Residue Number Systems
 - **Domain:** Local Differential Privacy / Frequency Estimation
-- **TL;DR:** The paper proposes ModularSubsetSelection, a single-message LDP frequency oracle that aims to match near-optimal histogram MSE while reducing SubsetSelection communication, lowering projective-geometry decoding cost, and reducing single-report reconstruction attack success.
+- **TL;DR:** ModularSubsetSelection encodes values by residues modulo a few primes and has each user report SubsetSelection on one random residue. It aims to match the error of near-optimal oracles with about half of SubsetSelection's message length and an efficient sparse least-squares decoder.
 
 ## Short Summary
 
-The paper studies locally differentially private frequency estimation over a finite domain `[k]`, where each user sends one randomized report and an untrusted server estimates the population histogram. Its proposed method combines residue-number encodings with SubsetSelection on one randomly chosen modular coordinate, then reconstructs the full histogram with a variance-weighted sparse least-squares decoder. The central claim is a multi-constraint trade-off: MSE close to SS/PGR/OUE and much better than GRR, fewer transmitted bits than SS, faster decoding than PGR, and lower empirical data reconstruction attack success.
+The paper studies locally differentially private frequency estimation over a finite domain `[k]`, where each user sends one randomized report and an untrusted server estimates the population histogram. Its method, MSS, combines a residue-number encoding with SubsetSelection on one randomly chosen residue, then reconstructs the histogram with a variance-weighted sparse least-squares decoder. The claim is a multi-constraint trade-off: MSE close to SS/PGR/OUE and much better than GRR, fewer bits than SS, faster decoding than PGR, and low single-report attack success.
 
-## Key Results
+## This Gym
 
-- Worst-case MSE is bounded by a condition-number factor times the SS bound, with modulus search intended to keep the weighted design matrix well conditioned.
-- In the main experiments, MSE tracks SS/PGR/OUE closely and substantially improves over GRR on Zipf and Spike synthetic histograms.
-- The method reduces per-user communication versus SS and reports the lowest empirical single-message DRA success among the evaluated protocols.
+A submission is a public design (encoding) per `(k, epsilon)` setting, within a family that contains SS, GRR and MSS. The evaluator simulates users from the paper's Zipf and Spike populations with a hidden relabelling, runs the randomizer and a fixed unbiased decoder, and scores error, bits, exact attack success and decoding work. See `evaluation.md`.
+
+## Key Results (paper)
+
+- At `k = 1024`, epsilon = 2: MSE 8.4e-5 for MSS vs 7.2e-5 for SS (1.15x) and 2.6e-3 for GRR. Bits: MSS 260 vs SS 535.
+- At `k = 22000`, epsilon = 2: MSS MSE 1.08x SS, bits 6617 vs 11588.
+- Worst-case MSE is bounded by `cond(A_w)` times SS's; the modulus search keeps `cond(A_w) <= 10`.

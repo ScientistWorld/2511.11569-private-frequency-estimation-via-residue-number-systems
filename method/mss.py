@@ -1,23 +1,77 @@
+"""ModularSubsetSelection (MSS), Arcolezi (2511.11569): public-parameter design.
+
+MSS encodes x in [k] by its residues modulo pairwise-coprime prime moduli
+m_0..m_{l-1}. A user samples one block J uniformly and reports SubsetSelection
+over [m_J] around x mod m_J, with omega_j = round(m_j / (e^eps + 1)) (as in the
+paper's code). The server debiases each block, stacks the CRT design matrix with
+variance-optimal row weights and solves the weighted least-squares problem with
+LSMR (Section 3.2). In this gym that user-side randomizer and server-side
+decoder run inside the evaluator, so the method's output is the public
+encoding: the moduli and subset sizes for each (k, epsilon) setting.
+
+The moduli come from the paper's Appendix A (Algorithms 2 and 3):
+  for l = 2..l_max: draw l distinct primes from the band
+      [k/l / beta, min(beta * k/l, 0.95 k)], bump random entries to the next
+      prime until prod(m) >= k and sum(m - 1) >= k, and accept the first tuple
+      whose weighted design has spectral condition number cond(A_w) <= kappa_max
+      (deterministic fallback otherwise);
+  keep the l whose tuple has the smallest Eq. (3) MSE.
+Defaults are the paper's: l_max = 20, kappa_max = 10, beta = 20, 1000 trials,
+seed 42.
+
+cond(A_w) is computed exactly (dense eigenvalues of A_w^T A_w) for k <= 4096.
+For larger k, a tuple must make LSMR recover a random consistent system to
+1e-6 relative error within 120 iterations (guaranteed when cond <= 10), and
+the reported condition number is LSMR's condA estimate. The Eq. (3) MSE uses
+the paper's diagonal covariance with n_j = n / l: exact trace for k <= 4096,
+32-probe Hutchinson with conjugate gradients otherwise (as in the paper's code).
+
+Usage:
+    python -m method.mss --out-dir outputs/mss
+"""
+
+from __future__ import annotations
+
 import argparse
 import json
 import math
-import os
 import time
 from pathlib import Path
 
 import numpy as np
 from scipy import sparse
-from scipy.sparse.linalg import lsmr, svds
+from scipy.sparse.linalg import cg, lsmr
 
-from data.distributions import empirical_histogram, make_distribution, mse, sample_users
-from data.ldp_primitives import grr_dra, ss_bits, ss_dra, ss_params, ss_randomize, subset_size
+from data.ldp_primitives import ss_params
+
+PAPER_DEFAULTS = {"ell_max": 20, "kappa_max": 10.0, "beta": 20.0, "trials": 1000, "seed": 42}
+SETTINGS = ((1024, 1.0), (1024, 2.0), (1024, 3.0), (22000, 2.0))
+N_USERS = 10000
+DENSE_K = 4096
+PRESCREEN_ITERS = 120
+
+
+# ------------------------------------------------------------------ primes
+
+
+def sieve(limit: int) -> np.ndarray:
+    flags = np.ones(limit + 1, dtype=bool)
+    flags[:2] = False
+    for p in range(2, int(limit ** 0.5) + 1):
+        if flags[p]:
+            flags[p * p :: p] = False
+    return np.nonzero(flags)[0]
+
+
+_PRIME_TABLE = sieve(100_000)
 
 
 def is_prime(n: int) -> bool:
-    if n < 2:
-        return False
+    if n <= int(_PRIME_TABLE[-1]):
+        idx = int(np.searchsorted(_PRIME_TABLE, n))
+        return idx < len(_PRIME_TABLE) and int(_PRIME_TABLE[idx]) == n
     if n % 2 == 0:
-        return n == 2
+        return False
     d = 3
     while d * d <= n:
         if n % d == 0:
@@ -27,273 +81,229 @@ def is_prime(n: int) -> bool:
 
 
 def next_prime(n: int) -> int:
-    n = max(2, int(math.ceil(n)))
+    """Smallest prime >= n."""
+    n = max(2, int(n))
+    if n <= int(_PRIME_TABLE[-1]):
+        return int(_PRIME_TABLE[int(np.searchsorted(_PRIME_TABLE, n))])
     while not is_prime(n):
         n += 1
     return n
 
 
-def primes_in_band(low: float, high: float) -> list[int]:
-    lo = max(2, int(math.floor(low)))
-    hi = max(lo + 1, int(math.ceil(high)))
-    return [x for x in range(lo, hi + 1) if is_prime(x)]
+def covers(k: int, moduli: list[int]) -> bool:
+    """CRT coverage (prod m >= k) and full-rank condition (sum(m - 1) >= k)."""
+    return math.prod(moduli) >= k and sum(m - 1 for m in moduli) >= k
 
 
-def build_design(k: int, moduli: list[int], weights: np.ndarray | None = None) -> sparse.csr_matrix:
-    rows = []
-    cols = []
-    data = []
-    offset = 0
-    for j, m in enumerate(moduli):
-        vals = np.arange(k, dtype=np.int64)
-        rows.append(offset + (vals % m))
-        cols.append(vals)
-        if weights is None:
-            data.append(np.ones(k, dtype=np.float64))
-        else:
-            data.append(np.full(k, float(weights[j]), dtype=np.float64))
-        offset += m
-    return sparse.coo_matrix(
-        (np.concatenate(data), (np.concatenate(rows), np.concatenate(cols))),
-        shape=(sum(moduli), k),
-    ).tocsr()
+def band_primes(k: int, ell: int, beta: float) -> np.ndarray:
+    target = max(3, k // ell)
+    low = max(3, int(target / beta))
+    high = max(low + 2, int(target * beta))
+    high = min(high, int(0.95 * k))
+    primes = sieve(high + 1000)
+    return primes[(primes >= low) & (primes <= high)]
 
 
-def design_sqrt_weights(moduli: list[int], epsilon: float) -> np.ndarray:
-    """Return block-wise GLS weights, up to the common n_j scale factor."""
-    weights = []
+def repair(k: int, moduli: list[int], rng: np.random.Generator) -> list[int] | None:
+    """Bump random moduli to the next unused prime until coverage and rank hold."""
+    moduli = list(moduli)
+    while not covers(k, moduli):
+        j = int(rng.integers(len(moduli)))
+        nxt = next_prime(moduli[j] + 1)
+        while nxt in moduli:
+            nxt = next_prime(nxt + 1)
+        moduli[j] = nxt
+    if max(moduli) > k:
+        return None
+    return sorted(moduli)
+
+
+# ---------------------------------------------------------- weighted design
+
+
+def sqrt_weights(moduli: list[int], epsilon: float, n_per_block: float = 1.0) -> np.ndarray:
+    out = []
     for m in moduli:
         par = ss_params(m, epsilon)
-        pi = par.q + (par.p - par.q) / par.domain
-        weights.append((par.p - par.q) / math.sqrt(pi * (1.0 - pi)))
-    return np.asarray(weights, dtype=np.float64)
+        rho = par.q + (par.p - par.q) / m
+        out.append((par.p - par.q) / math.sqrt(rho * (1.0 - rho) / n_per_block))
+    return np.asarray(out)
 
 
-def condition_number(k: int, moduli: list[int], epsilon: float | None = None) -> float:
-    weights = None if epsilon is None else design_sqrt_weights(moduli, epsilon)
-    if k > 5000:
-        # Large-domain screening must stay cheap enough to run for many
-        # candidate modulus tuples. This proxy captures the two factors that
-        # make the weighted residue design harder to solve: uneven SS weights
-        # and uneven residue-class coverage.
-        if weights is None:
-            weights = np.ones(len(moduli), dtype=np.float64)
-        class_sizes = np.asarray([math.ceil(k / m) for m in moduli], dtype=np.float64)
-        weight_ratio = float(np.max(weights) / max(np.min(weights), 1e-12))
-        coverage_ratio = float(np.sqrt(np.max(class_sizes) / max(np.min(class_sizes), 1.0)))
-        return weight_ratio * coverage_ratio
-    a = build_design(k, moduli, weights)
-    if k <= 512:
-        s = np.linalg.svd(a.toarray(), compute_uv=False)
-        return float(s[0] / s[-1])
-    try:
-        smax = svds(a, k=1, which="LM", return_singular_vectors=False, tol=1e-2)[0]
-        smin = svds(a, k=1, which="SM", return_singular_vectors=False, tol=1e-2)[0]
-        return float(smax / max(smin, 1e-12))
-    except Exception:
-        gram = (a.T @ a).toarray() if k <= 2500 else None
-        if gram is None:
-            return float("inf")
-        eig = np.linalg.eigvalsh(gram)
-        return float(math.sqrt(eig[-1] / max(eig[0], 1e-12)))
+def build_design(k: int, moduli: list[int], weights: np.ndarray) -> sparse.csr_matrix:
+    cols = np.arange(k, dtype=np.int64)
+    rows, vals, offset = [], [], 0
+    for m, w in zip(moduli, weights):
+        rows.append(offset + cols % m)
+        vals.append(np.full(k, float(w)))
+        offset += m
+    return sparse.csr_matrix(
+        (np.concatenate(vals), (np.concatenate(rows), np.tile(cols, len(moduli)))),
+        shape=(offset, k),
+    )
 
 
-def valid_moduli(k: int, moduli: list[int]) -> bool:
-    prod = 1
-    for m in moduli:
-        prod *= m
-    return prod >= k and sum(m - 1 for m in moduli) >= k and len(set(moduli)) == len(moduli)
+def prescreen(design: sparse.csr_matrix) -> tuple[bool, float]:
+    """LSMR on a random consistent system; any cond(A_w) <= 10 design passes.
+
+    The error obeys ||e_t|| / ||e_0|| <= 2 cond ((cond - 1) / (cond + 1))^t, so a
+    design with cond <= 10 is below 1e-2 relative error after 50 iterations
+    and below 1e-6 after 120. Designs failing either stage are rejected.
+    """
+    k = design.shape[1]
+    x0 = np.random.default_rng(12345).standard_normal(k)
+    b = design @ x0
+    norm0 = float(np.linalg.norm(x0))
+    quick = lsmr(design, b, atol=1e-12, btol=1e-12, maxiter=50)
+    if float(np.linalg.norm(quick[0] - x0)) / norm0 > 1e-2:
+        return False, float(quick[6])
+    res = lsmr(design, b, atol=1e-12, btol=1e-12, maxiter=PRESCREEN_ITERS)
+    err = float(np.linalg.norm(res[0] - x0)) / norm0
+    return err < 1e-6, float(res[6])
 
 
-def deterministic_fallback(k: int, ell: int) -> list[int]:
-    start = max(2, math.ceil(k ** (1.0 / ell)))
-    moduli = []
-    p = next_prime(start)
-    for _ in range(ell):
-        moduli.append(p)
-        p = next_prime(p + 1)
-    i = 0
-    while not valid_moduli(k, moduli):
-        moduli[i] = next_prime(moduli[i] + 1)
-        i = (i + 1) % ell
-    return moduli
+def condition_number(k: int, moduli: list[int], epsilon: float) -> float:
+    """cond(A_w) for the variance-weighted CRT design; inf if clearly ill-conditioned."""
+    design = build_design(k, moduli, sqrt_weights(moduli, epsilon))
+    ok, cond_est = prescreen(design)
+    if not ok:
+        return float("inf")
+    if k > DENSE_K:
+        return cond_est
+    eig = np.linalg.eigvalsh((design.T @ design).toarray())
+    if eig[0] <= 0:
+        return float("inf")
+    return float(math.sqrt(eig[-1] / eig[0]))
+
+
+def gls_mse_estimate(k: int, n: int, moduli: list[int], epsilon: float, probes: int = 32, seed: int = 0) -> float:
+    """Eq. (3) with the paper's diagonal covariance: (1/k) Tr((A^T W A)^-1), n_j = n / l."""
+    ell = len(moduli)
+    design = build_design(k, moduli, sqrt_weights(moduli, epsilon, n / ell))
+    gram = (design.T @ design).tocsr()
+    if k <= DENSE_K:
+        inv = np.linalg.inv(gram.toarray())
+        return float(np.trace(inv) / k)
+    rng = np.random.default_rng(seed)
+    acc = 0.0
+    for _ in range(probes):
+        z = rng.choice([-1.0, 1.0], size=k)
+        x, _info = cg(gram, z, rtol=1e-8, maxiter=2000)
+        acc += float(z @ x)
+    return acc / probes / k
+
+
+# ------------------------------------------------------- Algorithms 2 and 3
+
+
+def find_valid_moduli(
+    k: int, ell: int, epsilon: float, rng: np.random.Generator,
+    kappa_max: float, beta: float, trials: int,
+) -> tuple[list[int], float] | None:
+    """Algorithm 3: first random band tuple with cond(A_w) <= kappa_max, else fallback."""
+    primes = band_primes(k, ell, beta)
+    if len(primes) >= ell:
+        for _ in range(trials):
+            draw = sorted(int(p) for p in rng.choice(primes, size=ell, replace=False))
+            moduli = repair(k, draw, rng)
+            if moduli is None:
+                continue
+            kappa = condition_number(k, moduli, epsilon)
+            if kappa <= kappa_max:
+                return moduli, kappa
+    for offset in range(20):  # deterministic fallback
+        base = int(math.ceil(k ** (1.0 / ell))) + offset
+        moduli, p = [], base
+        while len(moduli) < ell:
+            if is_prime(p):
+                moduli.append(p)
+            p += 1
+        idx = 0
+        while not covers(k, moduli):
+            nxt = next_prime(moduli[idx] + 1)
+            while nxt in moduli:
+                nxt = next_prime(nxt + 1)
+            moduli[idx] = nxt
+            idx = (idx + 1) % ell
+        if len(set(moduli)) < ell or max(moduli) > k:
+            continue
+        kappa = condition_number(k, moduli, epsilon)
+        if kappa <= kappa_max:
+            return sorted(moduli), kappa
+    return None
 
 
 def choose_moduli(
-    k: int,
-    epsilon: float,
-    ell_max: int = 20,
-    kappa_max: float = 10.0,
-    beta: float = 20.0,
-    trials: int = 100,
-    seed: int = 0,
-) -> tuple[list[int], float]:
+    k: int, epsilon: float, n: int = N_USERS, ell_max: int = 20, kappa_max: float = 10.0,
+    beta: float = 20.0, trials: int = 1000, seed: int = 42,
+) -> tuple[list[int], dict]:
+    """Algorithm 2: per l take Algorithm 3's tuple, keep the l with the smallest Eq. (3) MSE."""
     rng = np.random.default_rng(seed)
-    best: tuple[list[int] | None, float, float, float] = (None, float("inf"), float("inf"), float("inf"))
+    best, best_mse, log = None, float("inf"), []
     for ell in range(2, ell_max + 1):
-        low = k / (beta * ell)
-        high = min(beta * k / ell, 0.95 * k)
-        primes = primes_in_band(low, high)
-        candidates: list[list[int]] = []
-        if len(primes) >= ell:
-            for _ in range(trials):
-                m = sorted(rng.choice(primes, size=ell, replace=False).astype(int).tolist())
-                i = 0
-                while not valid_moduli(k, m):
-                    m[i] = next_prime(m[i] + 1)
-                    i = (i + 1) % ell
-                candidates.append(m)
-        candidates.append(deterministic_fallback(k, ell))
-        for m in candidates:
-            kappa = condition_number(k, m, epsilon)
-            if math.isfinite(kappa) and kappa <= kappa_max:
-                bits = mss_bits(m, epsilon)
-                if k > 5000:
-                    # At large-domain scale the condition is an approximate
-                    # screening statistic, so prefer the lower-communication
-                    # tuple among candidates that satisfy the kappa bound.
-                    objective, tie_breaker = bits, kappa
-                else:
-                    # Keep the verified core path focused on the weighted
-                    # condition objective used in the successful k=1024 runs.
-                    objective, tie_breaker = kappa, bits
-                if (objective, tie_breaker) < (best[1], best[2]):
-                    best = (m, objective, tie_breaker, kappa)
-    if best[0] is None:
-        m = deterministic_fallback(k, min(ell_max, max(2, math.ceil(math.log2(k)))))
-        return m, condition_number(k, m, epsilon)
-    return best[0], best[3]
-
-
-def run_mss_trial(
-    samples: np.ndarray,
-    truth: np.ndarray,
-    epsilon: float,
-    moduli: list[int],
-    seed: int,
-    ridge: float,
-    max_lsmr_iter: int,
-) -> dict:
-    rng = np.random.default_rng(seed)
-    k = len(truth)
-    params = [ss_params(m, epsilon) for m in moduli]
-    counts = [np.zeros(m, dtype=np.float64) for m in moduli]
-    report_counts = np.zeros(len(moduli), dtype=np.int64)
-    t0 = time.perf_counter()
-    for x in samples:
-        j = int(rng.integers(len(moduli)))
-        report_counts[j] += 1
-        residue = int(x % moduli[j])
-        z = ss_randomize(rng, residue, params[j])
-        counts[j][z] += 1.0
-    aggregate_seconds = time.perf_counter() - t0
-
-    s_parts = []
-    sqrt_weights = []
-    for j, par in enumerate(params):
-        nj = max(int(report_counts[j]), 1)
-        ybar = counts[j] / float(nj)
-        s_hat = (ybar - par.q) / (par.p - par.q)
-        pi = par.q + (par.p - par.q) / par.domain
-        sqrt_w = (par.p - par.q) / math.sqrt(pi * (1.0 - pi) / nj)
-        s_parts.append(s_hat)
-        sqrt_weights.append(sqrt_w)
-    weights = np.asarray(sqrt_weights, dtype=np.float64)
-    y = np.concatenate([weights[j] * s_parts[j] for j in range(len(moduli))])
-    a_w = build_design(k, moduli, weights)
-    t1 = time.perf_counter()
-    damp = math.sqrt(max(ridge, 0.0))
-    result = lsmr(a_w, y, damp=damp, atol=1e-8, btol=1e-8, maxiter=max_lsmr_iter)
-    decode_seconds = time.perf_counter() - t1
-    est = np.maximum(result[0], 0.0)
-    if est.sum() > 0:
-        est = est / est.sum()
-    return {
-        "estimate": est.tolist(),
-        "mse": mse(est, truth),
-        "lsmr_iterations": int(result[2]),
-        "aggregate_seconds": aggregate_seconds,
-        "decode_seconds": decode_seconds,
-    }
+        t0 = time.perf_counter()
+        found = find_valid_moduli(k, ell, epsilon, rng, kappa_max, beta, trials)
+        if found is None:
+            log.append({"ell": ell, "found": False})
+            continue
+        moduli, kappa = found
+        mse = gls_mse_estimate(k, n, moduli, epsilon, seed=seed + ell)
+        log.append({"ell": ell, "found": True, "moduli": moduli, "kappa": kappa, "mse_eq3": mse,
+                    "bits": mss_bits(moduli, epsilon), "search_seconds": round(time.perf_counter() - t0, 2)})
+        print(f"[mss] k={k} eps={epsilon:g} ell={ell:2d} kappa={kappa:6.2f} eq3_mse={mse:.4e} "
+              f"bits={mss_bits(moduli, epsilon):8.1f}", flush=True)
+        if mse < best_mse:
+            best, best_mse = moduli, mse
+    if best is None:
+        raise RuntimeError(f"no valid moduli for k={k}, eps={epsilon}")
+    return best, {"selection_log": log, "eq3_mse": best_mse}
 
 
 def mss_bits(moduli: list[int], epsilon: float) -> float:
-    total = math.ceil(math.log2(len(moduli)))
-    subset_bits = 0.0
-    for m in moduli:
-        w = subset_size(m, epsilon)
-        subset_bits += math.ceil(math.log2(math.comb(m, w)))
-    return float(total + subset_bits / len(moduli))
+    """Eq. (2): ceil(log2 l) + mean_j ceil(log2 C(m_j, omega_j))."""
+    sub = [(math.comb(m, ss_params(m, epsilon).omega) - 1).bit_length() for m in moduli]
+    return float((len(moduli) - 1).bit_length() + sum(sub) / len(moduli))
 
 
-def mss_dra_bound(k: int, moduli: list[int], epsilon: float) -> float:
-    vals = []
-    for m in moduli:
-        par = ss_params(m, epsilon)
-        vals.append(par.p / (par.omega * math.ceil(k / m)))
-    return float(np.mean(vals))
+def encoding(k: int, epsilon: float, moduli: list[int], extra: dict | None = None) -> dict:
+    spec = {
+        "k": int(k),
+        "epsilon": float(epsilon),
+        "blocks": [{"m": int(m), "omega": int(ss_params(int(m), epsilon).omega)} for m in moduli],
+        "method": "mss",
+    }
+    if extra:
+        spec["selection"] = extra
+    return spec
+
+
+def write_encoding(out_dir: Path, spec: dict) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"encoding_k{spec['k']}_eps{spec['epsilon']:g}.json"
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(spec, f, indent=1)
+    return path
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--output", default="outputs/mss_results.json")
-    parser.add_argument("--k", type=int, default=1024)
-    parser.add_argument("--n", type=int, default=10000)
-    parser.add_argument("--epsilon", type=float, default=2.0)
-    parser.add_argument("--distribution", choices=["zipf", "spike", "uniform"], default="zipf")
-    parser.add_argument("--trials", type=int, default=20)
-    parser.add_argument("--seed", type=int, default=13)
-    parser.add_argument("--ell-max", type=int, default=12)
-    parser.add_argument("--moduli-trials", type=int, default=30)
-    parser.add_argument("--ridge", type=float, default=0.0)
-    parser.add_argument("--max-lsmr-iter", type=int, default=200)
+    parser = argparse.ArgumentParser(description="MSS moduli selection (paper App. A)")
+    parser.add_argument("--out-dir", default="outputs/mss")
+    parser.add_argument("--settings", nargs="*", default=None, help="e.g. k1024_eps2 (default: all)")
+    parser.add_argument("--n", type=int, default=N_USERS)
+    parser.add_argument("--ell-max", type=int, default=PAPER_DEFAULTS["ell_max"])
+    parser.add_argument("--kappa-max", type=float, default=PAPER_DEFAULTS["kappa_max"])
+    parser.add_argument("--beta", type=float, default=PAPER_DEFAULTS["beta"])
+    parser.add_argument("--trials", type=int, default=PAPER_DEFAULTS["trials"])
+    parser.add_argument("--seed", type=int, default=PAPER_DEFAULTS["seed"])
     args = parser.parse_args()
 
-    probs = make_distribution(args.distribution, args.k)
-    moduli, kappa = choose_moduli(
-        args.k,
-        args.epsilon,
-        ell_max=args.ell_max,
-        trials=args.moduli_trials,
-        seed=args.seed,
-    )
-    trial_rows = []
-    for t in range(args.trials):
-        rng = np.random.default_rng(args.seed + 1000 * t)
-        samples = sample_users(rng, probs, args.n)
-        truth = empirical_histogram(samples, args.k)
-        trial_rows.append(
-            run_mss_trial(
-                samples,
-                truth,
-                args.epsilon,
-                moduli,
-                args.seed + 2000 * t,
-                args.ridge,
-                args.max_lsmr_iter,
-            )
-        )
-
-    out = {
-        "method": "mss",
-        "experiment": f"utility_{args.distribution}_k{args.k}_eps{args.epsilon:g}",
-        "config": vars(args),
-        "moduli": moduli,
-        "condition_number": kappa,
-        "metrics": {
-            "mse": float(np.mean([r["mse"] for r in trial_rows])),
-            "mse_std": float(np.std([r["mse"] for r in trial_rows], ddof=1)) if len(trial_rows) > 1 else 0.0,
-            "communication_bits": mss_bits(moduli, args.epsilon),
-            "dra_bound": mss_dra_bound(args.k, moduli, args.epsilon),
-            "condition_number": kappa,
-            "decode_seconds": float(np.mean([r["decode_seconds"] for r in trial_rows])),
-            "lsmr_iterations": float(np.mean([r["lsmr_iterations"] for r in trial_rows])),
-        },
-        "trials": trial_rows,
-    }
-    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    with open(args.output, "w", encoding="utf-8") as f:
-        json.dump(out, f, indent=2)
+    for k, eps in SETTINGS:
+        key = f"k{k}_eps{eps:g}"
+        if args.settings and key not in args.settings:
+            continue
+        moduli, info = choose_moduli(k, eps, args.n, args.ell_max, args.kappa_max, args.beta, args.trials, args.seed)
+        path = write_encoding(Path(args.out_dir), encoding(k, eps, moduli, info))
+        print(f"[mss] {key}: l={len(moduli)} moduli={moduli} bits={mss_bits(moduli, eps):.1f} -> {path}", flush=True)
 
 
 if __name__ == "__main__":

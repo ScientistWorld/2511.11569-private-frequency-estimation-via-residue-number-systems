@@ -1,23 +1,27 @@
 # Experiment Overview
 
-The headings in this file match the experiment keys in `scores.json`. The descriptions are method-agnostic so future scientist agents can understand what each experiment establishes without learning the paper's implementation.
+The headings match the experiment keys in `scores_train.json` / `scores_test.json`. Each experiment scores the same four quantities for every submitted public design: histogram error (`mse`), bits per user (`communication_bits`), exact one-report attack success (`attack_success`) and server reconstruction work (`decode_work`). The evaluator simulates the users and decodes their reports itself. Populations use the paper's shapes with a support relabelling hidden from the method, drawn fresh for every trial.
+
+## utility_zipf_k1024_eps1
+
+Tests the strong-privacy end of the paper's privacy sweep on a skewed population over a moderate domain. At this budget, subset-based reports are long, so the communication-versus-accuracy trade-off is most visible here.
 
 ## utility_zipf_k1024_eps2
 
-Tests whether a locally private frequency-estimation system can recover a large categorical histogram from a highly skewed Zipf population. This experiment jointly measures estimation error, client communication, reconstruction-attack exposure, and decoding stability/cost under the same privacy and sample-size setting.
+Tests the central setting: a skewed population over a moderate domain at a middle privacy level. It establishes whether a design matches near-optimal estimation error while sending fewer bits than full-domain subset reports.
 
 ## utility_spike_k1024_eps2
 
-Tests the same locally private histogram-estimation task under a concentrated spike population. This distribution stresses high-variance regimes and checks whether the claimed multi-constraint profile is not specific to one synthetic population shape.
+Same domain and privacy level, with every user holding one (hidden) value. Checks that the error, bits and attack-exposure profile does not depend on the population's shape.
 
 ## utility_zipf_k1024_eps3
 
-Tests the skewed-population frequency-estimation task at a weaker privacy setting. This checks whether the utility, communication, reconstruction-risk, and decoding-cost profile remains consistent when the privacy budget changes.
+Skewed population at a weaker privacy level, where reports are shorter and error is lower. Checks that a design's advantage holds as the budget changes.
 
 ## utility_spike_k1024_eps3
 
-Tests the concentrated-population frequency-estimation task at the same weaker privacy setting. This adds a second distribution shape for the epsilon sweep while preserving the same sample size and domain size.
+Concentrated population at the weaker privacy level. Second population shape for the budget sweep.
 
 ## utility_zipf_k22000_eps2
 
-Tests whether a locally private frequency-estimation system scales to the paper's large-domain setting. This experiment emphasizes the same utility, communication, and reconstruction-risk metrics as the smaller settings while making the decoding-cost measurement meaningful.
+The large-domain setting, with the highest weight. With `k` larger than `n`, it tests whether a design stays accurate and well-conditioned, keeps messages far below full-domain subset reports, and keeps reconstruction work practical as the domain grows.

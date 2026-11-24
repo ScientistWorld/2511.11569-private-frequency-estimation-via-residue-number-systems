@@ -1,21 +1,10 @@
 #!/bin/bash
-# Held-out evaluation slice for final anti-shortcut scoring.
-#
-# Mirrors scripts/evaluate.sh: read pre-generated method artifacts and write a
-# scoring JSON. When train scores exist, this scores the same experiment/method
-# entries rather than a hardcoded method name.
+# Hidden evaluation slice. Runs with no arguments: scores every submission
+# directory under outputs/ plus the built-in baselines on populations drawn
+# from a seed that only eval/test/ holds. Deletes any existing
+# scoring/scores_test.json first, then writes it.
 
-set -e
-
+set -euo pipefail
 cd /home/user
-
 mkdir -p scoring
-
-if [ "$#" -eq 0 ]; then
-  set -- outputs/*.json
-fi
-
-python -m eval.test.evaluate \
-  --inputs "$@" \
-  --output scoring/scores_test.json \
-  --train-scores scoring/scores_train.json
+python -m eval.test.evaluate
