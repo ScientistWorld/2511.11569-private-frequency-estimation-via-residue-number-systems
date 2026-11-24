@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Resubmit hardening job with single-threaded BLAS (previous run was ~10x slow on 1 CPU): smoke, reference MSS end to end through new train/test evaluators, then the hardening audit (seed reruns, better/weaker variants, shortcuts, evaluator-noise seeds, rank proxies)."
