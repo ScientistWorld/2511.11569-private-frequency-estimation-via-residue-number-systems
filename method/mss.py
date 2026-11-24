@@ -245,13 +245,15 @@ def choose_moduli(
         found = find_valid_moduli(k, ell, epsilon, rng, kappa_max, beta, trials)
         if found is None:
             log.append({"ell": ell, "found": False})
+            print(f"[mss] k={k} eps={epsilon:g} ell={ell:2d} no tuple with cond <= {kappa_max:g} "
+                  f"search={time.perf_counter() - t0:.1f}s", flush=True)
             continue
         moduli, kappa = found
         mse = gls_mse_estimate(k, n, moduli, epsilon, seed=seed + ell)
         log.append({"ell": ell, "found": True, "moduli": moduli, "kappa": kappa, "mse_eq3": mse,
                     "bits": mss_bits(moduli, epsilon), "search_seconds": round(time.perf_counter() - t0, 2)})
         print(f"[mss] k={k} eps={epsilon:g} ell={ell:2d} kappa={kappa:6.2f} eq3_mse={mse:.4e} "
-              f"bits={mss_bits(moduli, epsilon):8.1f}", flush=True)
+              f"bits={mss_bits(moduli, epsilon):8.1f} search={time.perf_counter() - t0:.1f}s", flush=True)
         if mse < best_mse:
             best, best_mse = moduli, mse
     if best is None:

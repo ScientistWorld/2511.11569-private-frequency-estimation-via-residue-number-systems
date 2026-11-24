@@ -7,6 +7,7 @@
 # scoring/scores_test.json from scripts/run.sh.
 set -uo pipefail
 cd /home/user
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 H=redteam/hardening
 SUB=tmp/hardening/sub
 mkdir -p "$H/runs" "$SUB"
