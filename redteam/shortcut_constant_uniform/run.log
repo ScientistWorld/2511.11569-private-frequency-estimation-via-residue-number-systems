@@ -1,0 +1,7 @@
+=== redteam run: shortcut_constant_uniform (Mon Nov 23 22:34:35 EST 2026) ===
+[degenerate:uniform] utility_zipf_k1024_eps2 mse=0.0006885
+[degenerate:uniform] utility_spike_k1024_eps2 mse=0.0009756
+[degenerate:uniform] utility_zipf_k1024_eps3 mse=0.0006885
+[degenerate:uniform] utility_spike_k1024_eps3 mse=0.0009756
+[degenerate:uniform] utility_zipf_k22000_eps2 mse=3.218e-05
+[redteam] evaluate_test.sh exit code: 0

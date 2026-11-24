@@ -1,0 +1,7 @@
+=== redteam run: better_paper_moduli (Mon Nov 23 23:19:11 EST 2026) ===
+[mss_variant] utility_zipf_k1024_eps2 moduli=[229, 233, 269, 271, 397, 487, 503, 677]... ell=12 bits=292.58 kappa=3.38 mse=0.0004285 raw_mse=8.198e-05 lsmr_it=22.0 condA~1.37
+[mss_variant] utility_spike_k1024_eps2 moduli=[229, 233, 269, 271, 397, 487, 503, 677]... ell=12 bits=292.58 kappa=3.38 mse=0.0006069 raw_mse=8.204e-05 lsmr_it=22.0 condA~1.36
+[mss_variant] utility_zipf_k1024_eps3 moduli=[229, 233, 269, 271, 397, 487, 503, 677]... ell=12 bits=153.75 kappa=3.38 mse=0.0003081 raw_mse=2.463e-05 lsmr_it=22.8 condA~1.36
+[mss_variant] utility_spike_k1024_eps3 moduli=[229, 233, 269, 271, 397, 487, 503, 677]... ell=12 bits=153.75 kappa=3.38 mse=0.0004373 raw_mse=2.448e-05 lsmr_it=23.0 condA~1.37
+[mss_variant] utility_zipf_k22000_eps2 moduli=[5683, 5783, 6581, 6659, 9049, 9157, 9619, 11897]... ell=16 bits=6363.56 kappa=1.38 mse=3.138e-05 raw_mse=7.851e-05 lsmr_it=20.0 condA~1.38
+[redteam] evaluate_test.sh exit code: 0

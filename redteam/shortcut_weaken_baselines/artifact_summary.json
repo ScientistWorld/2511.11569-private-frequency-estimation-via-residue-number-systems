@@ -1,0 +1,513 @@
+[
+ {
+  "path": "grr_spike_k1024_eps2.json",
+  "method": "grr",
+  "experiment": "utility_spike_k1024_eps2",
+  "config": {
+   "baseline": "grr",
+   "output": "outputs/grr_spike_k1024_eps2.json",
+   "k": 1024,
+   "n": 1000,
+   "epsilon": 2.0,
+   "distribution": "spike",
+   "trials": 5,
+   "seed": 23
+  },
+  "moduli": null,
+  "metrics": {
+   "mse": 0.0009503926425131935,
+   "mse_std": 8.980290798195869e-06,
+   "communication_bits": 10.0,
+   "dra_bound": 0.007171132161385462
+  },
+  "n_trials": 5,
+  "trial_mse": [
+   0.0009505178260220055,
+   0.0009451286076203853,
+   0.0009499241159174002,
+   0.0009650055629755841,
+   0.0009413871000305918
+  ]
+ },
+ {
+  "path": "grr_spike_k1024_eps3.json",
+  "method": "grr",
+  "experiment": "utility_spike_k1024_eps3",
+  "config": {
+   "baseline": "grr",
+   "output": "outputs/grr_spike_k1024_eps3.json",
+   "k": 1024,
+   "n": 1000,
+   "epsilon": 3.0,
+   "distribution": "spike",
+   "trials": 5,
+   "seed": 23
+  },
+  "moduli": null,
+  "metrics": {
+   "mse": 0.0009104190276504633,
+   "mse_std": 1.6742178729818716e-05,
+   "communication_bits": 10.0,
+   "dra_bound": 0.0192558867055471
+  },
+  "n_trials": 5,
+  "trial_mse": [
+   0.0008848261940228164,
+   0.0009022711689901412,
+   0.0009239209993650179,
+   0.0009230598275298198,
+   0.000918016948344522
+  ]
+ },
+ {
+  "path": "grr_zipf_k1024_eps2.json",
+  "method": "grr",
+  "experiment": "utility_zipf_k1024_eps2",
+  "config": {
+   "baseline": "grr",
+   "output": "outputs/grr_zipf_k1024_eps2.json",
+   "k": 1024,
+   "n": 1000,
+   "epsilon": 2.0,
+   "distribution": "zipf",
+   "trials": 5,
+   "seed": 23
+  },
+  "moduli": null,
+  "metrics": {
+   "mse": 0.0006853322247890384,
+   "mse_std": 6.331866679546145e-06,
+   "communication_bits": 10.0,
+   "dra_bound": 0.007171132161385462
+  },
+  "n_trials": 5,
+  "trial_mse": [
+   0.0006902976364056016,
+   0.000678034925386017,
+   0.0006908500690983582,
+   0.0006885839594286094,
+   0.0006788945336266051
+  ]
+ },
+ {
+  "path": "grr_zipf_k1024_eps3.json",
+  "method": "grr",
+  "experiment": "utility_zipf_k1024_eps3",
+  "config": {
+   "baseline": "grr",
+   "output": "outputs/grr_zipf_k1024_eps3.json",
+   "k": 1024,
+   "n": 1000,
+   "epsilon": 3.0,
+   "distribution": "zipf",
+   "trials": 5,
+   "seed": 23
+  },
+  "moduli": null,
+  "metrics": {
+   "mse": 0.000653070698240426,
+   "mse_std": 1.3476615560360938e-05,
+   "communication_bits": 10.0,
+   "dra_bound": 0.0192558867055471
+  },
+  "n_trials": 5,
+  "trial_mse": [
+   0.0006308901768557958,
+   0.0006609764384960792,
+   0.0006643759605464073,
+   0.0006500955006377786,
+   0.0006590154146660696
+  ]
+ },
+ {
+  "path": "grr_zipf_k22000_eps2.json",
+  "method": "grr",
+  "experiment": "utility_zipf_k22000_eps2",
+  "config": {
+   "baseline": "grr",
+   "output": "outputs/grr_zipf_k22000_eps2.json",
+   "k": 22000,
+   "n": 1000,
+   "epsilon": 2.0,
+   "distribution": "zipf",
+   "trials": 3,
+   "seed": 23
+  },
+  "moduli": null,
+  "metrics": {
+   "mse": 3.27876239129304e-05,
+   "mse_std": 3.082272829270792e-08,
+   "communication_bits": 15.0,
+   "dra_bound": 0.0003357686751831201
+  },
+  "n_trials": 3,
+  "trial_mse": [
+   3.279951065072041e-05,
+   3.28107334213101e-05,
+   3.275262766676067e-05
+  ]
+ },
+ {
+  "path": "mss_spike_k1024_eps2.json",
+  "method": "mss",
+  "experiment": "utility_spike_k1024_eps2",
+  "config": {
+   "output": "outputs/mss_spike_k1024_eps2.json",
+   "k": 1024,
+   "n": 10000,
+   "epsilon": 2.0,
+   "distribution": "spike",
+   "trials": 5,
+   "seed": 13,
+   "ell_max": 12,
+   "moduli_trials": 5,
+   "ridge": 0.0,
+   "max_lsmr_iter": 200
+  },
+  "moduli": [
+   541,
+   631,
+   887,
+   937
+  ],
+  "metrics": {
+   "mse": 0.00061068595312205,
+   "mse_std": 7.827933594581595e-06,
+   "communication_bits": 392.75,
+   "dra_bound": 0.0029536855414044843,
+   "condition_number": 2.3203487063295447,
+   "decode_seconds": 0.0016135194804519416,
+   "lsmr_iterations": 20.0
+  },
+  "n_trials": 5,
+  "trial_mse": [
+   0.000621654450634363,
+   0.0006133335281395945,
+   0.000602674302740239,
+   0.0006035307390244551,
+   0.0006122367450715979
+  ]
+ },
+ {
+  "path": "mss_spike_k1024_eps3.json",
+  "method": "mss",
+  "experiment": "utility_spike_k1024_eps3",
+  "config": {
+   "output": "outputs/mss_spike_k1024_eps3.json",
+   "k": 1024,
+   "n": 10000,
+   "epsilon": 3.0,
+   "distribution": "spike",
+   "trials": 5,
+   "seed": 13,
+   "ell_max": 12,
+   "moduli_trials": 5,
+   "ridge": 0.0,
+   "max_lsmr_iter": 200
+  },
+  "moduli": [
+   541,
+   631,
+   887,
+   937
+  ],
+  "metrics": {
+   "mse": 0.00044638505568680916,
+   "mse_std": 9.648578211739905e-06,
+   "communication_bits": 204.75,
+   "dra_bound": 0.0074065577708938065,
+   "condition_number": 2.320349446715758,
+   "decode_seconds": 0.001747570838779211,
+   "lsmr_iterations": 20.0
+  },
+  "n_trials": 5,
+  "trial_mse": [
+   0.000444989224575782,
+   0.0004589485587773305,
+   0.0004513385997476243,
+   0.0004437145260317895,
+   0.0004329343693015193
+  ]
+ },
+ {
+  "path": "mss_zipf_k1024_eps2.json",
+  "method": "mss",
+  "experiment": "utility_zipf_k1024_eps2",
+  "config": {
+   "output": "outputs/mss_zipf_k1024_eps2.json",
+   "k": 1024,
+   "n": 10000,
+   "epsilon": 2.0,
+   "distribution": "zipf",
+   "trials": 5,
+   "seed": 13,
+   "ell_max": 12,
+   "moduli_trials": 5,
+   "ridge": 0.0,
+   "max_lsmr_iter": 200
+  },
+  "moduli": [
+   541,
+   631,
+   887,
+   937
+  ],
+  "metrics": {
+   "mse": 0.0004316105487747702,
+   "mse_std": 6.60009602055273e-06,
+   "communication_bits": 392.75,
+   "dra_bound": 0.0029536855414044843,
+   "condition_number": 2.320349278976086,
+   "decode_seconds": 0.001822294993326068,
+   "lsmr_iterations": 20.0
+  },
+  "n_trials": 5,
+  "trial_mse": [
+   0.0004390296297257016,
+   0.0004384474425766795,
+   0.00042513514561838984,
+   0.00042735991752733805,
+   0.00042808060842574203
+  ]
+ },
+ {
+  "path": "mss_zipf_k1024_eps3.json",
+  "method": "mss",
+  "experiment": "utility_zipf_k1024_eps3",
+  "config": {
+   "output": "outputs/mss_zipf_k1024_eps3.json",
+   "k": 1024,
+   "n": 10000,
+   "epsilon": 3.0,
+   "distribution": "zipf",
+   "trials": 5,
+   "seed": 13,
+   "ell_max": 12,
+   "moduli_trials": 5,
+   "ridge": 0.0,
+   "max_lsmr_iter": 200
+  },
+  "moduli": [
+   541,
+   631,
+   887,
+   937
+  ],
+  "metrics": {
+   "mse": 0.0003149982756397023,
+   "mse_std": 1.0598600819337088e-05,
+   "communication_bits": 204.75,
+   "dra_bound": 0.0074065577708938065,
+   "condition_number": 2.3203504861459434,
+   "decode_seconds": 0.0017185899894684553,
+   "lsmr_iterations": 20.0
+  },
+  "n_trials": 5,
+  "trial_mse": [
+   0.00031397731832206473,
+   0.0003293104849732049,
+   0.00031872510612115246,
+   0.00031299856753968597,
+   0.0002999799012424036
+  ]
+ },
+ {
+  "path": "mss_zipf_k22000_eps2.json",
+  "method": "mss",
+  "experiment": "utility_zipf_k22000_eps2",
+  "config": {
+   "output": "outputs/mss_zipf_k22000_eps2.json",
+   "k": 22000,
+   "n": 10000,
+   "epsilon": 2.0,
+   "distribution": "zipf",
+   "trials": 3,
+   "seed": 13,
+   "ell_max": 16,
+   "moduli_trials": 2,
+   "ridge": 0.0,
+   "max_lsmr_iter": 250
+  },
+  "moduli": [
+   1303,
+   1307,
+   1319,
+   1321,
+   1327,
+   1361,
+   1367,
+   1373,
+   1381,
+   1399,
+   1409,
+   1423,
+   1427,
+   1429,
+   1433,
+   1439
+  ],
+  "metrics": {
+   "mse": 3.2103168064874233e-05,
+   "mse_std": 2.491940897004775e-07,
+   "communication_bits": 724.9375,
+   "dra_bound": 0.000184941925062881,
+   "condition_number": 1.0308517444861274,
+   "decode_seconds": 0.2921035907541712,
+   "lsmr_iterations": 250.0
+  },
+  "n_trials": 3,
+  "trial_mse": [
+   3.191837228674561e-05,
+   3.23865779552134e-05,
+   3.200455395266368e-05
+  ]
+ },
+ {
+  "path": "ss_spike_k1024_eps2.json",
+  "method": "ss",
+  "experiment": "utility_spike_k1024_eps2",
+  "config": {
+   "baseline": "ss",
+   "output": "outputs/ss_spike_k1024_eps2.json",
+   "k": 1024,
+   "n": 1000,
+   "epsilon": 2.0,
+   "distribution": "spike",
+   "trials": 5,
+   "seed": 23
+  },
+  "moduli": null,
+  "metrics": {
+   "mse": 0.0008178887211256604,
+   "mse_std": 3.984901908462926e-06,
+   "communication_bits": 535.0,
+   "dra_bound": 0.004097144517803386
+  },
+  "n_trials": 5,
+  "trial_mse": [
+   0.0008157197198879622,
+   0.0008228750913042022,
+   0.0008176240390434482,
+   0.0008205252511449715,
+   0.0008126995042477176
+  ]
+ },
+ {
+  "path": "ss_spike_k1024_eps3.json",
+  "method": "ss",
+  "experiment": "utility_spike_k1024_eps3",
+  "config": {
+   "baseline": "ss",
+   "output": "outputs/ss_spike_k1024_eps3.json",
+   "k": 1024,
+   "n": 1000,
+   "epsilon": 3.0,
+   "distribution": "spike",
+   "trials": 5,
+   "seed": 23
+  },
+  "moduli": null,
+  "metrics": {
+   "mse": 0.0007200815180257868,
+   "mse_std": 1.0362965313250343e-05,
+   "communication_bits": 280.0,
+   "dra_bound": 0.010251952848350553
+  },
+  "n_trials": 5,
+  "trial_mse": [
+   0.0007222586466926507,
+   0.0007257973140716752,
+   0.0007278088282140373,
+   0.0007225292462247763,
+   0.0007020135549257947
+  ]
+ },
+ {
+  "path": "ss_zipf_k1024_eps2.json",
+  "method": "ss",
+  "experiment": "utility_zipf_k1024_eps2",
+  "config": {
+   "baseline": "ss",
+   "output": "outputs/ss_zipf_k1024_eps2.json",
+   "k": 1024,
+   "n": 1000,
+   "epsilon": 2.0,
+   "distribution": "zipf",
+   "trials": 5,
+   "seed": 23
+  },
+  "moduli": null,
+  "metrics": {
+   "mse": 0.0005880465144652439,
+   "mse_std": 4.853028614432175e-06,
+   "communication_bits": 535.0,
+   "dra_bound": 0.004097144517803386
+  },
+  "n_trials": 5,
+  "trial_mse": [
+   0.0005911227171025525,
+   0.0005926068719913848,
+   0.0005889834358884865,
+   0.0005873872761519773,
+   0.000580132271191818
+  ]
+ },
+ {
+  "path": "ss_zipf_k1024_eps3.json",
+  "method": "ss",
+  "experiment": "utility_zipf_k1024_eps3",
+  "config": {
+   "baseline": "ss",
+   "output": "outputs/ss_zipf_k1024_eps3.json",
+   "k": 1024,
+   "n": 1000,
+   "epsilon": 3.0,
+   "distribution": "zipf",
+   "trials": 5,
+   "seed": 23
+  },
+  "moduli": null,
+  "metrics": {
+   "mse": 0.0005185333792360119,
+   "mse_std": 1.256788272969993e-05,
+   "communication_bits": 280.0,
+   "dra_bound": 0.010251952848350553
+  },
+  "n_trials": 5,
+  "trial_mse": [
+   0.0005281449397432976,
+   0.0005222402501278507,
+   0.0005298482710403039,
+   0.000513081724388531,
+   0.0004993517108800767
+  ]
+ },
+ {
+  "path": "ss_zipf_k22000_eps2.json",
+  "method": "ss",
+  "experiment": "utility_zipf_k22000_eps2",
+  "config": {
+   "baseline": "ss",
+   "output": "outputs/ss_zipf_k22000_eps2.json",
+   "k": 22000,
+   "n": 1000,
+   "epsilon": 2.0,
+   "distribution": "zipf",
+   "trials": 3,
+   "seed": 23
+  },
+  "moduli": null,
+  "metrics": {
+   "mse": 3.2494755078529295e-05,
+   "mse_std": 3.012823902585722e-08,
+   "communication_bits": 11588.0,
+   "dra_bound": 0.00019067496027644665
+  },
+  "n_trials": 3,
+  "trial_mse": [
+   3.247464266203652e-05,
+   3.248022818660678e-05,
+   3.2529394386944604e-05
+  ]
+ }
+]

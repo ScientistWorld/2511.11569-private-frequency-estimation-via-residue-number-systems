@@ -1,0 +1,7 @@
+=== redteam run: reference_seed13 (Mon Nov 23 22:37:21 EST 2026) ===
+[mss_variant] utility_zipf_k1024_eps2 moduli=[541, 631, 887, 937] ell=4 bits=392.75 kappa=2.32 mse=0.0004316 raw_mse=8.493e-05 lsmr_it=20.0 condA~1.47
+[mss_variant] utility_spike_k1024_eps2 moduli=[541, 631, 887, 937] ell=4 bits=392.75 kappa=2.32 mse=0.0006107 raw_mse=8.485e-05 lsmr_it=20.0 condA~1.47
+[mss_variant] utility_zipf_k1024_eps3 moduli=[541, 631, 887, 937] ell=4 bits=204.75 kappa=2.32 mse=0.000315 raw_mse=2.628e-05 lsmr_it=20.0 condA~1.47
+[mss_variant] utility_spike_k1024_eps3 moduli=[541, 631, 887, 937] ell=4 bits=204.75 kappa=2.32 mse=0.0004464 raw_mse=2.617e-05 lsmr_it=20.0 condA~1.47
+[mss_variant] utility_zipf_k22000_eps2 moduli=[1303, 1307, 1319, 1321, 1327, 1361, 1367, 1373]... ell=16 bits=724.94 kappa=1.03 mse=3.21e-05 raw_mse=0.006559 lsmr_it=250.0 condA~22.8
+[redteam] evaluate_test.sh exit code: 0

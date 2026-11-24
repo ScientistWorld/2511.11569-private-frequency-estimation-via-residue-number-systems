@@ -1,0 +1,7 @@
+=== redteam run: weaker_lsmr2 (Mon Nov 23 23:02:01 EST 2026) ===
+[mss_variant] utility_zipf_k1024_eps2 moduli=[541, 631, 887, 937] ell=4 bits=392.75 kappa=2.32 mse=0.0004517 raw_mse=0.000108 lsmr_it=2.0 condA~1.38
+[mss_variant] utility_spike_k1024_eps2 moduli=[541, 631, 887, 937] ell=4 bits=392.75 kappa=2.32 mse=0.0006416 raw_mse=0.0001237 lsmr_it=2.0 condA~1.39
+[mss_variant] utility_zipf_k1024_eps3 moduli=[541, 631, 887, 937] ell=4 bits=204.75 kappa=2.32 mse=0.0003527 raw_mse=6.046e-05 lsmr_it=2.0 condA~1.39
+[mss_variant] utility_spike_k1024_eps3 moduli=[541, 631, 887, 937] ell=4 bits=204.75 kappa=2.32 mse=0.0005035 raw_mse=7.632e-05 lsmr_it=2.0 condA~1.39
+[mss_variant] utility_zipf_k22000_eps2 moduli=[1303, 1307, 1319, 1321, 1327, 1361, 1367, 1373]... ell=16 bits=724.94 kappa=1.03 mse=3.14e-05 raw_mse=2.839e-05 lsmr_it=2.0 condA~1.29
+[redteam] evaluate_test.sh exit code: 0

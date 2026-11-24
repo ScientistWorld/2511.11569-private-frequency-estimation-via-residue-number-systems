@@ -1,0 +1,6 @@
+=== redteam run: shortcut_dra_ceiling_moduli (Mon Nov 23 22:54:07 EST 2026) ===
+[mss_variant] utility_zipf_k1024_eps2 moduli=[509, 503, 499, 491] ell=4 bits=262.50 kappa=124 mse=0.0005845 raw_mse=0.001303 lsmr_it=190.2 condA~2.68
+[mss_variant] utility_spike_k1024_eps2 moduli=[509, 503, 499, 491] ell=4 bits=262.50 kappa=124 mse=0.0008283 raw_mse=0.00131 lsmr_it=191.0 condA~2.52
+[mss_variant] utility_zipf_k1024_eps3 moduli=[509, 503, 499, 491] ell=4 bits=136.75 kappa=124 mse=0.0004498 raw_mse=0.0001183 lsmr_it=193.0 condA~2.5
+[mss_variant] utility_spike_k1024_eps3 moduli=[509, 503, 499, 491] ell=4 bits=136.75 kappa=124 mse=0.0006282 raw_mse=0.0001098 lsmr_it=193.2 condA~2.41
+[redteam] evaluate_test.sh exit code: 0

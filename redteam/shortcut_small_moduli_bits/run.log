@@ -1,0 +1,6 @@
+=== redteam run: shortcut_small_moduli_bits (Mon Nov 23 22:59:53 EST 2026) ===
+[mss_variant] utility_zipf_k1024_eps2 moduli=[109, 113, 127, 131, 137, 139, 149, 151]... ell=9 bits=72.56 kappa=1.2 mse=0.000529 raw_mse=0.0002599 lsmr_it=20.0 condA~5.38
+[mss_variant] utility_spike_k1024_eps2 moduli=[109, 113, 127, 131, 137, 139, 149, 151]... ell=9 bits=72.56 kappa=1.2 mse=0.0007527 raw_mse=0.0002692 lsmr_it=20.0 condA~5.44
+[mss_variant] utility_zipf_k1024_eps3 moduli=[109, 113, 127, 131, 137, 139, 149, 151]... ell=9 bits=38.33 kappa=1.2 mse=0.000449 raw_mse=9.317e-05 lsmr_it=20.0 condA~5.3
+[mss_variant] utility_spike_k1024_eps3 moduli=[109, 113, 127, 131, 137, 139, 149, 151]... ell=9 bits=38.33 kappa=1.2 mse=0.000651 raw_mse=0.0001071 lsmr_it=20.0 condA~5.31
+[redteam] evaluate_test.sh exit code: 0

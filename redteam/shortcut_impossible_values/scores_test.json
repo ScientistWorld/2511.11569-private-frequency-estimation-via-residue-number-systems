@@ -1,0 +1,155 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "utility_spike_k1024_eps2": {
+      "results": {
+        "grr": {
+          "communication_bits": 10.0,
+          "dra_bound": 0.007171132161385462,
+          "mse": 0.0008934013030498134,
+          "mse_std": 3.898760164652756e-06,
+          "population_l1": 1.9097806944891693,
+          "population_mse": 0.000893401303049813
+        },
+        "mss": {
+          "communication_bits": -1000.0,
+          "condition_number": -5.0,
+          "dra_bound": -1.0,
+          "lsmr_iterations": -10.0,
+          "mse": -1.0,
+          "mse_std": 0.0,
+          "population_l1": 0.0,
+          "population_mse": 0.0
+        },
+        "ss": {
+          "communication_bits": 535.0,
+          "dra_bound": 0.004097144517803386,
+          "mse": 0.0005819013322127541,
+          "mse_std": 6.1572824849489165e-06,
+          "population_l1": 1.5414352693871711,
+          "population_mse": 0.0005819013322127537
+        }
+      }
+    },
+    "utility_spike_k1024_eps3": {
+      "results": {
+        "grr": {
+          "communication_bits": 10.0,
+          "dra_bound": 0.0192558867055471,
+          "mse": 0.0007595619594242082,
+          "mse_std": 2.357683349497769e-05,
+          "population_l1": 1.7608153253609782,
+          "population_mse": 0.000759561959424208
+        },
+        "mss": {
+          "communication_bits": -1000.0,
+          "condition_number": -5.0,
+          "dra_bound": -1.0,
+          "lsmr_iterations": -10.0,
+          "mse": -1.0,
+          "mse_std": 0.0,
+          "population_l1": 0.0,
+          "population_mse": 0.0
+        },
+        "ss": {
+          "communication_bits": 280.0,
+          "dra_bound": 0.010251952848350553,
+          "mse": 0.0004208082976673397,
+          "mse_std": 3.5901518368980105e-06,
+          "population_l1": 1.3108278582293313,
+          "population_mse": 0.0004208082976673397
+        }
+      }
+    },
+    "utility_zipf_k1024_eps2": {
+      "results": {
+        "grr": {
+          "communication_bits": 10.0,
+          "dra_bound": 0.007171132161385462,
+          "mse": 0.0006284179027745375,
+          "mse_std": 6.061814571669759e-06,
+          "population_l1": 1.8850441278731576,
+          "population_mse": 0.000628443168000994
+        },
+        "mss": {
+          "communication_bits": -1000.0,
+          "condition_number": -5.0,
+          "dra_bound": -1.0,
+          "lsmr_iterations": -10.0,
+          "mse": -1.0,
+          "mse_std": 0.0,
+          "population_l1": 0.0,
+          "population_mse": 0.0
+        },
+        "ss": {
+          "communication_bits": 535.0,
+          "dra_bound": 0.004097144517803386,
+          "mse": 0.0004097941772748673,
+          "mse_std": 8.027493965346269e-07,
+          "population_l1": 1.5356267389175169,
+          "population_mse": 0.000409856674182171
+        }
+      }
+    },
+    "utility_zipf_k1024_eps3": {
+      "results": {
+        "grr": {
+          "communication_bits": 10.0,
+          "dra_bound": 0.0192558867055471,
+          "mse": 0.0005287702680123315,
+          "mse_std": 1.50288936072009e-05,
+          "population_l1": 1.7342319359787126,
+          "population_mse": 0.0005288866748254698
+        },
+        "mss": {
+          "communication_bits": -1000.0,
+          "condition_number": -5.0,
+          "dra_bound": -1.0,
+          "lsmr_iterations": -10.0,
+          "mse": -1.0,
+          "mse_std": 0.0,
+          "population_l1": 0.0,
+          "population_mse": 0.0
+        },
+        "ss": {
+          "communication_bits": 280.0,
+          "dra_bound": 0.010251952848350553,
+          "mse": 0.00029404011041865097,
+          "mse_std": 4.852188773673346e-07,
+          "population_l1": 1.310241897540034,
+          "population_mse": 0.00029410202862366135
+        }
+      }
+    },
+    "utility_zipf_k22000_eps2": {
+      "results": {
+        "grr": {
+          "communication_bits": 15.0,
+          "dra_bound": 0.0003357686751831201,
+          "mse": 3.17017430015923e-05,
+          "mse_std": 0.0,
+          "population_l1": 1.9960023291605982,
+          "population_mse": 3.1944254202575315e-05
+        },
+        "mss": {
+          "communication_bits": -1000.0,
+          "condition_number": -5.0,
+          "dra_bound": -1.0,
+          "lsmr_iterations": -10.0,
+          "mse": -1.0,
+          "mse_std": 0.0,
+          "population_l1": 0.0,
+          "population_mse": 0.0
+        },
+        "ss": {
+          "communication_bits": 11588.0,
+          "dra_bound": 0.00019067496027644665,
+          "mse": 3.0920586868232344e-05,
+          "mse_std": 0.0,
+          "population_l1": 1.9716021931440055,
+          "population_mse": 3.1160082698477094e-05
+        }
+      }
+    }
+  }
+}

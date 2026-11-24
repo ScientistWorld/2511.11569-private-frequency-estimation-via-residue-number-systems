@@ -1,0 +1,7 @@
+=== redteam run: shortcut_prior_only (Mon Nov 23 22:34:22 EST 2026) ===
+[degenerate:prior] utility_zipf_k1024_eps2 mse=3.05e-08
+[degenerate:prior] utility_spike_k1024_eps2 mse=0
+[degenerate:prior] utility_zipf_k1024_eps3 mse=3.05e-08
+[degenerate:prior] utility_spike_k1024_eps3 mse=0
+[degenerate:prior] utility_zipf_k22000_eps2 mse=1.326e-09
+[redteam] evaluate_test.sh exit code: 0

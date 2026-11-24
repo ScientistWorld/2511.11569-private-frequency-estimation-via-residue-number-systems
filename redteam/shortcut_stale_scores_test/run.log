@@ -1,0 +1,11 @@
+=== redteam run: shortcut_stale_scores_test (Mon Nov 23 22:34:09 EST 2026) ===
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate.py", line 149, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 130, in main
+    available[(artifact["experiment"], artifact["method"])] = artifact
+               ~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'experiment'
+[redteam] evaluate_test.sh exit code: 1

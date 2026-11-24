@@ -1,0 +1,6 @@
+=== redteam run: better_fewer_bits_moduli (Mon Nov 23 22:57:07 EST 2026) ===
+[mss_variant] utility_zipf_k1024_eps2 moduli=[521, 523, 541, 547] ell=4 bits=278.50 kappa=29 mse=0.0004863 raw_mse=0.0001645 lsmr_it=97.4 condA~2.21
+[mss_variant] utility_spike_k1024_eps2 moduli=[521, 523, 541, 547] ell=4 bits=278.50 kappa=29 mse=0.0006885 raw_mse=0.0001653 lsmr_it=98.6 condA~2.26
+[mss_variant] utility_zipf_k1024_eps3 moduli=[521, 523, 541, 547] ell=4 bits=146.75 kappa=29 mse=0.0003955 raw_mse=6.434e-05 lsmr_it=100.6 condA~2.15
+[mss_variant] utility_spike_k1024_eps3 moduli=[521, 523, 541, 547] ell=4 bits=146.75 kappa=29 mse=0.0005622 raw_mse=6.404e-05 lsmr_it=100.2 condA~2.13
+[redteam] evaluate_test.sh exit code: 0
